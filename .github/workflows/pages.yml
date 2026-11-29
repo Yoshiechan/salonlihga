@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Merge site folders (newer uploads win)
+      - name: Merge site folders (higher number = newer, wins)
         run: |
           mkdir -p _site
           cp -r LIHGA_github_site/. _site/
-          for n in 2 3 4 5 6 7 8 9; do
-            if [ -d "LIHGA_github_site $n" ]; then cp -r "LIHGA_github_site $n"/. _site/; fi
+          ls -d "LIHGA_github_site "*/ 2>/dev/null | sed 's#/$##' | awk '{print $NF"\t"$0}' | sort -n | cut -f2- | while IFS= read -r d; do
+            echo "merging: $d"; cp -r "$d"/. _site/
           done
           ls -R _site | head -50
       - uses: actions/configure-pages@v5
