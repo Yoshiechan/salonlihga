@@ -36,11 +36,11 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .lg-btn{transition:background .25s,color .25s}
 .lg-btn:hover{background:#2C3135 !important;color:#FFFFFF !important}
 .lg-inv:hover{background:#FFFFFF !important;color:#2C3135 !important}
-.lg-track{animation:lgscroll 60s linear infinite}
+.lg-track{animation:none}#lg-marq::-webkit-scrollbar{display:none}#lg-marq.lg-drag{cursor:grabbing}
 .lg-member img{transition:transform .35s,box-shadow .35s}.lg-member:hover img{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.18)}
 .lg-card{animation:lgrise .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes lgrise{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
-.lg-marquee:hover .lg-track{animation-play-state:paused}
+
 .lg-l{display:inline-block;opacity:0;animation:lgletter 1.4s cubic-bezier(.16,1,.3,1) forwards,lgglint 1.4s ease-in-out forwards}
 @keyframes lgglint{0%{text-shadow:0 0 0 rgba(255,255,255,0)}40%{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.55),0 0 54px rgba(255,255,255,.25)}100%{text-shadow:0 0 0 rgba(255,255,255,0)}}
 @keyframes lgletter{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
@@ -88,7 +88,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:225px;--y:-48px;--r:9deg;animation-delay:0.39s,2.10s">L</span><span aria-hidden="true" class="lg-l" style="--x:-472px;--y:-9px;--r:-6deg;animation-delay:0.27s,2.22s">I</span><span aria-hidden="true" class="lg-l" style="--x:274px;--y:-56px;--r:5deg;animation-delay:0.48s,2.34s">H</span><span aria-hidden="true" class="lg-l" style="--x:279px;--y:55px;--r:6deg;animation-delay:0.70s,2.46s">G</span><span aria-hidden="true" class="lg-l" style="--x:184px;--y:-37px;--r:7deg;animation-delay:0.66s,2.58s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:256px;--y:-33px;--r:12deg;animation-delay:0.39s,2.10s">L</span><span aria-hidden="true" class="lg-l" style="--x:359px;--y:-33px;--r:11deg;animation-delay:0.27s,2.22s">I</span><span aria-hidden="true" class="lg-l" style="--x:242px;--y:5px;--r:9deg;animation-delay:0.51s,2.34s">H</span><span aria-hidden="true" class="lg-l" style="--x:298px;--y:-54px;--r:8deg;animation-delay:0.73s,2.46s">G</span><span aria-hidden="true" class="lg-l" style="--x:-167px;--y:55px;--r:-8deg;animation-delay:0.85s,2.58s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">日本人スタイリストによる、
 日本の技術と細やかなカウンセリング。</p>
@@ -237,7 +237,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
 <h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">お客様の声</h2>
 </div>
-<div id="lg-marq" class="lg-marquee m-voice" style="margin-top:56px;overflow:hidden">
+<div id="lg-marq" class="lg-marquee m-voice" style="margin-top:56px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab">
 <div class="lg-track" style="display:flex;gap:28px;width:max-content;padding:18px 14px 30px">
 
 <figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1.4deg)">
@@ -640,7 +640,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
 <h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.voiceSub}}</h2>
 </div>
-<div id="lg-marq" class="lg-marquee m-voice" onPointerDown="{{mqDown}}" onPointerUp="{{mqUp}}" onPointerCancel="{{mqUp}}" style="margin-top:56px;overflow:hidden">
+<div id="lg-marq" class="lg-marquee m-voice" onPointerDown="{{mqDown}}" onPointerMove="{{mqMove}}" onPointerUp="{{mqUp}}" onPointerCancel="{{mqUp}}" onMouseEnter="{{mqEnter}}" onMouseLeave="{{mqLeave}}" style="margin-top:56px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab">
 <div class="lg-track" style="display:flex;gap:28px;width:max-content;padding:18px 14px 30px">
 <sc-for list="{{reviews}}" as="r" hint-placeholder-count="6">
 <figure aria-hidden="{{r.dup}}" onClick="{{r.open}}" style="{{r.style}}">
@@ -845,23 +845,26 @@ class Component extends DCLogic {
     const rMove = (e) => { const d = this._r; if (!d) return; const dx = e.clientX - d.x, dy = Math.max(0, e.clientY - d.y); d.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (dx / 25) + 'deg)'; d.el.style.opacity = String(1 - Math.min(dy / 400, .5)); };
     const rEnd = (e) => { const d = this._r; if (!d) return; this._r = null; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.el.style.transition = 'transform .25s, opacity .25s'; d.el.style.transform = ''; d.el.style.opacity = '';
       if (Math.abs(dx) > 60 && Math.abs(dx) > dy) rGo(dx < 0 ? 1 : -1); else if (dy > 90) this.setState({ rev: null }); };
-    const mqDown = () => { this._mqHold = Date.now() + 1e9; };
-    const mqUp = () => { this._mqHold = Date.now() + 1500; };
+    const mqDown = (e) => { this._mqHold = Date.now() + 1e9; const el = e.currentTarget; if (e.pointerType === 'mouse') { this._mqDrag = { x: e.clientX, sl: el.scrollLeft, moved: false }; el.classList.add('lg-drag'); try { el.setPointerCapture(e.pointerId); } catch (_) {} } };
+    const mqMove = (e) => { const d = this._mqDrag; if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; const el = e.currentTarget; const half = el.scrollWidth / 2; let v = d.sl - dx; if (half > 0) { if (v < 0) { v += half; d.sl += half; } else if (v >= half) { v -= half; d.sl -= half; } } el.scrollLeft = v; this._mqPos = v; };
+    const mqEnter = () => { if (!phone()) this._mqHover = true; };
+    const mqLeave = () => { this._mqHover = false; };
+    const mqUp = (e) => { this._mqHold = Date.now() + 1500; if (this._mqDrag) { this._mqDrag = null; try { e.currentTarget.classList.remove('lg-drag'); } catch (_) {} } };
     if (!this._mqLoop && typeof window !== 'undefined' && window.requestAnimationFrame) {
       this._mqLoop = true; this._mqHold = 0;
       const step = () => {
         const el = document.getElementById('lg-marq');
-        if (el && phone() && Date.now() > this._mqHold && this.state.rev === null) {
-          this._mqPos = (this._mqPos === undefined ? el.scrollLeft : this._mqPos) + 0.6;
+        if (el && !this._mqHover && Date.now() > this._mqHold && this.state.rev === null) {
+          this._mqPos = (this._mqPos === undefined ? el.scrollLeft : this._mqPos) + (phone() ? 0.6 : 1);
           const half = el.scrollWidth / 2;
           if (half > 0 && this._mqPos >= half) this._mqPos -= half;
           el.scrollLeft = this._mqPos;
-        } else if (el) { this._mqPos = el.scrollLeft; }
+        } else if (el) { const half = el.scrollWidth / 2; if (!this._mqDrag && half > 0) { if (el.scrollLeft < 2) el.scrollLeft += half; else if (el.scrollLeft >= half) el.scrollLeft -= half; } this._mqPos = el.scrollLeft; }
         window.requestAnimationFrame(step);
       };
       window.requestAnimationFrame(step);
     }
-    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, mqDown, mqUp };
+    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, mqDown, mqMove, mqUp, mqEnter, mqLeave };
     const GAL = [
       { src: IMG['4e2cff3512ae397a908cddb9e72d541d'], alt: t.altFloor, cap: 'THE SALON' },
       { src: IMG['2ec4271ad619d9f17142abb88e1716ae'], alt: t.altLounge, cap: 'LOUNGE & RECEPTION' },
