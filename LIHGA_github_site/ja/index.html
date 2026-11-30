@@ -108,7 +108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-282px;--y:0px;--r:-12deg;animation-delay:0.27s,2.10s">L</span><span aria-hidden="true" class="lg-l" style="--x:281px;--y:-52px;--r:11deg;animation-delay:0.42s,2.22s">I</span><span aria-hidden="true" class="lg-l" style="--x:438px;--y:-39px;--r:8deg;animation-delay:0.39s,2.34s">H</span><span aria-hidden="true" class="lg-l" style="--x:184px;--y:-57px;--r:12deg;animation-delay:0.70s,2.46s">G</span><span aria-hidden="true" class="lg-l" style="--x:-201px;--y:-4px;--r:-8deg;animation-delay:0.64s,2.58s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-186px;--y:-7px;--r:-11deg;animation-delay:2.04s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:481px;--y:-41px;--r:14deg;animation-delay:2.11s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:239px;--y:-14px;--r:11deg;animation-delay:2.43s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:324px;--y:2px;--r:6deg;animation-delay:2.39s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:479px;--y:17px;--r:4deg;animation-delay:2.43s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">日本人スタイリストによる、
 日本の技術と細やかなカウンセリング。</p>
@@ -825,7 +825,6 @@ class Component extends DCLogic {
     }[this.state.lang];
     if (!this._introAt) { this._introAt = Date.now(); let on = true;
       try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) on = false; } catch (_) {}
-      try { if (sessionStorage.getItem('lihgaIntro')) on = false; else sessionStorage.setItem('lihgaIntro', '1'); } catch (_) {}
       this._introOn = on; }
     const OFF = this._introOn ? 1.8 : 0;
     const showIntro = this._introOn && Date.now() - this._introAt < 2400;
