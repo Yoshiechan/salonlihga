@@ -43,9 +43,27 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 .lg-l{display:inline-block;opacity:0;animation:lgletter 1.4s cubic-bezier(.16,1,.3,1) forwards,lgglint 1.4s ease-in-out forwards}
 @keyframes lgglint{0%{text-shadow:0 0 0 rgba(255,255,255,0)}40%{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 28px rgba(255,255,255,.55),0 0 54px rgba(255,255,255,.25)}100%{text-shadow:0 0 0 rgba(255,255,255,0)}}
+.lg-intro{position:fixed;inset:0;z-index:1000;cursor:pointer;animation:lgintroend 0s linear 2.35s forwards}
+.lg-ih{position:absolute;left:0;right:0;height:50.5%;background:#111315}
+.lg-ih.t{top:0;animation:lgup .85s cubic-bezier(.7,0,.2,1) 1.5s forwards}
+.lg-ih.b{bottom:0;animation:lgdown .85s cubic-bezier(.7,0,.2,1) 1.5s forwards}
+.lg-cut{position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:linear-gradient(90deg,rgba(220,224,227,.25),#E9ECEE);transform:scaleX(0);transform-origin:left center;animation:lgcut 1.1s linear .35s forwards,lgfade .25s linear 1.45s forwards;box-shadow:0 0 8px rgba(255,255,255,.45)}
+.lg-scis{position:absolute;left:0;top:50%;width:190px;height:81px;margin-top:-40.5px;transform:translateX(-210px);animation:lgscis 1.1s linear .35s forwards;filter:drop-shadow(0 0 10px rgba(255,255,255,.18))}
+.lg-scis .a{transform-origin:60px 32px;animation:lgsnipA .3s ease-in-out .35s 4}
+.lg-scis .b{transform-origin:60px 32px;animation:lgsnipB .3s ease-in-out .35s 4}
+.lg-scis .a,.lg-scis .b{transform-box:view-box}
+@keyframes lgsnipA{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(-1deg)}}
+@keyframes lgsnipB{0%,100%{transform:rotate(15deg)}50%{transform:rotate(1deg)}}
+@keyframes lgscis{from{transform:translateX(-210px)}to{transform:translateX(calc(100vw + 30px))}}
+@keyframes lgcut{to{transform:scaleX(1)}}
+@keyframes lgfade{to{opacity:0}}
+@keyframes lgup{to{transform:translateY(-101%)}}
+@keyframes lgdown{to{transform:translateY(101%)}}
+@keyframes lgintroend{to{visibility:hidden;pointer-events:none}}
 @keyframes lgletter{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes lgscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:640px){
+.lg-scis{width:110px !important;height:47px !important;margin-top:-23.5px !important}
 .lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:0 !important}.m-stats{order:2}#staff{order:3}#concept{order:4}#menu{order:5}#salon{order:6}#products{order:7}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
 .m-hin{padding:10px 14px !important;gap:8px !important}.m-logo{font-size:15px !important;letter-spacing:.4em !important}.m-social{display:none !important}.m-hr{gap:8px !important}.m-lang button{padding:7px 9px !important;font-size:10px !important;min-height:34px !important}.m-reserve{padding:9px 10px !important;font-size:10px !important;letter-spacing:.12em !important}.m-nav{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;gap:18px !important;font-size:10px !important;letter-spacing:.16em !important;padding-bottom:2px}.m-nav a{white-space:nowrap}
 .m-hero-in{padding:30px 14px 26px !important}.m-hero-in p,.m-hero-in h1{text-shadow:0 1px 10px rgba(0,0,0,.18)}.m-pin span:first-child{font-size:9px !important;letter-spacing:.22em !important;padding:5px 6px 5px 8px !important}.m-pin span:nth-child(2){height:22px !important}.m-pin span:last-child{width:9px !important;height:9px !important}.m-aerial figcaption{font-size:11.5px !important}.m-tag{font-size:9px !important;font-weight:500 !important;letter-spacing:.22em !important;margin-bottom:22px !important}.m-h1{font-size:15vw !important;letter-spacing:.3em !important;padding-left:.3em !important}.m-sub{font-size:11px !important;font-weight:500 !important;margin-top:14px !important;letter-spacing:.2em !important}.m-copy{font-size:13px !important;font-weight:400 !important;line-height:1.9 !important;margin-top:22px !important}.m-cta{margin-top:26px !important;gap:8px !important}.m-cta a{padding:12px 16px !important;font-size:10px !important;letter-spacing:.16em !important}
@@ -62,13 +80,15 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .m-acc{font-size:12px !important;gap:16px !important;margin-bottom:22px !important}.m-acc p[style*="font-size:18px"]{font-size:14px !important}.m-map{min-height:240px !important}.m-accimg{height:170px !important}
 .m-foot{padding:30px 16px !important;gap:8px !important}.m-foot>div{gap:20px !important}.m-foot>div a{padding:0 !important;font-size:11px !important;gap:6px !important}.m-foot>div a svg{width:14px;height:14px}.m-fdot{display:none}.m-fphone{display:block;margin-top:6px}.m-foot span{font-size:10px !important}.m-foot span:first-child{font-size:18px !important}
 }
-@media (prefers-reduced-motion:reduce){.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
 </style>
 
 <style>img{max-width:100%}@media(max-width:640px){h1{font-size:52px !important}}</style>
 </head><body><div id="app">
 
 <div class="lg-root" style="font-family:'Inter','Noto Sans JP',system-ui,sans-serif;font-weight:300;color:#2C3135;background:#F4F5F5;min-height:100vh">
+
+
 
 <header style="position:sticky;top:0;z-index:5;background:rgba(244,245,245,.95);border-bottom:1px solid #D9DDDF">
 <div class="m-hin" style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
@@ -88,7 +108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-317px;--y:15px;--r:-7deg;animation-delay:0.30s,2.10s">L</span><span aria-hidden="true" class="lg-l" style="--x:-329px;--y:35px;--r:-8deg;animation-delay:0.46s,2.22s">I</span><span aria-hidden="true" class="lg-l" style="--x:160px;--y:13px;--r:9deg;animation-delay:0.49s,2.34s">H</span><span aria-hidden="true" class="lg-l" style="--x:-356px;--y:-26px;--r:-12deg;animation-delay:0.72s,2.46s">G</span><span aria-hidden="true" class="lg-l" style="--x:-238px;--y:-50px;--r:-11deg;animation-delay:0.79s,2.58s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-335px;--y:-8px;--r:-12deg;animation-delay:0.15s,2.10s">L</span><span aria-hidden="true" class="lg-l" style="--x:234px;--y:-50px;--r:11deg;animation-delay:0.36s,2.22s">I</span><span aria-hidden="true" class="lg-l" style="--x:285px;--y:18px;--r:6deg;animation-delay:0.56s,2.34s">H</span><span aria-hidden="true" class="lg-l" style="--x:276px;--y:30px;--r:12deg;animation-delay:0.67s,2.46s">G</span><span aria-hidden="true" class="lg-l" style="--x:495px;--y:13px;--r:11deg;animation-delay:0.85s,2.58s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">日本人スタイリストによる、
 日本の技術と細やかなカウンセリング。</p>
@@ -465,6 +485,17 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <template id="tpl">
 
 <div class="lg-root" style="font-family:'Inter','Noto Sans JP',system-ui,sans-serif;font-weight:300;color:#2C3135;background:#F4F5F5;min-height:100vh">
+<sc-if value="{{showIntro}}"><div class="lg-intro" aria-hidden="true" onClick="{{skipIntro}}">
+<div class="lg-ih t"></div><div class="lg-ih b"></div>
+<div class="lg-cut"></div>
+<svg class="lg-scis" viewBox="0 0 150 64" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lgsv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".5" stop-color="#A9B0B5"/><stop offset="1" stop-color="#E4E7E9"/></linearGradient></defs>
+<g class="a"><path d="M58 29.5 L146 31.2 Q148 32 146 32.6 L60 34.5 Z" fill="url(#lgsv)"/><path d="M60 32 L34 44" stroke="url(#lgsv)" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="49" r="12" stroke="url(#lgsv)" stroke-width="4.5" fill="none"/></g>
+<g class="b"><path d="M58 34.5 L146 32.8 Q148 32 146 31.4 L60 29.5 Z" fill="url(#lgsv)"/><path d="M60 32 L34 20" stroke="url(#lgsv)" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="15" r="12" stroke="url(#lgsv)" stroke-width="4.5" fill="none"/></g>
+<circle cx="60" cy="32" r="2.6" fill="#6E767C"/>
+</svg>
+</div></sc-if>
+
 
 <header style="position:sticky;top:0;z-index:5;background:rgba(244,245,245,.95);border-bottom:1px solid #D9DDDF">
 <div class="m-hin" style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
@@ -792,10 +823,16 @@ class Component extends DCLogic {
            'アシスタント。シャンプーや施術のサポートで、スタイリストの仕事を支える。[紹介文を追記]',
            'レセプション。ご予約やご来店時のご案内を担当。[紹介文を追記]']
     }[this.state.lang];
-    if (!this._introAt) this._introAt = Date.now();
-    const animIntro = Date.now() - this._introAt < 4000;
+    if (!this._introAt) { this._introAt = Date.now(); let on = true;
+      try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) on = false; } catch (_) {}
+      try { if (sessionStorage.getItem('lihgaIntro')) on = false; else sessionStorage.setItem('lihgaIntro', '1'); } catch (_) {}
+      this._introOn = on; }
+    const OFF = this._introOn ? 1.8 : 0;
+    const showIntro = this._introOn && Date.now() - this._introAt < 2400;
+    const skipIntro = (e) => { try { e.currentTarget.style.display = 'none'; } catch (_) {} };
+    const animIntro = Date.now() - this._introAt < 4000 + OFF * 1000;
     const heroLetters = this._intro.map((l, i) => animIntro
-      ? { ch: l.ch, cls: 'lg-l', style: '--x:' + l.x + 'px;--y:' + l.y + 'px;--r:' + l.r + 'deg;animation-delay:' + l.d + 's,' + (2.1 + i * 0.12).toFixed(2) + 's' }
+      ? { ch: l.ch, cls: 'lg-l', style: '--x:' + l.x + 'px;--y:' + l.y + 'px;--r:' + l.r + 'deg;animation-delay:' + (Number(l.d) + OFF).toFixed(2) + 's,' + (2.1 + OFF + i * 0.12).toFixed(2) + 's' }
       : { ch: l.ch, cls: '', style: 'display:inline-block' });
     const QUOTE = { en: (n) => '[A short message from ' + n + ']', ja: (n) => '[' + n + 'さんからのひとこと]' }[this.state.lang];
     const STAFF = [
@@ -900,7 +937,7 @@ class Component extends DCLogic {
     const bookCur = () => { this.setState({ bs: st + 1, open: false }); try { document.getElementById('booking').scrollIntoView({ behavior: 'smooth' }); } catch (e) {} };
     const lb = (on) => 'cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.12em;padding:10px 14px;min-height:40px;border:0;' + (on ? 'background:#2C3135;color:#FFFFFF;' : 'background:transparent;color:#2C3135;');
     const setLang = (l) => () => { this.setState({ lang: l }); try { document.documentElement.lang = l; } catch (e) {} };
-    return { ...galVals, ...revVals, t, heroLetters, mailHref, reviews, staff, cardOpen: !!this.state.open, prevCard, nextCard, closeCard, dots, dStart, dMove, dEnd, dWheel, cur, bookLabel, bkMenus, bkStaff, summary, bookCur,
+    return { ...galVals, ...revVals, t, heroLetters, showIntro, skipIntro, mailHref, reviews, staff, cardOpen: !!this.state.open, prevCard, nextCard, closeCard, dots, dStart, dMove, dEnd, dWheel, cur, bookLabel, bkMenus, bkStaff, summary, bookCur,
       setEn: setLang('en'), setJa: setLang('ja'), enOn: ja ? 'false' : 'true', jaOn: ja ? 'true' : 'false', enStyle: lb(!ja), jaStyle: lb(ja) };
   }
 }
