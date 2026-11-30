@@ -108,7 +108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:392px;--y:60px;--r:14deg;animation-delay:2.05s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:285px;--y:-10px;--r:5deg;animation-delay:2.20s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:-168px;--y:59px;--r:-10deg;animation-delay:2.36s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-286px;--y:56px;--r:-6deg;animation-delay:2.51s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:202px;--y:41px;--r:13deg;animation-delay:2.64s,4.38s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-169px;--y:42px;--r:-5deg;animation-delay:1.99s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:327px;--y:-25px;--r:7deg;animation-delay:2.15s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:496px;--y:-47px;--r:4deg;animation-delay:2.33s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-397px;--y:55px;--r:-13deg;animation-delay:2.45s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:-392px;--y:-52px;--r:-9deg;animation-delay:2.59s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">Japanese stylists, refined Japanese techniques,
 and a personalized approach to every client.</p>
@@ -962,4 +962,24 @@ function render(){H=[];const v=Object.assign({IMG:IMG},comp.renderVals());const 
   const y=window.scrollY;root.innerHTML=expand(TPL,v);window.scrollTo(0,y);
   H.forEach((h,i)=>{const el=root.querySelector('[data-h'+i+']');if(el&&typeof h[1]==='function')el.addEventListener(h[0],h[1])})}
 render();
-</script></body></html>
+</script><script>
+(function(){
+  if (window.top === window) return;
+  var OK = /^https:\/\/(www\.)?silverfoxpro\.com$/;
+  function info(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    try { parent.postMessage({ sfxInfo: { max: max, y: scrollY } }, '*'); } catch(e){}
+  }
+  addEventListener('message', function(e){
+    if (!OK.test(e.origin)) return;
+    var d = e.data;
+    if (!d || !d.sfx) return;
+    if (d.sfx === 'to') { scrollTo(0, d.y); } else { info(); }
+  });
+  addEventListener('load', info);
+  addEventListener('resize', info);
+  var t; addEventListener('scroll', function(){ clearTimeout(t); t = setTimeout(info, 150); }, { passive: true });
+  setInterval(info, 2000);
+})();
+</script>
+</body></html>
