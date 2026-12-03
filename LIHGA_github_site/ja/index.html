@@ -60,9 +60,13 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 @keyframes lgup{to{transform:translateY(-101%)}}
 @keyframes lgdown{to{transform:translateY(101%)}}
 @keyframes lgintroend{to{visibility:hidden;pointer-events:none}}
+@keyframes lgdance{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-12px) rotate(-3.5deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-8px) rotate(3.5deg)}80%{transform:translateY(0) rotate(0)}}
+.lg-dance{animation:lgdance 1.2s ease-in-out 4;transform-origin:50% 100%}
+.lg-rvc{cursor:default}
 @keyframes lgletter{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes lgscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:640px){
+.m-rv{height:250px !important;margin-top:28px !important}.m-rv figure{padding:12px 14px 14px !important;gap:6px !important;border-radius:12px !important;cursor:pointer !important}.m-rv blockquote{font-size:16px !important}.m-rv blockquote.m-qlong{font-size:12px !important;line-height:1.5 !important}.m-rv figure>span{height:14px !important;font-size:30px !important}.m-rv figcaption{font-size:8px !important}
 .lg-scis{width:110px !important;height:47px !important;margin-top:-23.5px !important}
 .lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:0 !important}.m-stats{order:2}#staff{order:3}#concept{order:4}#menu{order:5}#salon{order:6}#products{order:7}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
 .m-hin{padding:10px 14px !important;gap:8px !important}.m-logo{font-size:15px !important;letter-spacing:.4em !important}.m-social{display:none !important}.m-hr{gap:8px !important}.m-lang button{padding:7px 9px !important;font-size:10px !important;min-height:34px !important}.m-reserve{padding:9px 10px !important;font-size:10px !important;letter-spacing:.12em !important}.m-nav{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;gap:18px !important;font-size:10px !important;letter-spacing:.16em !important;padding-bottom:2px}.m-nav a{white-space:nowrap}
@@ -80,7 +84,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .m-acc{font-size:12px !important;gap:16px !important;margin-bottom:22px !important}.m-acc p[style*="font-size:18px"]{font-size:14px !important}.m-map{min-height:240px !important}.m-accimg{height:170px !important}
 .m-foot{padding:30px 16px 34px !important;gap:8px !important}.m-credit{right:12px !important;bottom:9px !important;font-size:8.5px !important}.m-foot>div{gap:20px !important}.m-foot>div a{padding:0 !important;font-size:11px !important;gap:6px !important}.m-foot>div a svg{width:14px;height:14px}.m-fdot{display:none}.m-fphone{display:block;margin-top:6px}.m-foot span{font-size:10px !important}.m-foot span:first-child{font-size:18px !important}
 }
-@media (prefers-reduced-motion:reduce){.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.lg-dance{animation:none}.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
 </style>
 
 <style>img{max-width:100%}@media(max-width:640px){h1{font-size:52px !important}}</style>
@@ -108,7 +112,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-186px;--y:-7px;--r:-11deg;animation-delay:2.04s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:481px;--y:-41px;--r:14deg;animation-delay:2.11s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:239px;--y:-14px;--r:11deg;animation-delay:2.43s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:324px;--y:2px;--r:6deg;animation-delay:2.39s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:479px;--y:17px;--r:4deg;animation-delay:2.43s,4.38s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-234px;--y:34px;--r:-8deg;animation-delay:2.18s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:-411px;--y:-22px;--r:-13deg;animation-delay:2.25s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:173px;--y:-9px;--r:10deg;animation-delay:2.25s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-477px;--y:57px;--r:-5deg;animation-delay:2.40s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:-474px;--y:-11px;--r:-5deg;animation-delay:2.52s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">日本人スタイリストによる、
 日本の技術と細やかなカウンセリング。</p>
@@ -257,143 +261,76 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
 <h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">お客様の声</h2>
 </div>
-<div id="lg-marq" class="lg-marquee m-voice" style="margin-top:56px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab">
-<div class="lg-track" style="display:flex;gap:28px;width:max-content;padding:18px 14px 30px">
+<div id="lg-rv" class="m-rv" style="position:relative;height:330px;margin-top:40px;overflow:hidden;touch-action:pan-y;user-select:none">
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1.4deg)">
+<figure class="lg-rvc" data-tilt="-1.4" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Miss Aya's craft is truly one of a kind.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(0.9deg)">
+<figure class="lg-rvc" data-tilt="0.9" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Yoshie-san ALWAYS gets me right.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-0.5deg)">
+<figure class="lg-rvc" data-tilt="-0.5" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">アトランタ周辺の日本人が最も多く通っているであろう美容室</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— HATENA BLOG</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(1.3deg)">
+<figure class="lg-rvc" data-tilt="1.3" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">20年以上Yoshieさんに切ってもらってますが、最高です！子供達も小さいときからずっとお世話になってます！いつもありがとうございます！</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— H.S.</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1deg)">
+<figure class="lg-rvc" data-tilt="-1" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Aya went above and beyond.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(0.6deg)">
+<figure class="lg-rvc" data-tilt="0.6" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">This spot is LEGIT thank you yoshie!!!</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1.4deg)">
+<figure class="lg-rvc" data-tilt="-1.4" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">施術内容や質も日本の美容室と然程変わらない</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— SEESAA BLOG</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(0.9deg)">
+<figure class="lg-rvc" data-tilt="0.9" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">Aya is the best stylist I have ever worked with!</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-0.5deg)">
+<figure class="lg-rvc" data-tilt="-0.5" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Seriously, yoshie did such a great job.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(1.3deg)">
+<figure class="lg-rvc" data-tilt="1.3" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">I love this place. My go to. Aya is amazing.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
-<figure aria-hidden="false" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">日本人経営 最高</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— GOOGLE</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1.4deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Miss Aya's craft is truly one of a kind.</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(0.9deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Yoshie-san ALWAYS gets me right.</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-0.5deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">アトランタ周辺の日本人が最も多く通っているであろう美容室</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— HATENA BLOG</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(1.3deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">20年以上Yoshieさんに切ってもらってますが、最高です！子供達も小さいときからずっとお世話になってます！いつもありがとうございます！</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— H.S.</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Aya went above and beyond.</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(0.6deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">This spot is LEGIT thank you yoshie!!!</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1.4deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">施術内容や質も日本の美容室と然程変わらない</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— SEESAA BLOG</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(0.9deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">Aya is the best stylist I have ever worked with!</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-0.5deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Seriously, yoshie did such a great job.</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(1.3deg)">
-<span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">I love this place. My go to. Aya is amazing.</blockquote>
-<figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
-</figure>
-
-<figure aria-hidden="true" style="margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(-1deg)">
+<figure class="lg-rvc" data-tilt="-1" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
 <blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">日本人経営 最高</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— GOOGLE</figcaption>
 </figure>
 
 </div>
-</div>
+<div style="display:flex;justify-content:center;gap:16px;margin-top:6px"><button type="button" aria-label="前へ" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="次へ" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
 
 
 </section>
@@ -671,17 +608,16 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
 <h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.voiceSub}}</h2>
 </div>
-<div id="lg-marq" class="lg-marquee m-voice" onPointerDown="{{mqDown}}" onPointerMove="{{mqMove}}" onPointerUp="{{mqUp}}" onPointerCancel="{{mqUp}}" onMouseEnter="{{mqEnter}}" onMouseLeave="{{mqLeave}}" style="margin-top:56px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab">
-<div class="lg-track" style="display:flex;gap:28px;width:max-content;padding:18px 14px 30px">
+<div id="lg-rv" class="m-rv" onPointerDown="{{rvDown}}" onPointerUp="{{rvUp}}" onPointerCancel="{{rvUp}}" onWheel="{{rvWheel}}" onMouseEnter="{{rvEnter}}" onMouseLeave="{{rvLeave}}" style="position:relative;height:330px;margin-top:40px;overflow:hidden;touch-action:pan-y;user-select:none">
 <sc-for list="{{reviews}}" as="r" hint-placeholder-count="6">
-<figure aria-hidden="{{r.dup}}" onClick="{{r.open}}" style="{{r.style}}">
+<figure class="lg-rvc" data-tilt="{{r.tilt}}" onClick="{{r.open}}" style="{{r.style}}">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">&#8220;</span>
 <blockquote class="{{r.qCls}}" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:{{r.qSize}};font-weight:400;line-height:1.35;color:#2C3135">{{r.q}}</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— {{r.src}}</figcaption>
 </figure>
 </sc-for>
 </div>
-</div>
+<div style="display:flex;justify-content:center;gap:16px;margin-top:6px"><button type="button" aria-label="{{t.prev}}" onClick="{{rvPrev}}" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="{{t.next}}" onClick="{{rvNext}}" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
 
 <sc-if value="{{revOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box">
@@ -869,11 +805,11 @@ class Component extends DCLogic {
       { q: '日本人経営 最高', src: 'GOOGLE' }
     ];
     const TILT = [-1.4, 0.9, -0.5, 1.3, -1, 0.6];
-    const cardStyle = (i) => 'margin:0;flex:none;width:300px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transform:rotate(' + TILT[i % TILT.length] + 'deg)';
+    const cardStyle = (i) => 'position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity';
     const phone = () => { try { return window.matchMedia('(max-width:640px)').matches; } catch (_) { return false; } };
     const RN = REV.length;
-    const rOpenAt = (i) => () => { if (phone()) this.setState({ rev: i }); };
-    const qLong = (q) => q.length > 40; const reviews = REV.map((r, i) => ({ ...r, dup: 'false', style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '19px' : '27px', qCls: qLong(r.q) ? 'm-qlong' : '' })).concat(REV.map((r, i) => ({ ...r, dup: 'true', style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '19px' : '27px', qCls: qLong(r.q) ? 'm-qlong' : '' })));
+    const rOpenAt = (i) => () => { if (phone() && !this._rvSwiped) this.setState({ rev: i }); };
+    const qLong = (q) => q.length > 40; const reviews = REV.map((r, i) => ({ ...r, tilt: String(TILT[i % TILT.length]), style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '19px' : '27px', qCls: qLong(r.q) ? 'm-qlong' : '' }));
     const R = this.state.rev;
     const rGo = (d) => this.setState({ rev: (this.state.rev + d + RN) % RN });
     const rPrev = () => rGo(-1), rNext = () => rGo(1), rClose = () => this.setState({ rev: null });
@@ -886,21 +822,72 @@ class Component extends DCLogic {
     const mqEnter = () => { if (!phone()) this._mqHover = true; };
     const mqLeave = () => { this._mqHover = false; };
     const mqUp = (e) => { this._mqHold = Date.now() + 1500; if (this._mqDrag) { this._mqDrag = null; try { e.currentTarget.classList.remove('lg-drag'); } catch (_) {} } };
-    if (!this._mqLoop && typeof window !== 'undefined' && window.requestAnimationFrame) {
-      this._mqLoop = true; this._mqHold = 0;
-      const step = () => {
-        const el = document.getElementById('lg-marq');
-        if (el && !this._mqHover && Date.now() > this._mqHold && this.state.rev === null) {
-          this._mqPos = (this._mqPos === undefined ? el.scrollLeft : this._mqPos) + (phone() ? 0.6 : 1);
-          const half = el.scrollWidth / 2;
-          if (half > 0 && this._mqPos >= half) this._mqPos -= half;
-          el.scrollLeft = this._mqPos;
-        } else if (el) { const half = el.scrollWidth / 2; if (!this._mqDrag && half > 0) { if (el.scrollLeft < 2) el.scrollLeft += half; else if (el.scrollLeft >= half) el.scrollLeft -= half; } this._mqPos = el.scrollLeft; }
-        window.requestAnimationFrame(step);
+
+    if (!this._fxInit && typeof window !== 'undefined') {
+      this._fxInit = true; this._rvIdx = 0; this._rvShown = false; this._rvTimer = null; this._danced = false;
+      const self = this;
+      const reduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
+      this._rvCards = () => Array.from(document.querySelectorAll('#lg-rv .lg-rvc'));
+      this._rvW = () => (phone() ? Math.min(window.innerWidth * 0.44, 200) : 360);
+      this._rvOff = (slot) => { const w = self._rvW(), g = phone() ? 10 : 30; return (slot === 0 ? -1 : 1) * (w / 2 + g / 2); };
+      this._rvPair = (k) => { const n = self._rvCards().length; return n ? [((k % n) + n) % n, (((k + 1) % n) + n) % n] : []; };
+      this._rvBase = (el, slot) => 'translate(-50%,-50%) translateX(' + self._rvOff(slot) + 'px) rotate(' + (el.dataset.tilt || 0) + 'deg)';
+      this._rvPlace = () => {
+        const cards = self._rvCards(); const p = self._rvShown ? self._rvPair(self._rvIdx) : [];
+        cards.forEach((el, i) => { const sl = p.indexOf(i); el.style.width = self._rvW() + 'px';
+          if (sl >= 0) { el.style.transform = self._rvBase(el, sl); el.style.opacity = '1'; el.style.pointerEvents = 'auto'; el.removeAttribute('aria-hidden'); }
+          else { el.style.transform = 'translate(-50%,-50%)'; el.style.opacity = '0'; el.style.pointerEvents = 'none'; el.setAttribute('aria-hidden', 'true'); } });
       };
-      window.requestAnimationFrame(step);
+      this._rvGo = (dir) => {
+        const cards = self._rvCards(); if (!cards.length) return;
+        const old = self._rvShown ? self._rvPair(self._rvIdx) : [];
+        if (self._rvShown) self._rvIdx += 2 * dir; self._rvShown = true;
+        const now = self._rvPair(self._rvIdx); const vw = window.innerWidth; const rm = reduce();
+        cards.forEach((el) => { el.style.width = self._rvW() + 'px'; });
+        old.forEach((i, sl) => { if (now.indexOf(i) >= 0) return; const el = cards[i];
+          el.style.pointerEvents = 'none'; el.setAttribute('aria-hidden', 'true');
+          if (rm || !el.animate) { el.style.opacity = '0'; return; }
+          const from = self._rvBase(el, sl);
+          const to = 'translate(-50%,-50%) translateX(' + (self._rvOff(sl) + dir * vw * 0.7) + 'px) rotate(' + (dir * 30) + 'deg) scale(.8)';
+          el.style.opacity = '0'; el.style.transform = 'translate(-50%,-50%)';
+          el.animate([{ transform: from, opacity: 1 }, { transform: to, opacity: 0 }], { duration: 650, easing: 'cubic-bezier(.5,0,.75,.3)' }); });
+        now.forEach((i, sl) => { const el = cards[i]; const to = self._rvBase(el, sl);
+          el.style.transform = to; el.style.opacity = '1'; el.style.pointerEvents = 'auto'; el.removeAttribute('aria-hidden');
+          if (rm || !el.animate) return;
+          const from = 'translate(-50%,-50%) translateX(' + (self._rvOff(sl) - dir * vw * 0.75) + 'px) rotate(' + (-dir * 720) + 'deg) scale(.5)';
+          el.animate([{ transform: from, opacity: 0 }, { transform: to, opacity: 1, offset: 0.85 }, { transform: to, opacity: 1 }],
+            { duration: 1300, delay: (dir > 0 ? (1 - sl) : sl) * 180 + (old.length ? 200 : 0), easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }); });
+      };
+      this._rvTick = () => { clearTimeout(self._rvTimer); self._rvTimer = setTimeout(() => {
+        if (!self._rvHover && !document.hidden && self.state.rev === null && self._rvVisible) self._rvGo(1); self._rvTick(); }, 6000); };
+      this._rvStep = (d) => { self._rvGo(d); self._rvTick(); };
+      this._dance = () => { const ms = Array.from(document.querySelectorAll('#staff .lg-member'));
+        ms.forEach((m, i) => { m.style.animationDelay = (i * 0.12) + 's'; m.classList.add('lg-dance'); });
+        setTimeout(() => ms.forEach((m) => m.classList.remove('lg-dance')), 5600); };
+      this._fx = () => {
+        if (self._obs) self._obs.disconnect();
+        self._rvPlace();
+        const st = document.getElementById('staff'), vc = document.getElementById('voice');
+        if (!('IntersectionObserver' in window)) { self._rvVisible = true; if (!self._rvShown) { self._rvGo(1); self._rvTick(); } return; }
+        self._obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+          if (en.target.id === 'voice') { self._rvVisible = en.isIntersecting; if (en.isIntersecting && !self._rvShown) { self._rvGo(1); self._rvTick(); } }
+          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; self._dance(); }
+        }), { threshold: 0.25 });
+        if (st) self._obs.observe(st); if (vc) self._obs.observe(vc);
+      };
+      let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => self._rvPlace(), 150); });
     }
-    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, mqDown, mqMove, mqUp, mqEnter, mqLeave };
+    if (typeof window !== 'undefined') setTimeout(() => { try { this._fx(); } catch (_) {} }, 0);
+    const rvPrev = () => this._rvStep(-1), rvNext = () => this._rvStep(1);
+    const rvDown = (e) => { if (e.target.closest && e.target.closest('button')) return; this._rvD = { x: e.clientX, y: e.clientY }; };
+    const rvUp = (e) => { const d = this._rvD; this._rvD = null; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { this._rvSwiped = true; setTimeout(() => { this._rvSwiped = false; }, 80); this._rvStep(dx > 0 ? 1 : -1); } };
+    const rvWheel = (e) => { const ax = Math.abs(e.deltaX), ay = Math.abs(e.deltaY); if (ax <= ay) return; e.preventDefault();
+      const now = Date.now(); if (this._rvWLock && now < this._rvWLock) return; this._rvWAcc = (this._rvWAcc || 0) + e.deltaX;
+      if (Math.abs(this._rvWAcc) > 40) { const d = this._rvWAcc < 0 ? 1 : -1; this._rvWAcc = 0; this._rvWLock = now + 900; this._rvStep(d); } };
+    const rvEnter = () => { if (!phone()) this._rvHover = true; };
+    const rvLeave = () => { this._rvHover = false; };
+    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, rvPrev, rvNext, rvDown, rvUp, rvWheel, rvEnter, rvLeave };
     const GAL = [
       { src: IMG['4e2cff3512ae397a908cddb9e72d541d'], alt: t.altFloor, cap: 'THE SALON' },
       { src: IMG['2ec4271ad619d9f17142abb88e1716ae'], alt: t.altLounge, cap: 'LOUNGE & RECEPTION' },
