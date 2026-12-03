@@ -112,7 +112,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:203px;--y:-39px;--r:9deg;animation-delay:2.07s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:-261px;--y:46px;--r:-13deg;animation-delay:2.22s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:489px;--y:39px;--r:10deg;animation-delay:2.36s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-181px;--y:44px;--r:-8deg;animation-delay:2.55s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:-336px;--y:54px;--r:-8deg;animation-delay:2.46s,4.38s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-176px;--y:-17px;--r:-7deg;animation-delay:2.03s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:297px;--y:21px;--r:10deg;animation-delay:2.28s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:-489px;--y:-27px;--r:-13deg;animation-delay:2.32s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:251px;--y:12px;--r:11deg;animation-delay:2.40s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:-499px;--y:-27px;--r:-6deg;animation-delay:2.45s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">Japanese stylists, refined Japanese techniques,
 and a personalized approach to every client.</p>
@@ -828,9 +828,10 @@ class Component extends DCLogic {
       const self = this;
       const reduce = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; } };
       this._rvCards = () => Array.from(document.querySelectorAll('#lg-rv .lg-rvc'));
-      this._rvW = () => (phone() ? Math.min(window.innerWidth * 0.44, 200) : 360);
-      this._rvOff = (slot) => { const w = self._rvW(), g = phone() ? 10 : 30; return (slot === 0 ? -1 : 1) * (w / 2 + g / 2); };
-      this._rvPair = (k) => { const n = self._rvCards().length; return n ? [((k % n) + n) % n, (((k + 1) % n) + n) % n] : []; };
+      this._rvK = () => (phone() ? 2 : 3);
+      this._rvW = () => (phone() ? Math.min(window.innerWidth * 0.44, 200) : Math.min(360, (window.innerWidth - 120) / 3));
+      this._rvOff = (slot) => { const w = self._rvW(), g = phone() ? 10 : 30, k = self._rvK(); return (slot - (k - 1) / 2) * (w + g); };
+      this._rvPair = (k) => { const n = self._rvCards().length, c = Math.min(self._rvK(), n); const out = []; for (let j = 0; j < c; j++) out.push((((k + j) % n) + n) % n); return out; };
       this._rvBase = (el, slot) => 'translate(-50%,-50%) translateX(' + self._rvOff(slot) + 'px) rotate(' + (el.dataset.tilt || 0) + 'deg)';
       this._rvPlace = () => {
         const cards = self._rvCards(); const p = self._rvShown ? self._rvPair(self._rvIdx) : [];
@@ -841,7 +842,7 @@ class Component extends DCLogic {
       this._rvGo = (dir) => {
         const cards = self._rvCards(); if (!cards.length) return;
         const old = self._rvShown ? self._rvPair(self._rvIdx) : [];
-        if (self._rvShown) self._rvIdx += 2 * dir; self._rvShown = true;
+        if (self._rvShown) self._rvIdx += self._rvK() * dir; self._rvShown = true;
         const now = self._rvPair(self._rvIdx); const vw = window.innerWidth; const rm = reduce();
         cards.forEach((el) => { el.style.width = self._rvW() + 'px'; });
         old.forEach((i, sl) => { if (now.indexOf(i) >= 0) return; const el = cards[i];
@@ -856,7 +857,7 @@ class Component extends DCLogic {
           if (rm || !el.animate) return;
           const from = 'translate(-50%,-50%) translateX(' + (self._rvOff(sl) - dir * vw * 0.75) + 'px) rotate(' + (-dir * 720) + 'deg) scale(.5)';
           el.animate([{ transform: from, opacity: 0 }, { transform: to, opacity: 1, offset: 0.85 }, { transform: to, opacity: 1 }],
-            { duration: 1300, delay: (dir > 0 ? (1 - sl) : sl) * 180 + (old.length ? 200 : 0), easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }); });
+            { duration: 1300, delay: (dir > 0 ? (now.length - 1 - sl) : sl) * 180 + (old.length ? 200 : 0), easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }); });
       };
       this._rvTick = () => { clearTimeout(self._rvTimer); self._rvTimer = setTimeout(() => {
         if (!self._rvHover && !document.hidden && self.state.rev === null && self._rvVisible) self._rvGo(1); self._rvTick(); }, 6000); };
