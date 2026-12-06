@@ -95,11 +95,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 @keyframes lgcs{0%{left:0}85%{opacity:1}100%{left:100%;opacity:0}}
 @keyframes lgct{to{transform:translateY(-101%)}}@keyframes lgcb{to{transform:translateY(101%)}}
 @keyframes lgsc{from{scale:1.16}to{scale:1}}
-.lg-st-pre .lg-member img{clip-path:inset(100% 0 0 0)}.lg-st-pre .lg-member>span{opacity:0}
-.lg-st-in .lg-member img{animation:lgwipe 1.25s cubic-bezier(.7,0,.2,1) both}.lg-st-in .lg-member>span{animation:lgfu .9s cubic-bezier(.2,.7,.2,1) both}
-.lg-st-in .lg-member:nth-child(2) img{animation-delay:.18s}.lg-st-in .lg-member:nth-child(3) img{animation-delay:.36s}.lg-st-in .lg-member:nth-child(4) img{animation-delay:.54s}
-.lg-st-in .lg-member:nth-child(1)>span{animation-delay:.7s}.lg-st-in .lg-member:nth-child(2)>span{animation-delay:.88s}.lg-st-in .lg-member:nth-child(3)>span{animation-delay:1.06s}.lg-st-in .lg-member:nth-child(4)>span{animation-delay:1.24s}
-@keyframes lgwipe{from{clip-path:inset(100% 0 0 0);filter:grayscale(1) brightness(1.15)}60%{filter:grayscale(.6)}to{clip-path:inset(0 0 0 0);filter:none}}
+.lg-st-pre .lg-member{opacity:0}
 .lg-igt{display:flex;width:max-content;animation:lgscroll 80s linear infinite}.lg-igwrap:hover .lg-igt,.lg-igwrap:active .lg-igt{animation-play-state:paused}.lg-igt>.lg-igc{margin-right:18px}
 @media (max-width:640px){
 #styles{padding:64px 0 0 !important}.m-ighead{padding:0 16px !important}.m-ighead h2{font-size:22px !important}.m-ig{padding:6px 0 14px !important;margin-top:24px !important}.lg-igt{animation-duration:60s !important}.lg-igt>.lg-igc{margin-right:12px !important;width:280px !important;height:450px !important}.lg-igt iframe{width:280px !important}
@@ -152,7 +148,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div class="lg-scroll" aria-hidden="true">SCROLL<i></i></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:84px;letter-spacing:.62em;padding-left:.62em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-177px;--y:30px;--r:-13deg;animation-delay:2.00s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:170px;--y:40px;--r:9deg;animation-delay:2.09s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:354px;--y:12px;--r:7deg;animation-delay:2.25s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-189px;--y:-38px;--r:-8deg;animation-delay:2.47s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:-185px;--y:10px;--r:-9deg;animation-delay:2.61s,4.38s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:84px;letter-spacing:.62em;padding-left:.62em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:461px;--y:24px;--r:11deg;animation-delay:2.01s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:176px;--y:53px;--r:7deg;animation-delay:2.10s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:390px;--y:32px;--r:9deg;animation-delay:2.23s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-382px;--y:1px;--r:-9deg;animation-delay:2.38s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:355px;--y:-44px;--r:4deg;animation-delay:2.63s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">日本人スタイリストによる、
 日本の技術と細やかなカウンセリング。</p>
@@ -998,6 +994,23 @@ class Component extends DCLogic {
       this._rvTick = () => { clearTimeout(self._rvTimer); self._rvTimer = setTimeout(() => {
         if (!self._rvHover && !document.hidden && self.state.rev === null && self._rvVisible) self._rvGo(1); self._rvTick(); }, 6000); };
       this._rvStep = (d) => { self._rvGo(d); self._rvTick(); };
+      this._deal = (sec) => {
+        const ms = [...sec.querySelectorAll('.lg-member')]; if (!ms.length) { sec.classList.remove('lg-st-pre'); return; }
+        const box = ms[0].parentElement; const br = box.getBoundingClientRect(); const cx = br.left + br.width / 2;
+        const rot = [-9, 6, -5, 8], ease = 'cubic-bezier(.22,.8,.24,1)';
+        const anims = ms.map((m, i) => { const r = m.getBoundingClientRect(); const dx = cx - (r.left + r.width / 2); const d = i * 120; m.style.position = 'relative'; m.style.zIndex = String(10 + ms.length - i);
+          const a = m.animate([
+            { transform: `translate(${dx}px, 70px) rotate(${rot[i % 4]}deg) scale(.84)`, opacity: 0, offset: 0 },
+            { transform: `translate(${dx}px, 30px) rotate(${rot[i % 4]}deg) scale(.88)`, opacity: 1, offset: .16 },
+            { transform: 'translate(0, 0) rotate(0deg) scale(1)', offset: .72 },
+            { transform: 'translate(0, -10px) rotate(0deg) scale(1.02)', offset: .84 },
+            { transform: 'none', opacity: 1, offset: 1 }], { duration: 1600, delay: d, easing: ease, fill: 'backwards' });
+          const im = m.querySelector('img'); if (im) im.animate([{ filter: 'grayscale(1) brightness(1.08)' }, { filter: 'none' }], { duration: 1100, delay: d + 900, easing: 'ease-out', fill: 'backwards' });
+          const sp = m.querySelector(':scope > span'); if (sp) sp.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: d + 1250, easing: ease, fill: 'backwards' });
+          return a; });
+        sec.classList.remove('lg-st-pre');
+        Promise.all(anims.map((a) => a.finished)).then(() => ms.forEach((m) => { m.style.zIndex = ''; })).catch(() => {});
+      };
       this._dance = () => { const ms = Array.from(document.querySelectorAll('#staff .lg-member'));
         ms.forEach((m, i) => { m.style.animationDelay = (i * 0.12) + 's'; m.classList.add('lg-dance'); });
         setTimeout(() => ms.forEach((m) => m.classList.remove('lg-dance')), 5600); };
@@ -1008,7 +1021,7 @@ class Component extends DCLogic {
         if (!('IntersectionObserver' in window)) { self._rvVisible = true; if (!self._rvShown) { self._rvGo(1); self._rvTick(); } return; }
         self._obs = new IntersectionObserver((ents) => ents.forEach((en) => {
           if (en.target.id === 'voice') { self._rvVisible = en.isIntersecting; if (en.isIntersecting && !self._rvShown) { self._rvGo(1); self._rvTick(); } }
-          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; en.target.classList.remove('lg-st-pre'); en.target.classList.add('lg-st-in'); }
+          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; self._deal(en.target); }
         }), { threshold: 0.25 });
         const ph = document.querySelector('.lg-photo');
         if (ph && !reduce()) {
