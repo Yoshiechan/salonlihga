@@ -82,6 +82,19 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .lg-pre{opacity:0}.lg-in{animation:lgfu 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lgfu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .m-bar{display:none}
+.lg-cutp,.lg-cutl,.lg-cuts{display:none}
+.lg-cut-pre .lg-cutp{display:block;position:absolute;left:0;right:0;height:50.5%;background:#2C3135;z-index:2}.lg-cutp.t{top:0}.lg-cutp.b{bottom:0}
+.lg-cut-pre .lg-cutl{display:block;position:absolute;left:0;top:50%;width:100%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),#FFFFFF);transform:scaleX(0);transform-origin:left;z-index:3}
+.lg-cut-pre .lg-cuts{display:block;position:absolute;top:50%;left:0;transform:translate(-50%,-50%);z-index:4;filter:drop-shadow(0 0 6px rgba(255,255,255,.5))}
+.lg-cut-pre img{scale:1.16}
+.lg-cut-go .lg-cutl{animation:lgcl 1s cubic-bezier(.6,0,.3,1) forwards,lgfo .35s 1.05s forwards}
+.lg-cut-go .lg-cuts{animation:lgcs 1s cubic-bezier(.6,0,.3,1) forwards}
+.lg-cut-go .lg-cutp.t{animation:lgct 1.15s cubic-bezier(.75,0,.2,1) .95s forwards}.lg-cut-go .lg-cutp.b{animation:lgcb 1.15s cubic-bezier(.75,0,.2,1) .95s forwards}
+.lg-cut-go img{animation:lgsc 2.4s cubic-bezier(.2,.7,.2,1) .95s forwards}
+@keyframes lgcl{to{transform:scaleX(1)}}@keyframes lgfo{to{opacity:0}}
+@keyframes lgcs{0%{left:0}85%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes lgct{to{transform:translateY(-101%)}}@keyframes lgcb{to{transform:translateY(101%)}}
+@keyframes lgsc{from{scale:1.16}to{scale:1}}
 .lg-st-pre .lg-member img{clip-path:inset(100% 0 0 0)}.lg-st-pre .lg-member>span{opacity:0}
 .lg-st-in .lg-member img{animation:lgwipe 1.25s cubic-bezier(.7,0,.2,1) both}.lg-st-in .lg-member>span{animation:lgfu .9s cubic-bezier(.2,.7,.2,1) both}
 .lg-st-in .lg-member:nth-child(2) img{animation-delay:.18s}.lg-st-in .lg-member:nth-child(3) img{animation-delay:.36s}.lg-st-in .lg-member:nth-child(4) img{animation-delay:.54s}
@@ -139,7 +152,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div class="lg-scroll" aria-hidden="true">SCROLL<i></i></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:84px;letter-spacing:.62em;padding-left:.62em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:380px;--y:48px;--r:9deg;animation-delay:2.16s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:264px;--y:39px;--r:4deg;animation-delay:2.19s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:-478px;--y:-6px;--r:-11deg;animation-delay:2.29s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:303px;--y:-31px;--r:5deg;animation-delay:2.40s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:367px;--y:36px;--r:7deg;animation-delay:2.52s,4.38s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:84px;letter-spacing:.62em;padding-left:.62em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-177px;--y:30px;--r:-13deg;animation-delay:2.00s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:170px;--y:40px;--r:9deg;animation-delay:2.09s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:354px;--y:12px;--r:7deg;animation-delay:2.25s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-189px;--y:-38px;--r:-8deg;animation-delay:2.47s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:-185px;--y:10px;--r:-9deg;animation-delay:2.61s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">日本人スタイリストによる、
 日本の技術と細やかなカウンセリング。</p>
@@ -319,15 +332,15 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 </div>
 </section>
 
-<figure class="lg-photo" style="margin:0;height:600px;overflow:hidden;background:#7E878E" data-rk="15"><img src="/images/perm.jpg" alt="シャンプー台でパーマの施術をするリーガのスタイリスト" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%"></figure>
+<figure class="lg-photo lg-cut-pre" style="position:relative;margin:0;height:600px;overflow:hidden;background:#7E878E"><img src="/images/perm.jpg" alt="シャンプー台でパーマの施術をするリーガのスタイリスト" loading="lazy" style="position:absolute;left:0;top:-12%;display:block;width:100%;height:124%;object-fit:cover;object-position:center 22%"><div class="lg-cutp t" aria-hidden="true"></div><div class="lg-cutp b" aria-hidden="true"></div><div class="lg-cutl" aria-hidden="true"></div><svg class="lg-cuts" aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"><circle cx="5" cy="7" r="2.8"></circle><circle cx="5" cy="17" r="2.8"></circle><path d="M7.4 8.5 21 16.5M7.4 15.5 21 7.5"></path></svg></figure>
 
 <section id="salon">
 <div class="m-pad" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
-<div><p class="lg-eye" data-rk="16"><span class="m-num">04</span><i aria-hidden="true"></i>THE SALON</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="17" class="">サロン</h2></div>
+<div><p class="lg-eye" data-rk="15"><span class="m-num">04</span><i aria-hidden="true"></i>THE SALON</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="16" class="">サロン</h2></div>
 <p class="m-p" style="margin:0;flex:0 1 520px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2;color:#4A5156">上品なフレームのミラーと白いチェアが並ぶ、明るく広々とした空間。くつろげるラウンジから心地よいスタイリングスペースまで、自宅のようにリラックスしていただけるよう細部までこだわっています。</p>
 </div>
-<div class="m-gal" style="display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:2 1 460px;min-width:0" data-rk="18" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_floor.jpg" alt="レセプションからシャンプー台まで見渡した店内" style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">THE SALON</figcaption></figure><figure style="margin:0;flex:1 1 280px;min-width:0" data-rk="19" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_lounge.jpg" alt="ソファとアートのあるラウンジとレセプション" style="display:block;width:100%;height:340px;object-fit:cover;object-position:30% center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">LOUNGE &amp; RECEPTION</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="20" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_stations.jpg" alt="大きなミラーが並ぶセット面" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING STATIONS</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="21" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_shampoo.jpg" alt="リクライニングチェアのあるシャンプー台" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">SHAMPOO AREA</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="22" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/s_chair.jpg" alt="白いスタイリングチェアとサイドテーブル" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING CHAIR</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="23" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_art.jpg" alt="ラウンジの壁のオブジェ" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">DETAILS</figcaption></figure></div></div>
+<div class="m-gal" style="display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:2 1 460px;min-width:0" data-rk="17" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_floor.jpg" alt="レセプションからシャンプー台まで見渡した店内" style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">THE SALON</figcaption></figure><figure style="margin:0;flex:1 1 280px;min-width:0" data-rk="18" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_lounge.jpg" alt="ソファとアートのあるラウンジとレセプション" style="display:block;width:100%;height:340px;object-fit:cover;object-position:30% center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">LOUNGE &amp; RECEPTION</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="19" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_stations.jpg" alt="大きなミラーが並ぶセット面" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING STATIONS</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="20" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_shampoo.jpg" alt="リクライニングチェアのあるシャンプー台" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">SHAMPOO AREA</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="21" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/s_chair.jpg" alt="白いスタイリングチェアとサイドテーブル" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING CHAIR</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="22" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_art.jpg" alt="ラウンジの壁のオブジェ" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">DETAILS</figcaption></figure></div></div>
 </div>
 
 
@@ -335,13 +348,13 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <section id="products" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
-<div class="lg-frame" style="flex:1 1 560px;min-width:0" data-rk="24"><img src="/images/p_shelf.jpg" alt="丸い棚に並ぶヘアケア製品" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
+<div class="lg-frame" style="flex:1 1 560px;min-width:0" data-rk="23"><img src="/images/p_shelf.jpg" alt="丸い棚に並ぶヘアケア製品" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
 <div style="flex:1 1 360px;min-width:0">
-<p class="lg-eye" data-rk="25"><span class="m-num">05</span><i aria-hidden="true"></i>PRODUCTS</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="26" class="">プロダクト</h2>
+<p class="lg-eye" data-rk="24"><span class="m-num">05</span><i aria-hidden="true"></i>PRODUCTS</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="25" class="">プロダクト</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1;color:#4A5156;white-space:pre-line" class="m-p">MILBONをはじめとする日本のプロ用ヘアケア製品を中心に、お客様の髪質やお悩みに合わせて厳選して使用しています。
 
 これらの製品は店頭でもお買い求めいただけるので、ご自宅でも美しく健やかな髪を保てます。お客様の髪に合うアイテムを、スタッフがご提案いたします。</p>
-<div class="m-brands" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px" data-rk="27">
+<div class="m-brands" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px" data-rk="26">
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">MILBON</span>
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">ARIMINO</span>
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">HOYU PROSTEP</span>
@@ -356,7 +369,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <section id="voice" style="padding:120px 0;overflow:hidden;background:#E9ECEE">
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
-<p class="lg-eye c" data-rk="28"><span class="m-num">06</span><i aria-hidden="true"></i>VOICES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="29" class="">お客様の声</h2>
+<p class="lg-eye c" data-rk="27"><span class="m-num">06</span><i aria-hidden="true"></i>VOICES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="28" class="">お客様の声</h2>
 </div>
 <div id="lg-rv" class="m-rv" style="position:relative;height:330px;margin-top:40px;overflow:hidden;touch-action:pan-y;user-select:none">
 
@@ -435,7 +448,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <section id="booking" style="background:#33393E;color:#FFFFFF">
 <div class="m-pad m-bk" style="max-width:1240px;margin:0 auto;padding:120px 32px;display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 340px;min-width:0">
-<p class="lg-eye inv" data-rk="30"><span class="m-num">07</span><i aria-hidden="true"></i>RESERVATION</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="31" class="">ご予約</h2>
+<p class="lg-eye inv" data-rk="29"><span class="m-num">07</span><i aria-hidden="true"></i>RESERVATION</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="30" class="">ご予約</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1">当サロンは完全予約制です。1ヶ月先までご予約が埋まることも多いため、お電話またはメールにてお早めのご予約をおすすめいたします。</p>
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:.06em">
 <a href="tel:+16788337005" style="color:#FFFFFF">678-833-7005</a>
@@ -481,18 +494,18 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 </section>
 
 <section id="access" style="max-width:1240px;width:100%;box-sizing:border-box;margin:0 auto;padding:120px 32px">
-<p class="lg-eye" data-rk="32"><span class="m-num">08</span><i aria-hidden="true"></i>ACCESS</p><h2 style="margin:0 0 44px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="33" class="">アクセス</h2>
+<p class="lg-eye" data-rk="31"><span class="m-num">08</span><i aria-hidden="true"></i>ACCESS</p><h2 style="margin:0 0 44px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="32" class="">アクセス</h2>
 <div class="m-acc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 40px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;margin-bottom:44px">
-<div data-rk="34" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">ADDRESS</p><p style="margin:4px 0 0;font-size:18px">4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p></div><div data-rk="35" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">HOURS</p><p style="margin:4px 0 0;font-size:18px">8:30 AM – 6:00 PM</p><p style="margin:0;font-size:13px;color:#5B6369">日・月・水・木・金</p><p style="margin:2px 0 0;font-size:13px;color:#5B6369">定休日：火曜日・土曜日</p></div><div data-rk="36" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">CONTACT</p><p style="margin:4px 0 0"><a href="tel:+16788337005">678-833-7005</a><br><a href="mailto:salonlihga@gmail.com">salonlihga@gmail.com</a></p></div><div data-rk="37" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">PARKING</p><p style="margin:4px 0 0">プラザ内に十分な駐車スペースがございます。エッフェル塔の噴水を目印に、お店の並びを進むと「LIHGA」の看板が見えてきます。</p></div>
+<div data-rk="33" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">ADDRESS</p><p style="margin:4px 0 0;font-size:18px">4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p></div><div data-rk="34" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">HOURS</p><p style="margin:4px 0 0;font-size:18px">8:30 AM – 6:00 PM</p><p style="margin:0;font-size:13px;color:#5B6369">日・月・水・木・金</p><p style="margin:2px 0 0;font-size:13px;color:#5B6369">定休日：火曜日・土曜日</p></div><div data-rk="35" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">CONTACT</p><p style="margin:4px 0 0"><a href="tel:+16788337005">678-833-7005</a><br><a href="mailto:salonlihga@gmail.com">salonlihga@gmail.com</a></p></div><div data-rk="36" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">PARKING</p><p style="margin:4px 0 0">プラザ内に十分な駐車スペースがございます。エッフェル塔の噴水を目印に、お店の並びを進むと「LIHGA」の看板が見えてきます。</p></div>
 </div>
-<div class="m-accgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:960px;margin:0 auto" data-rk="38">
+<div class="m-accgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:960px;margin:0 auto" data-rk="37">
 <div class="m-map" style="min-width:0;min-height:300px;background:#E3E6E8;position:relative"><iframe title="Google Map: LIHGA hair salon" src="https://maps.google.com/maps?q=4500%20Satellite%20Blvd%20Suite%201260%2C%20Duluth%2C%20GA%2030096&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" style="position:absolute;inset:0;display:block;width:100%;height:100%;border:0" allowfullscreen=""></iframe></div>
 <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
 <img src="/images/park2.jpg" alt="駐車場から見たプラザとエッフェル塔のオブジェ" class="m-accimg" style="display:block;width:100%;height:210px;object-fit:cover;object-position:center 62%">
 <img src="/images/ext_front.jpg" alt="店舗入口" class="m-accimg" style="display:block;width:100%;height:210px;object-fit:cover;object-position:center 12%">
 </div>
 </div>
-<figure class="m-aerial" style="max-width:960px;margin:14px auto 0" data-rk="39">
+<figure class="m-aerial" style="max-width:960px;margin:14px auto 0" data-rk="38">
 <div style="position:relative;width:100%;aspect-ratio:2200/1238;overflow:hidden;background:#E3E6E8">
 <img src="/images/aerial.jpg" alt="LIHGAの場所を示したプラザの空撮写真" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
 <div class="m-pin" aria-hidden="true" style="position:absolute;left:62.9%;top:58.7%;transform:translate(-50%,calc(-100% + 6px));display:flex;flex-direction:column;align-items:center;pointer-events:none">
@@ -678,7 +691,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 </div>
 </section>
 
-<figure class="lg-photo" style="margin:0;height:600px;overflow:hidden;background:#7E878E"><img src="{{IMG.09acf1844dbe1c105167d29e3ce1a74c}}" alt="{{t.altPerm}}" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%"></figure>
+<figure class="lg-photo" style="position:relative;margin:0;height:600px;overflow:hidden;background:#7E878E"><img src="{{IMG.09acf1844dbe1c105167d29e3ce1a74c}}" alt="{{t.altPerm}}" loading="lazy" style="position:absolute;left:0;top:-12%;display:block;width:100%;height:124%;object-fit:cover;object-position:center 22%"><div class="lg-cutp t" aria-hidden="true"></div><div class="lg-cutp b" aria-hidden="true"></div><div class="lg-cutl" aria-hidden="true"></div><svg class="lg-cuts" aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"><circle cx="5" cy="7" r="2.8"></circle><circle cx="5" cy="17" r="2.8"></circle><path d="M7.4 8.5 21 16.5M7.4 15.5 21 7.5"></path></svg></figure>
 
 <section id="salon">
 <div class="m-pad" style="max-width:1240px;margin:0 auto;padding:120px 32px">
@@ -997,11 +1010,20 @@ class Component extends DCLogic {
           if (en.target.id === 'voice') { self._rvVisible = en.isIntersecting; if (en.isIntersecting && !self._rvShown) { self._rvGo(1); self._rvTick(); } }
           if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; en.target.classList.remove('lg-st-pre'); en.target.classList.add('lg-st-in'); }
         }), { threshold: 0.25 });
+        const ph = document.querySelector('.lg-photo');
+        if (ph && !reduce()) {
+          if (!self._cutDone) { ph.classList.add('lg-cut-pre');
+            if (!self._cutObs) self._cutObs = new IntersectionObserver((es) => es.forEach((en) => { if (en.intersectionRatio < 0.45 || self._cutDone) return; self._cutDone = true; en.target.classList.add('lg-cut-go'); self._cutObs.unobserve(en.target); }), { threshold: [0, 0.45, 0.7] });
+            self._cutObs.observe(ph); }
+          if (!self._plx) { self._plx = true; let q = 0;
+            const f = () => { q = 0; const el = document.querySelector('.lg-photo'); if (!el) return; const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const p = (r.top + r.height / 2) / innerHeight - 0.5; const im = el.querySelector('img'); if (im) im.style.transform = 'translate3d(0,' + (p * -16).toFixed(2) + '%,0)'; };
+            addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(f); }, { passive: true }); f(); }
+        }
         if (st && !self._danced && !reduce()) st.classList.add('lg-st-pre');
         if (st) self._obs.observe(st); if (vc) self._obs.observe(vc);
         if (!reduce()) { self._seen = self._seen || {}; if (self._rvo) self._rvo.disconnect();
           self._rvo = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; const el = en.target; self._rvo.unobserve(el); self._seen[el.dataset.rk] = 1; el.classList.remove('lg-pre'); el.classList.add('lg-in'); }), { rootMargin: '0px 0px -4% 0px' });
-          document.querySelectorAll('.lg-photo, .lg-eye, .lg-root section h2, #concept .m-p, .m-feat>div, .lg-frame, .m-menu-row>div, .m-gal figure, #products .m-brands, .m-acc>div, .m-accgrid, .m-aerial').forEach((el, i) => { el.dataset.rk = i; if (self._seen[i]) return; el.classList.add('lg-pre'); self._rvo.observe(el); }); }
+          document.querySelectorAll('.lg-eye, .lg-root section h2, #concept .m-p, .m-feat>div, .lg-frame, .m-menu-row>div, .m-gal figure, #products .m-brands, .m-acc>div, .m-accgrid, .m-aerial').forEach((el, i) => { el.dataset.rk = i; if (self._seen[i]) return; el.classList.add('lg-pre'); self._rvo.observe(el); }); }
       };
       let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => self._rvPlace(), 150); });
     }
