@@ -48,12 +48,12 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .lg-hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(.3);animation:lgkb 21s linear infinite}
 .lg-hs img:nth-child(2){animation-delay:7s}.lg-hs img:nth-child(3){animation-delay:14s}
 @keyframes lgkb{0%{opacity:0;transform:scale(1.14)}5%{opacity:1}33%{opacity:1}39%{opacity:0;transform:scale(1.02)}100%{opacity:0;transform:scale(1.02)}}
-.lg-vert{position:absolute;right:46px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;font-family:'Shippori Mincho',serif;font-size:15px;letter-spacing:.55em;color:rgba(255,255,255,.82)}
+.lg-vert{position:absolute;right:46px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:14px;letter-spacing:.6em;color:rgba(255,255,255,.82)}
 .lg-scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.4em;padding-left:.4em;color:rgba(255,255,255,.75)}
 .lg-scroll i{display:block;width:1px;height:46px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));transform-origin:top;animation:lgsl 2.2s ease-in-out infinite}
 @keyframes lgsl{0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .lg-band{overflow:hidden;background:#33393E;color:rgba(255,255,255,.88);padding:20px 0;white-space:nowrap}
-.lg-bt{display:inline-flex;animation:lgscroll 46s linear infinite}.lg-bt span{font-family:'Cormorant Garamond','Shippori Mincho',serif;font-style:italic;font-size:26px;letter-spacing:.08em;padding-right:.6em}
+.lg-bt{display:inline-flex;animation:lgscroll 46s linear infinite}.lg-bt span{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:15px;letter-spacing:.42em;text-transform:uppercase;padding-right:.4em}
 .lg-frame{position:relative}.lg-frame::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid #C9CED1;z-index:0}.lg-frame img{position:relative;z-index:1}
 .lg-pre{opacity:0}.lg-in{animation:lgfu 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lgfu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
@@ -66,14 +66,14 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .lg-igt{display:flex;width:max-content;animation:lgscroll 80s linear infinite}.lg-igwrap:hover .lg-igt,.lg-igwrap:active .lg-igt{animation-play-state:paused}.lg-igt>.lg-igc{margin-right:18px}
 @media (max-width:640px){
 #styles{padding:64px 0 0 !important}.m-ighead{padding:0 16px !important}.m-ighead h2{font-size:22px !important}.m-ig{padding:6px 0 14px !important;margin-top:24px !important}.lg-igt{animation-duration:60s !important}.lg-igt>.lg-igc{margin-right:12px !important;width:280px !important;height:450px !important}.lg-igt iframe{width:280px !important}
-.m-rv{height:250px !important;margin-top:28px !important}.m-rv figure{padding:12px 14px 14px !important;gap:6px !important;border-radius:12px !important;cursor:pointer !important}.m-rv blockquote{font-size:15px !important}.m-rv blockquote.m-qlong{font-size:11.5px !important;line-height:1.6 !important}.m-rv figure>span{height:14px !important;font-size:30px !important}.m-rv figcaption{font-size:8px !important}
+.m-rv{height:250px !important;margin-top:28px !important}.m-rv figure{padding:12px 14px 14px !important;gap:6px !important;border-radius:12px !important;cursor:pointer !important}.m-rv blockquote{font-size:14px !important}.m-rv blockquote.m-qlong{font-size:11px !important;line-height:1.6 !important}.m-rv figure>span{height:14px !important;font-size:30px !important}.m-rv figcaption{font-size:8px !important}
 .lg-scis{width:110px !important;height:47px !important;margin-top:-23.5px !important}
-.lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:540px !important}.lg-band{order:1}.lg-vert{display:none}.lg-scroll{bottom:16px}.lg-band{padding:12px 0}.lg-bt span{font-size:18px}.m-num,.lg-eye i{display:none}.lg-eye{margin-bottom:10px;font-size:9px}.lg-frame::before{inset:12px -10px -10px 12px}.lg-root{padding-bottom:58px}.m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(44,49,53,.96);border-top:1px solid rgba(255,255,255,.12);padding-bottom:env(safe-area-inset-bottom)}.m-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:#FFFFFF;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.2em}.m-bar a+a{border-left:1px solid rgba(255,255,255,.16)}.m-bar a:last-child{background:#FFFFFF;color:#2C3135}.m-stats{order:2}#staff{order:3}#concept{order:4}#styles{order:5}#menu{order:6}#salon{order:7}#products{order:7}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
+.lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:540px !important}.lg-band{order:1}.lg-vert{display:none}.lg-scroll{bottom:16px}.lg-band{padding:12px 0}.lg-bt span{font-size:11px}.m-num,.lg-eye i{display:none}.lg-eye{margin-bottom:10px;font-size:9px}.lg-frame::before{inset:12px -10px -10px 12px}.lg-root{padding-bottom:58px}.m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(44,49,53,.96);border-top:1px solid rgba(255,255,255,.12);padding-bottom:env(safe-area-inset-bottom)}.m-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:#FFFFFF;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.2em}.m-bar a+a{border-left:1px solid rgba(255,255,255,.16)}.m-bar a:last-child{background:#FFFFFF;color:#2C3135}.m-stats{order:2}#staff{order:3}#concept{order:4}#styles{order:5}#menu{order:6}#salon{order:7}#products{order:7}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
 .m-hin{padding:10px 14px !important;gap:8px !important}.m-logo{font-size:15px !important;letter-spacing:.4em !important}.m-social{display:none !important}.m-hr{gap:8px !important}.m-lang button{padding:7px 9px !important;font-size:10px !important;min-height:34px !important}.m-reserve{padding:9px 10px !important;font-size:10px !important;letter-spacing:.12em !important}.m-nav{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;gap:18px !important;font-size:10px !important;letter-spacing:.16em !important;padding-bottom:2px}.m-nav a{white-space:nowrap}
 .m-hero-in{padding:30px 14px 26px !important}.m-hero-in p,.m-hero-in h1{text-shadow:0 1px 10px rgba(0,0,0,.18)}.m-pin span:first-child{font-size:9px !important;letter-spacing:.22em !important;padding:5px 6px 5px 8px !important}.m-pin span:nth-child(2){height:22px !important}.m-pin span:last-child{width:9px !important;height:9px !important}.m-aerial figcaption{font-size:11.5px !important}.m-tag{font-size:9px !important;font-weight:500 !important;letter-spacing:.22em !important;margin-bottom:22px !important}.m-h1{font-size:15vw !important;letter-spacing:.3em !important;padding-left:.3em !important}.m-sub{font-size:11px !important;font-weight:500 !important;margin-top:14px !important;letter-spacing:.2em !important}.m-copy{font-size:13px !important;font-weight:400 !important;line-height:1.9 !important;margin-top:22px !important}.m-cta{margin-top:26px !important;gap:8px !important}.m-cta a{padding:12px 16px !important;font-size:10px !important;letter-spacing:.16em !important}
 .m-stats-g{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px !important;padding:12px 6px !important}.m-stats-g p:first-child{font-size:14px !important}.m-stats-g p+p{font-size:7px !important;letter-spacing:.04em !important;line-height:1.35 !important}
 #concept,#staff,#products,#access{padding:44px 18px !important}.m-pad{padding:44px 18px !important}#voice{padding:44px 0 !important}
-.lg-root h2{font-size:28px !important;margin-top:4px !important;margin-bottom:16px !important;letter-spacing:.06em !important}.lg-root h2.m-lead{font-size:21px !important}.lg-root section p[style*="letter-spacing:.5em"]{font-size:9px !important}.m-p{font-size:12px !important;line-height:1.85 !important}.m-small{font-size:11px !important;margin-bottom:20px !important}.m-con-row{gap:22px !important}.m-feat{font-size:11px !important;gap:10px 14px !important;margin-top:20px !important}
+.lg-root h2{font-size:24px !important;margin-top:4px !important;margin-bottom:16px !important;letter-spacing:.06em !important}.lg-root h2.m-lead{font-size:19px !important}.lg-root section p[style*="letter-spacing:.5em"]{font-size:9px !important}.m-p{font-size:12px !important;line-height:1.85 !important}.m-small{font-size:11px !important;margin-bottom:20px !important}.m-con-row{gap:22px !important}.m-feat{font-size:11px !important;gap:10px 14px !important;margin-top:20px !important}
 .m-menu-head{margin-bottom:24px !important}.m-menu-row{flex-wrap:nowrap !important;gap:14px !important}.m-menu-row>div{flex:1 1 0 !important}.m-menu-row p{font-size:10px !important;line-height:1.6 !important}.m-menu-row span{font-size:11.5px !important}.m-menu-row span span{font-size:9.5px !important;margin-top:2px !important}.m-menu-row>div>div[style*="align-items:baseline"]{gap:6px !important;padding:12px 0 !important}.m-price{font-size:14px !important}.m-svc{flex-direction:column !important;gap:1px !important;padding:9px 0 !important}.m-svc span+span{font-size:9.5px !important}
 .m-team{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.m-tname{font-size:15px !important;letter-spacing:.14em !important}.m-team span span:first-child{font-size:8px !important}.m-team .lg-member>span{padding:10px 2px 2px !important}
 .m-gal{gap:8px !important}.m-gal>div{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px !important}.m-gal>div:first-child{grid-template-columns:1fr}.m-gal img{height:110px !important}.m-gal>div:first-child img{height:190px !important}.m-gal figcaption{font-size:8px !important;margin-top:4px !important}.m-gbtn{cursor:pointer !important}
@@ -139,7 +139,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <section id="concept" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div style="flex:1 1 380px;min-width:0">
-<h2 class="m-lead" style="margin:0 0 28px;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:40px;line-height:1.55;letter-spacing:.04em;white-space:pre-line">{{t.conH}}</h2>
+<h2 class="m-lead" style="margin:0 0 28px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:32px;line-height:1.7;letter-spacing:.06em;white-space:pre-line">{{t.conH}}</h2>
 <p class="m-p" style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.2;color:#4A5156;white-space:pre-line">{{t.conP}}</p>
 <div class="m-feat" style="margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8">
 <div style="border-top:1px solid #C9CED1;padding-top:14px">{{t.f1}}</div>
@@ -155,7 +155,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 </section>
 
 <section id="staff" style="max-width:1240px;margin:0 auto;padding:120px 32px">
-<p class="lg-eye"><span class="m-num">01</span><i aria-hidden="true"></i>OUR TEAM</p><h2 style="margin:0 0 12px;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.staffH}}</h2>
+<p class="lg-eye"><span class="m-num">01</span><i aria-hidden="true"></i>OUR TEAM</p><h2 style="margin:0 0 12px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.staffH}}</h2>
 <p class="m-small" style="margin:0 0 44px;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:#4A5156">{{t.staffHint}}</p>
 <div class="m-team" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
 <sc-for list="{{staff}}" as="s" hint-placeholder-count="4">
@@ -198,7 +198,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <section id="styles" style="padding:110px 0 10px;overflow:hidden">
 <div class="m-ighead" style="padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
-<div><p class="lg-eye"><span class="m-num">02</span><i aria-hidden="true"></i>HAIR STYLES</p><h2 style="margin:0;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.igH}}</h2>
+<div><p class="lg-eye"><span class="m-num">02</span><i aria-hidden="true"></i>HAIR STYLES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.igH}}</h2>
 <p style="margin:12px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#5B6369">{{t.igP}}</p></div>
 <a class="lg-btn" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid #2C3135;padding:12px 22px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:#2C3135;white-space:nowrap">@salon_lihga ↗</a>
 </div>
@@ -216,7 +216,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <section id="menu" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
 <div class="m-pad" style="max-width:1000px;margin:0 auto;padding:120px 32px">
 <div class="m-menu-head" style="text-align:center;margin-bottom:64px">
-<p class="lg-eye c"><span class="m-num">03</span><i aria-hidden="true"></i>MENU</p><h2 style="margin:0 0 0;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.menuH}}</h2>
+<p class="lg-eye c"><span class="m-num">03</span><i aria-hidden="true"></i>MENU</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.menuH}}</h2>
 </div>
 <div class="m-menu-row" style="display:flex;flex-wrap:wrap;gap:64px">
 <div style="flex:1 1 380px;min-width:0">
@@ -224,12 +224,12 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
 <span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Women's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">{{t.women}}</span></span>
 <span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
-<span class="m-price" style="font-family:'Cormorant Garamond','Shippori Mincho',serif;font-size:30px;font-weight:500">$85</span>
+<span class="m-price" style="font-family:'Inter','Noto Sans JP',sans-serif;font-size:24px;font-weight:300">$85</span>
 </div>
 <div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
 <span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Men's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">{{t.men}}</span></span>
 <span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
-<span class="m-price" style="font-family:'Cormorant Garamond','Shippori Mincho',serif;font-size:30px;font-weight:500">$52</span>
+<span class="m-price" style="font-family:'Inter','Noto Sans JP',sans-serif;font-size:24px;font-weight:300">$52</span>
 </div>
 <p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#4A5156">{{t.washIncl}}</p>
 </div>
@@ -253,7 +253,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <section id="salon">
 <div class="m-pad" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
-<div><p class="lg-eye"><span class="m-num">04</span><i aria-hidden="true"></i>THE SALON</p><h2 style="margin:0 0 0;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.salonH}}</h2></div>
+<div><p class="lg-eye"><span class="m-num">04</span><i aria-hidden="true"></i>THE SALON</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.salonH}}</h2></div>
 <p class="m-p" style="margin:0;flex:0 1 520px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2;color:#4A5156">{{t.salonP}}</p>
 </div>
 <div class="m-gal" style="display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:2 1 460px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g0}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.4e2cff3512ae397a908cddb9e72d541d}}" alt="{{t.altFloor}}" style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">THE SALON</figcaption></figure><figure style="margin:0;flex:1 1 280px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g1}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.2ec4271ad619d9f17142abb88e1716ae}}" alt="{{t.altLounge}}" style="display:block;width:100%;height:340px;object-fit:cover;object-position:30% center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">LOUNGE &amp; RECEPTION</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g2}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.bf98469e3624c224f7f08302e2628bdb}}" alt="{{t.altStations}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING STATIONS</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g3}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.cd480f02a0af0232d6bbcb1922779b19}}" alt="{{t.altShampoo}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">SHAMPOO AREA</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g4}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.22a97f645fdf02db5ccccf29dc7730e2}}" alt="{{t.altChairs}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING CHAIR</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g5}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.2a386c27717acbe6fe94e3b1e54bc6a9}}" alt="{{t.altArt}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">DETAILS</figcaption></figure></div></div>
@@ -278,7 +278,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div class="lg-frame" style="flex:1 1 560px;min-width:0"><img src="{{IMG.1f1119927f308093703b70710acfdddf}}" alt="{{t.altShelf}}" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
 <div style="flex:1 1 360px;min-width:0">
-<p class="lg-eye"><span class="m-num">05</span><i aria-hidden="true"></i>PRODUCTS</p><h2 style="margin:0 0 24px;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.prodH}}</h2>
+<p class="lg-eye"><span class="m-num">05</span><i aria-hidden="true"></i>PRODUCTS</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.prodH}}</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1;color:#4A5156;white-space:pre-line" class="m-p">{{t.prodP}}</p>
 <div class="m-brands" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px">
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">MILBON</span>
@@ -295,13 +295,13 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <section id="voice" style="padding:120px 0;overflow:hidden;background:#E9ECEE">
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
-<p class="lg-eye c"><span class="m-num">06</span><i aria-hidden="true"></i>VOICES</p><h2 style="margin:0;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.voiceSub}}</h2>
+<p class="lg-eye c"><span class="m-num">06</span><i aria-hidden="true"></i>VOICES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.voiceSub}}</h2>
 </div>
 <div id="lg-rv" class="m-rv" onPointerDown="{{rvDown}}" onPointerUp="{{rvUp}}" onPointerCancel="{{rvUp}}" onWheel="{{rvWheel}}" onMouseEnter="{{rvEnter}}" onMouseLeave="{{rvLeave}}" style="position:relative;height:330px;margin-top:40px;overflow:hidden;touch-action:pan-y;user-select:none">
 <sc-for list="{{reviews}}" as="r" hint-placeholder-count="6">
 <figure class="lg-rvc" data-tilt="{{r.tilt}}" onClick="{{r.open}}" style="{{r.style}}">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">&#8220;</span>
-<blockquote class="{{r.qCls}}" style="margin:0;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-style:italic;font-synthesis:none;font-size:{{r.qSize}};font-weight:400;line-height:1.35;color:#2C3135">{{r.q}}</blockquote>
+<blockquote class="{{r.qCls}}" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:{{r.qSize}};font-weight:300;line-height:1.35;color:#2C3135">{{r.q}}</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— {{r.src}}</figcaption>
 </figure>
 </sc-for>
@@ -313,7 +313,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <button type="button" aria-label="{{t.close}}" onClick="{{rClose}}" style="position:absolute;inset:0;border:0;padding:0;background:rgba(44,49,53,.55)"></button>
 <figure role="dialog" aria-modal="true" aria-label="{{t.voiceSub}}" class="lg-card" onPointerDown="{{rStart}}" onPointerMove="{{rMove}}" onPointerUp="{{rEnd}}" onPointerCancel="{{rEnd}}" style="position:relative;margin:0;width:min(330px,100%);box-sizing:border-box;padding:28px 28px 22px;background:#FFFFFF;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.3);touch-action:none;user-select:none;display:flex;flex-direction:column;gap:18px">
 <span aria-hidden="true" style="display:block;height:28px;font-family:Georgia,serif;font-size:64px;line-height:1;color:#C9CED1">&#8220;</span>
-<blockquote style="margin:0;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-style:italic;font-synthesis:none;font-size:26px;line-height:1.35;color:#2C3135">{{revCur.q}}</blockquote>
+<blockquote style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:22px;line-height:1.35;color:#2C3135">{{revCur.q}}</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— {{revCur.src}}</figcaption>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
 <button type="button" aria-label="{{t.prev}}" onClick="{{rPrev}}" style="width:44px;height:44px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -329,7 +329,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <section id="booking" style="background:#33393E;color:#FFFFFF">
 <div class="m-pad m-bk" style="max-width:1240px;margin:0 auto;padding:120px 32px;display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 340px;min-width:0">
-<p class="lg-eye inv"><span class="m-num">07</span><i aria-hidden="true"></i>RESERVATION</p><h2 style="margin:0 0 24px;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.bookH}}</h2>
+<p class="lg-eye inv"><span class="m-num">07</span><i aria-hidden="true"></i>RESERVATION</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.bookH}}</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1">{{t.bookP}}</p>
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:.06em">
 <a href="tel:+16788337005" style="color:#FFFFFF">678-833-7005</a>
@@ -363,7 +363,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 </section>
 
 <section id="access" style="max-width:1240px;width:100%;box-sizing:border-box;margin:0 auto;padding:120px 32px">
-<p class="lg-eye"><span class="m-num">08</span><i aria-hidden="true"></i>ACCESS</p><h2 style="margin:0 0 44px;font-family:'Cormorant Garamond','Shippori Mincho',serif;font-weight:400;font-size:52px;line-height:1.15;letter-spacing:.06em">{{t.accessH}}</h2>
+<p class="lg-eye"><span class="m-num">08</span><i aria-hidden="true"></i>ACCESS</p><h2 style="margin:0 0 44px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.accessH}}</h2>
 <div class="m-acc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 40px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;margin-bottom:44px">
 <div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">ADDRESS</p><p style="margin:4px 0 0;font-size:18px">4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">HOURS</p><p style="margin:4px 0 0;font-size:18px">8:30 AM – 6:00 PM</p><p style="margin:0;font-size:13px;color:#5B6369">{{t.openDays}}</p><p style="margin:2px 0 0;font-size:13px;color:#5B6369">{{t.closed}}</p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">CONTACT</p><p style="margin:4px 0 0"><a href="tel:+16788337005">678-833-7005</a><br><a href="mailto:salonlihga@gmail.com">salonlihga@gmail.com</a></p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">PARKING</p><p style="margin:4px 0 0">{{t.parking}}</p></div>
 </div>
@@ -502,7 +502,7 @@ class Component extends DCLogic {
     const phone = () => { try { return window.matchMedia('(max-width:640px)').matches; } catch (_) { return false; } };
     const RN = REV.length;
     const rOpenAt = (i) => () => { if (phone() && !this._rvSwiped) this.setState({ rev: i }); };
-    const qLong = (q) => q.length > 40; const reviews = REV.map((r, i) => ({ ...r, tilt: String(TILT[i % TILT.length]), style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '17px' : '25px', qCls: qLong(r.q) ? 'm-qlong' : '' }));
+    const qLong = (q) => q.length > 40; const reviews = REV.map((r, i) => ({ ...r, tilt: String(TILT[i % TILT.length]), style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '15px' : '21px', qCls: qLong(r.q) ? 'm-qlong' : '' }));
     const R = this.state.rev;
     const rGo = (d) => this.setState({ rev: (this.state.rev + d + RN) % RN });
     const rPrev = () => rGo(-1), rNext = () => rGo(1), rClose = () => this.setState({ rev: null });
