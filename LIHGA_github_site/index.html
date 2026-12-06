@@ -29,7 +29,7 @@
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Caveat:wght@400;500&family=Klee+One:wght@400&family=Yomogi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&family=Caveat:wght@400;500&family=Klee+One:wght@400&family=Yomogi&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#F4F5F5}
 a{color:#2C3135}a:hover{color:#5B6369}
@@ -66,16 +66,38 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .lg-rvc{cursor:default}
 @keyframes lgletter{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 @keyframes lgscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lg-eye{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.42em;color:#7E878E}
+.lg-eye i{display:block;width:44px;height:1px;background:#B5BBBF}.lg-eye.c{justify-content:center}.lg-eye.inv{color:rgba(255,255,255,.7)}.lg-eye.inv i{background:rgba(255,255,255,.45)}
+.lg-hs{position:absolute;inset:0;overflow:hidden;background:#2C3135}
+.lg-hs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:grayscale(.3);animation:lgkb 21s linear infinite}
+.lg-hs img:nth-child(2){animation-delay:7s}.lg-hs img:nth-child(3){animation-delay:14s}
+@keyframes lgkb{0%{opacity:0;transform:scale(1.14)}5%{opacity:1}33%{opacity:1}39%{opacity:0;transform:scale(1.02)}100%{opacity:0;transform:scale(1.02)}}
+.lg-vert{position:absolute;right:46px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;font-family:'Noto Sans JP',sans-serif;font-weight:300;font-size:14px;letter-spacing:.6em;color:rgba(255,255,255,.82)}
+.lg-scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.4em;padding-left:.4em;color:rgba(255,255,255,.75)}
+.lg-scroll i{display:block;width:1px;height:46px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));transform-origin:top;animation:lgsl 2.2s ease-in-out infinite}
+@keyframes lgsl{0%{transform:scaleY(0)}50%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.lg-band{overflow:hidden;background:#33393E;color:rgba(255,255,255,.88);padding:20px 0;white-space:nowrap}
+.lg-bt{display:inline-flex;animation:lgscroll 46s linear infinite}.lg-bt span{font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:15px;letter-spacing:.42em;text-transform:uppercase;padding-right:.4em}
+.lg-frame{position:relative}.lg-frame::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid #C9CED1;z-index:0}.lg-frame img{position:relative;z-index:1}
+.lg-pre{opacity:0}.lg-in{animation:lgfu 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lgfu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.m-bar{display:none}
+.lg-st-pre .lg-member img{clip-path:inset(100% 0 0 0)}.lg-st-pre .lg-member>span{opacity:0}
+.lg-st-in .lg-member img{animation:lgwipe 1.25s cubic-bezier(.7,0,.2,1) both}.lg-st-in .lg-member>span{animation:lgfu .9s cubic-bezier(.2,.7,.2,1) both}
+.lg-st-in .lg-member:nth-child(2) img{animation-delay:.18s}.lg-st-in .lg-member:nth-child(3) img{animation-delay:.36s}.lg-st-in .lg-member:nth-child(4) img{animation-delay:.54s}
+.lg-st-in .lg-member:nth-child(1)>span{animation-delay:.7s}.lg-st-in .lg-member:nth-child(2)>span{animation-delay:.88s}.lg-st-in .lg-member:nth-child(3)>span{animation-delay:1.06s}.lg-st-in .lg-member:nth-child(4)>span{animation-delay:1.24s}
+@keyframes lgwipe{from{clip-path:inset(100% 0 0 0);filter:grayscale(1) brightness(1.15)}60%{filter:grayscale(.6)}to{clip-path:inset(0 0 0 0);filter:none}}
+.lg-igt{display:flex;width:max-content;animation:lgscroll 80s linear infinite}.lg-igwrap:hover .lg-igt,.lg-igwrap:active .lg-igt{animation-play-state:paused}.lg-igt>.lg-igc{margin-right:18px}
 @media (max-width:640px){
-#styles{padding:64px 0 0 !important}.m-ighead{padding:0 16px !important}.m-ighead h2{font-size:22px !important}.m-ig{padding:6px 16px 14px !important;scroll-padding:0 16px !important;gap:12px !important;margin-top:24px !important}
-.m-rv{height:250px !important;margin-top:28px !important}.m-rv figure{padding:12px 14px 14px !important;gap:6px !important;border-radius:12px !important;cursor:pointer !important}.m-rv blockquote{font-size:16px !important}.m-rv blockquote.m-qlong{font-size:12px !important;line-height:1.5 !important}.m-rv figure>span{height:14px !important;font-size:30px !important}.m-rv figcaption{font-size:8px !important}
+#styles{padding:64px 0 0 !important}.m-ighead{padding:0 16px !important}.m-ighead h2{font-size:22px !important}.m-ig{padding:6px 0 14px !important;margin-top:24px !important}.lg-igt{animation-duration:60s !important}.lg-igt>.lg-igc{margin-right:12px !important;width:280px !important;height:450px !important}.lg-igt iframe{width:280px !important}
+.m-rv{height:250px !important;margin-top:28px !important}.m-rv figure{padding:12px 14px 14px !important;gap:6px !important;border-radius:12px !important;cursor:pointer !important}.m-rv blockquote{font-size:14px !important}.m-rv blockquote.m-qlong{font-size:11px !important;line-height:1.6 !important}.m-rv figure>span{height:14px !important;font-size:30px !important}.m-rv figcaption{font-size:8px !important}
 .lg-scis{width:110px !important;height:47px !important;margin-top:-23.5px !important}
-.lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:0 !important}.m-stats{order:2}#staff{order:3}#concept{order:4}#menu{order:5}#salon{order:6}#products{order:7}#styles{order:8}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
+.lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:540px !important}.lg-band{order:1}.lg-vert{display:none}.lg-scroll{bottom:16px}.lg-band{padding:12px 0}.lg-bt span{font-size:11px}.m-num,.lg-eye i{display:none}.lg-eye{margin-bottom:10px;font-size:9px}.lg-frame::before{inset:12px -10px -10px 12px}.lg-root{padding-bottom:58px}.m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(44,49,53,.96);border-top:1px solid rgba(255,255,255,.12);padding-bottom:env(safe-area-inset-bottom)}.m-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:#FFFFFF;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.2em}.m-bar a+a{border-left:1px solid rgba(255,255,255,.16)}.m-bar a:last-child{background:#FFFFFF;color:#2C3135}.m-stats{order:2}#staff{order:3}#concept{order:4}#styles{order:5}#menu{order:6}#salon{order:7}#products{order:7}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
 .m-hin{padding:10px 14px !important;gap:8px !important}.m-logo{font-size:15px !important;letter-spacing:.4em !important}.m-social{display:none !important}.m-hr{gap:8px !important}.m-lang button{padding:7px 9px !important;font-size:10px !important;min-height:34px !important}.m-reserve{padding:9px 10px !important;font-size:10px !important;letter-spacing:.12em !important}.m-nav{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;gap:18px !important;font-size:10px !important;letter-spacing:.16em !important;padding-bottom:2px}.m-nav a{white-space:nowrap}
 .m-hero-in{padding:30px 14px 26px !important}.m-hero-in p,.m-hero-in h1{text-shadow:0 1px 10px rgba(0,0,0,.18)}.m-pin span:first-child{font-size:9px !important;letter-spacing:.22em !important;padding:5px 6px 5px 8px !important}.m-pin span:nth-child(2){height:22px !important}.m-pin span:last-child{width:9px !important;height:9px !important}.m-aerial figcaption{font-size:11.5px !important}.m-tag{font-size:9px !important;font-weight:500 !important;letter-spacing:.22em !important;margin-bottom:22px !important}.m-h1{font-size:15vw !important;letter-spacing:.3em !important;padding-left:.3em !important}.m-sub{font-size:11px !important;font-weight:500 !important;margin-top:14px !important;letter-spacing:.2em !important}.m-copy{font-size:13px !important;font-weight:400 !important;line-height:1.9 !important;margin-top:22px !important}.m-cta{margin-top:26px !important;gap:8px !important}.m-cta a{padding:12px 16px !important;font-size:10px !important;letter-spacing:.16em !important}
 .m-stats-g{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:4px !important;padding:12px 6px !important}.m-stats-g p:first-child{font-size:14px !important}.m-stats-g p+p{font-size:7px !important;letter-spacing:.04em !important;line-height:1.35 !important}
 #concept,#staff,#products,#access{padding:44px 18px !important}.m-pad{padding:44px 18px !important}#voice{padding:44px 0 !important}
-.lg-root h2{font-size:19px !important;margin-top:10px !important;margin-bottom:16px !important;letter-spacing:.08em !important}.lg-root section p[style*="letter-spacing:.5em"]{font-size:9px !important}.m-p{font-size:12px !important;line-height:1.85 !important}.m-small{font-size:11px !important;margin-bottom:20px !important}.m-con-row{gap:22px !important}.m-feat{font-size:11px !important;gap:10px 14px !important;margin-top:20px !important}
+.lg-root h2{font-size:24px !important;margin-top:4px !important;margin-bottom:16px !important;letter-spacing:.06em !important}.lg-root h2.m-lead{font-size:19px !important}.lg-root section p[style*="letter-spacing:.5em"]{font-size:9px !important}.m-p{font-size:12px !important;line-height:1.85 !important}.m-small{font-size:11px !important;margin-bottom:20px !important}.m-con-row{gap:22px !important}.m-feat{font-size:11px !important;gap:10px 14px !important;margin-top:20px !important}
 .m-menu-head{margin-bottom:24px !important}.m-menu-row{flex-wrap:nowrap !important;gap:14px !important}.m-menu-row>div{flex:1 1 0 !important}.m-menu-row p{font-size:10px !important;line-height:1.6 !important}.m-menu-row span{font-size:11.5px !important}.m-menu-row span span{font-size:9.5px !important;margin-top:2px !important}.m-menu-row>div>div[style*="align-items:baseline"]{gap:6px !important;padding:12px 0 !important}.m-price{font-size:14px !important}.m-svc{flex-direction:column !important;gap:1px !important;padding:9px 0 !important}.m-svc span+span{font-size:9.5px !important}
 .m-team{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important}.m-tname{font-size:15px !important;letter-spacing:.14em !important}.m-team span span:first-child{font-size:8px !important}.m-team .lg-member>span{padding:10px 2px 2px !important}
 .m-gal{gap:8px !important}.m-gal>div{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px !important}.m-gal>div:first-child{grid-template-columns:1fr}.m-gal img{height:110px !important}.m-gal>div:first-child img{height:190px !important}.m-gal figcaption{font-size:8px !important;margin-top:4px !important}.m-gbtn{cursor:pointer !important}
@@ -86,7 +108,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .m-acc{font-size:12px !important;gap:16px !important;margin-bottom:22px !important}.m-acc p[style*="font-size:18px"]{font-size:14px !important}.m-map{min-height:200px !important}.m-accimg{height:auto !important;aspect-ratio:3/2}
 .m-foot{padding:30px 16px 34px !important;gap:8px !important}.m-credit{right:12px !important;bottom:9px !important;font-size:8.5px !important}.m-foot>div{gap:20px !important}.m-foot>div a{padding:0 !important;font-size:11px !important;gap:6px !important}.m-foot>div a svg{width:14px;height:14px}.m-fdot{display:none}.m-fphone{display:block;margin-top:6px}.m-foot span{font-size:10px !important}.m-foot span:first-child{font-size:18px !important}
 }
-@media (prefers-reduced-motion:reduce){.lg-dance{animation:none}.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.lg-igt{animation:none}.lg-igwrap{overflow-x:auto !important}.lg-hs img{animation:none}.lg-hs img:first-child{opacity:1}.lg-bt{animation:none}.lg-scroll i{animation:none}.lg-pre{opacity:1}.lg-in{animation:none}.lg-dance{animation:none}.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
 </style>
 
 <style>img{max-width:100%}@media(max-width:640px){h1{font-size:52px !important}}</style>
@@ -98,23 +120,26 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <header style="position:sticky;top:0;z-index:5;background:rgba(244,245,245,.95);border-bottom:1px solid #D9DDDF">
 <div class="m-hin" style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<a href="#top" class="m-logo" style="text-decoration:none;color:#2C3135;font-weight:500;font-size:20px;letter-spacing:.6em">LIHGA</a>
+<a href="#top" class="m-logo" style="text-decoration:none;color:#2C3135;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:19px;letter-spacing:.62em">LIHGA</a>
 <nav aria-label="メイン" class="m-nav" style="display:flex;flex-wrap:wrap;gap:30px;font-size:12px;font-weight:400;letter-spacing:.24em">
-<a href="#menu" style="text-decoration:none">MENU</a>
 <a href="#staff" style="text-decoration:none">STAFF</a>
+<a href="#styles" style="text-decoration:none">STYLES</a>
+<a href="#menu" style="text-decoration:none">MENU</a>
 <a href="#salon" style="text-decoration:none">SALON</a>
-<a href="#products" style="text-decoration:none">PRODUCTS</a>
 <a href="#access" style="text-decoration:none">ACCESS</a>
 </nav>
 <div class="m-hr" style="display:flex;align-items:center;gap:16px"><a class="m-social" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" aria-label="Instagram @salon_lihga" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#2C3135"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#2C3135"></circle></svg></a><a class="m-social" href="https://www.facebook.com/p/Salon-LIHGA-100063658145614/" target="_blank" rel="noopener" aria-label="Facebook Salon LIHGA" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-12px;color:#2C3135"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg></a><div role="group" aria-label="Language" class="m-lang" style="display:flex;border:1px solid #2C3135"><button type="button" aria-pressed="true" style="cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.12em;padding:10px 14px;min-height:40px;border:0;background:#2C3135;color:#FFFFFF;">ENG</button><button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:.12em;padding:10px 14px;min-height:40px;border:0;background:transparent;color:#2C3135;">日本語</button></div><a class="lg-btn m-reserve" href="#booking" style="text-decoration:none;border:1px solid #2C3135;color:#2C3135;padding:12px 24px;font-size:12px;font-weight:500;letter-spacing:.24em">RESERVE</a></div>
 </div>
 </header>
 
-<section id="top" style="position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 90% 75% at 50% 42%,#8E979D 0%,#737C82 42%,#52595E 100%)">
-<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
+<section id="top" style="position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:max(640px,88vh);background:#2C3135">
+<div class="lg-hs" aria-hidden="true"><img src="/images/c_floor.jpg" alt=""><img src="/images/c_lounge.jpg" alt=""><img src="/images/c_stations.jpg" alt=""></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,27,30,.50) 0%,rgba(24,27,30,.38) 45%,rgba(24,27,30,.70) 100%)"></div>
+<p class="lg-vert" aria-hidden="true">日本の技術で、あなただけの美しさを。</p>
+<div class="lg-scroll" aria-hidden="true">SCROLL<i></i></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-494px;--y:12px;--r:-14deg;animation-delay:2.04s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:-363px;--y:6px;--r:-7deg;animation-delay:2.15s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:-250px;--y:-32px;--r:-4deg;animation-delay:2.35s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:432px;--y:-14px;--r:11deg;animation-delay:2.53s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:298px;--y:-46px;--r:9deg;animation-delay:2.44s,4.38s">A</span></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:84px;letter-spacing:.62em;padding-left:.62em;line-height:1"><span aria-hidden="true" class="lg-l" style="--x:-201px;--y:-58px;--r:-12deg;animation-delay:2.05s,3.90s">L</span><span aria-hidden="true" class="lg-l" style="--x:255px;--y:-57px;--r:7deg;animation-delay:2.20s,4.02s">I</span><span aria-hidden="true" class="lg-l" style="--x:375px;--y:-54px;--r:4deg;animation-delay:2.23s,4.14s">H</span><span aria-hidden="true" class="lg-l" style="--x:-314px;--y:12px;--r:-7deg;animation-delay:2.51s,4.26s">G</span><span aria-hidden="true" class="lg-l" style="--x:173px;--y:-16px;--r:10deg;animation-delay:2.54s,4.38s">A</span></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">Japanese stylists, refined Japanese techniques,
 and a personalized approach to every client.</p>
@@ -124,69 +149,31 @@ and a personalized approach to every client.</p>
 </div>
 </div>
 </section>
-
-
+<div class="lg-band" aria-hidden="true"><div class="lg-bt"><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span></div></div>
 
 <section id="concept" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div style="flex:1 1 380px;min-width:0">
-<h2 style="margin:0 0 28px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:32px;line-height:1.7;letter-spacing:.04em;white-space:pre-line">Japanese craftsmanship.
+<h2 class="m-lead" style="margin:0 0 28px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:32px;line-height:1.7;letter-spacing:.06em;white-space:pre-line" data-rk="0">Japanese craftsmanship.
 Personalized beauty.</h2>
-<p class="m-p" style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.2;color:#4A5156;white-space:pre-line">At LIHGA, our team of Japanese professionals takes the time to understand your unique hair texture, face shape, and lifestyle. We create personalized hairstyles that complement your natural beauty and are easy to maintain, even with minimal styling.
+<p class="m-p" style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.2;color:#4A5156;white-space:pre-line" data-rk="1">At LIHGA, our team of Japanese professionals takes the time to understand your unique hair texture, face shape, and lifestyle. We create personalized hairstyles that complement your natural beauty and are easy to maintain, even with minimal styling.
 
 We use carefully selected professional hair products from Japan for our color and perm services. By working exclusively by appointment, we ensure that every client receives the time, care, and attention they deserve in a calm and relaxing environment.</p>
 <div class="m-feat" style="margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8">
-<div style="border-top:1px solid #C9CED1;padding-top:14px">Personalized and thorough consultations</div>
-<div style="border-top:1px solid #C9CED1;padding-top:14px">Expertise in Asian hair</div>
-<div style="border-top:1px solid #C9CED1;padding-top:14px">Premium professional hair products from Japan</div>
-<div style="border-top:1px solid #C9CED1;padding-top:14px">By appointment only</div>
+<div style="border-top:1px solid #C9CED1;padding-top:14px" data-rk="2" class="">Personalized and thorough consultations</div>
+<div style="border-top:1px solid #C9CED1;padding-top:14px" data-rk="3" class="">Expertise in Asian hair</div>
+<div style="border-top:1px solid #C9CED1;padding-top:14px" data-rk="4" class="">Premium professional hair products from Japan</div>
+<div style="border-top:1px solid #C9CED1;padding-top:14px" data-rk="5" class="">By appointment only</div>
 </div>
 </div>
 <div style="flex:1 1 560px;min-width:0">
-<img src="/images/team.jpg" alt="The four members of the LIHGA team" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover">
+<div class="lg-frame" data-rk="6"><img src="/images/team.jpg" alt="The four members of the LIHGA team" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
 </div>
 </div>
 </section>
 
-<section id="menu" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
-<div class="m-pad" style="max-width:1000px;margin:0 auto;padding:120px 32px">
-<div class="m-menu-head" style="text-align:center;margin-bottom:64px">
-<h2 style="margin:0 0 0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">Menu</h2>
-</div>
-<div class="m-menu-row" style="display:flex;flex-wrap:wrap;gap:64px">
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">CUT</p>
-<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
-<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Women's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">Women</span></span>
-<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
-<span class="m-price" style="font-size:22px;font-weight:400">$85</span>
-</div>
-<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
-<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Men's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">Men</span></span>
-<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
-<span class="m-price" style="font-size:22px;font-weight:400">$52</span>
-</div>
-<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#4A5156">All haircuts include a shampoo and blowout.</p>
-</div>
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">SERVICES</p>
-<div style="font-family:'Noto Sans JP',sans-serif">
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Color</span><span style="font-size:13px;color:#5B6369">カラー</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Highlight</span><span style="font-size:13px;color:#5B6369">ハイライト</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Bleach + Color</span><span style="font-size:13px;color:#5B6369">ブリーチ＋カラー</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Treatment</span><span style="font-size:13px;color:#5B6369">トリートメント</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Straight Perm</span><span style="font-size:13px;color:#5B6369">縮毛矯正</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Perm</span><span style="font-size:13px;color:#5B6369">パーマ</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Digital Perm</span><span style="font-size:13px;color:#5B6369">デジタルパーマ</span></div>
-</div>
-<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.9;color:#4A5156">Every service is personalized to your hair and individual needs. Pricing will be discussed during your consultation.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="staff" style="max-width:1240px;margin:0 auto;padding:120px 32px">
-<h2 style="margin:0 0 12px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">Our Team</h2>
+<section id="staff" style="max-width:1240px;margin:0 auto;padding:120px 32px" class="">
+<p class="lg-eye" data-rk="7"><span class="m-num">01</span><i aria-hidden="true"></i>OUR TEAM</p><h2 style="margin:0 0 12px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="8" class="">Our Team</h2>
 <p class="m-small" style="margin:0 0 44px;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:#4A5156">Select a team member to learn more. Swipe left or right to explore, and swipe down to close.</p>
 <div class="m-team" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
 
@@ -226,13 +213,119 @@ We use carefully selected professional hair products from Japan for our color an
 
 </section>
 
-<section id="salon" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
+<section id="styles" style="padding:110px 0 10px;overflow:hidden">
+<div class="m-ighead" style="padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<div><p class="lg-eye" data-rk="9"><span class="m-num">02</span><i aria-hidden="true"></i>HAIR STYLES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="10" class="">Hair Styles</h2>
+<p style="margin:12px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#5B6369">Recent styles from our Instagram.</p></div>
+<a class="lg-btn" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid #2C3135;padding:12px 22px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:#2C3135;white-space:nowrap">@salon_lihga ↗</a>
+</div>
+<div id="lg-ig" class="m-ig lg-igwrap" style="margin-top:36px;overflow:hidden;padding:6px 0 22px">
+<div class="lg-igt">
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="menu" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
+<div class="m-pad" style="max-width:1000px;margin:0 auto;padding:120px 32px">
+<div class="m-menu-head" style="text-align:center;margin-bottom:64px">
+<p class="lg-eye c" data-rk="11"><span class="m-num">03</span><i aria-hidden="true"></i>MENU</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="12" class="">Menu</h2>
+</div>
+<div class="m-menu-row" style="display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 380px;min-width:0" data-rk="13" class="">
+<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">CUT</p>
+<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
+<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Women's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">Women</span></span>
+<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
+<span class="m-price" style="font-family:'Inter','Noto Sans JP',sans-serif;font-size:24px;font-weight:300">$85</span>
+</div>
+<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
+<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Men's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">Men</span></span>
+<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
+<span class="m-price" style="font-family:'Inter','Noto Sans JP',sans-serif;font-size:24px;font-weight:300">$52</span>
+</div>
+<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#4A5156">All haircuts include a shampoo and blowout.</p>
+</div>
+<div style="flex:1 1 380px;min-width:0" data-rk="14" class="">
+<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">SERVICES</p>
+<div style="font-family:'Noto Sans JP',sans-serif">
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Color</span><span style="font-size:13px;color:#5B6369">カラー</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Highlight</span><span style="font-size:13px;color:#5B6369">ハイライト</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Bleach + Color</span><span style="font-size:13px;color:#5B6369">ブリーチ＋カラー</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Treatment</span><span style="font-size:13px;color:#5B6369">トリートメント</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Straight Perm</span><span style="font-size:13px;color:#5B6369">縮毛矯正</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Perm</span><span style="font-size:13px;color:#5B6369">パーマ</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Digital Perm</span><span style="font-size:13px;color:#5B6369">デジタルパーマ</span></div>
+</div>
+<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.9;color:#4A5156">Every service is personalized to your hair and individual needs. Pricing will be discussed during your consultation.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="salon">
 <div class="m-pad" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
-<div><h2 style="margin:0 0 0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">The Salon</h2></div>
+<div><p class="lg-eye" data-rk="15"><span class="m-num">04</span><i aria-hidden="true"></i>THE SALON</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="16" class="">The Salon</h2></div>
 <p class="m-p" style="margin:0;flex:0 1 520px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2;color:#4A5156">Our bright and spacious salon features elegant framed mirrors and white quilted chairs. From our welcoming lounge to our comfortable styling area, every detail is designed to make you feel relaxed and at home.</p>
 </div>
-<div class="m-gal" style="display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:2 1 460px;min-width:0"><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_floor.jpg" alt="The salon floor, from reception to the shampoo area" style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">THE SALON</figcaption></figure><figure style="margin:0;flex:1 1 280px;min-width:0"><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_lounge.jpg" alt="Lounge with sofas, wall art and the reception counter" style="display:block;width:100%;height:340px;object-fit:cover;object-position:30% center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">LOUNGE &amp; RECEPTION</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_stations.jpg" alt="Row of styling stations with framed mirrors" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING STATIONS</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_shampoo.jpg" alt="Shampoo area with reclining chairs" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">SHAMPOO AREA</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/s_chair.jpg" alt="White quilted styling chair and side table" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING CHAIR</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_art.jpg" alt="Black ring sculpture on the lounge wall" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">DETAILS</figcaption></figure></div></div>
+<div class="m-gal" style="display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:2 1 460px;min-width:0" data-rk="17" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_floor.jpg" alt="The salon floor, from reception to the shampoo area" style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">THE SALON</figcaption></figure><figure style="margin:0;flex:1 1 280px;min-width:0" data-rk="18" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_lounge.jpg" alt="Lounge with sofas, wall art and the reception counter" style="display:block;width:100%;height:340px;object-fit:cover;object-position:30% center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">LOUNGE &amp; RECEPTION</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="19" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_stations.jpg" alt="Row of styling stations with framed mirrors" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING STATIONS</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="20" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_shampoo.jpg" alt="Shampoo area with reclining chairs" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">SHAMPOO AREA</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="21" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/s_chair.jpg" alt="White quilted styling chair and side table" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING CHAIR</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0" data-rk="22" class=""><button type="button" class="m-gbtn" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="/images/c_art.jpg" alt="Black ring sculpture on the lounge wall" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">DETAILS</figcaption></figure></div></div>
 </div>
 
 
@@ -240,13 +333,13 @@ We use carefully selected professional hair products from Japan for our color an
 
 <section id="products" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
-<div style="flex:1 1 560px;min-width:0"><img src="/images/p_shelf.jpg" alt="Hair care products on the round shelf" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
+<div class="lg-frame" style="flex:1 1 560px;min-width:0" data-rk="23"><img src="/images/p_shelf.jpg" alt="Hair care products on the round shelf" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
 <div style="flex:1 1 360px;min-width:0">
-<h2 style="margin:0 0 24px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.12em">Products</h2>
+<p class="lg-eye" data-rk="24"><span class="m-num">05</span><i aria-hidden="true"></i>PRODUCTS</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="25" class="">Products</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1;color:#4A5156;white-space:pre-line" class="m-p">We primarily use professional hair care products from Japan, including MILBON, carefully selected to suit your individual hair type and needs.
 
 Our products are also available for purchase at the salon, allowing you to maintain beautiful, healthy hair at home. Our team will be happy to recommend the best products for your hair.</p>
-<div class="m-brands" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px">
+<div class="m-brands" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px" data-rk="26">
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">MILBON</span>
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">ARIMINO</span>
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">HOYU PROSTEP</span>
@@ -259,135 +352,75 @@ Our products are also available for purchase at the salon, allowing you to maint
 </div>
 </section>
 
-<section id="styles" style="padding:110px 0 10px;overflow:hidden">
-<div class="m-ighead" style="padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
-<div><h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">Hair Styles</h2>
-<p style="margin:12px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#5B6369">Recent styles from our Instagram.</p></div>
-<a class="lg-btn" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid #2C3135;padding:12px 22px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:#2C3135;white-space:nowrap">@salon_lihga ↗</a>
-</div>
-<div id="lg-ig" class="m-ig" style="margin-top:36px;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(32px, calc((100vw - 1240px) / 2 + 32px)) 18px;scroll-padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));align-items:flex-start">
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-
-</div>
-
-</div>
-<div style="display:flex;justify-content:center;gap:16px;margin-top:4px"><button type="button" aria-label="Previous" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="Next" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
-</section>
-
-<section id="voice" style="padding:120px 0;overflow:hidden">
+<section id="voice" style="padding:120px 0;overflow:hidden;background:#E9ECEE">
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
-<h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">Client Testimonials</h2>
+<p class="lg-eye c" data-rk="27"><span class="m-num">06</span><i aria-hidden="true"></i>VOICES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="28" class="">Client Testimonials</h2>
 </div>
 <div id="lg-rv" class="m-rv" style="position:relative;height:330px;margin-top:40px;overflow:hidden;touch-action:pan-y;user-select:none">
 
 <figure class="lg-rvc" data-tilt="-1.4" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Miss Aya's craft is truly one of a kind.</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">Miss Aya's craft is truly one of a kind.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="0.9" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Yoshie-san ALWAYS gets me right.</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">Yoshie-san ALWAYS gets me right.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="-0.5" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">アトランタ周辺の日本人が最も多く通っているであろう美容室</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">アトランタ周辺の日本人が最も多く通っているであろう美容室</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— HATENA BLOG</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="1.3" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">20年以上Yoshieさんに切ってもらってますが、最高です！子供達も小さいときからずっとお世話になってます！いつもありがとうございます！</blockquote>
+<blockquote class="m-qlong" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:15px;font-weight:300;line-height:1.35;color:#2C3135">20年以上Yoshieさんに切ってもらってますが、最高です！子供達も小さいときからずっとお世話になってます！いつもありがとうございます！</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— H.S.</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="-1" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Aya went above and beyond.</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">Aya went above and beyond.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="0.6" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">This spot is LEGIT thank you yoshie!!!</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">This spot is LEGIT thank you yoshie!!!</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="-1.4" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">施術内容や質も日本の美容室と然程変わらない</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">施術内容や質も日本の美容室と然程変わらない</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— SEESAA BLOG</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="0.9" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">Aya is the best stylist I have ever worked with!</blockquote>
+<blockquote class="m-qlong" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:15px;font-weight:300;line-height:1.35;color:#2C3135">Aya is the best stylist I have ever worked with!</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— CLIENT REVIEW</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="-0.5" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">Seriously, yoshie did such a great job.</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">Seriously, yoshie did such a great job.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="1.3" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="m-qlong" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:19px;font-weight:400;line-height:1.35;color:#2C3135">I love this place. My go to. Aya is amazing.</blockquote>
+<blockquote class="m-qlong" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:15px;font-weight:300;line-height:1.35;color:#2C3135">I love this place. My go to. Aya is amazing.</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— YELP</figcaption>
 </figure>
 
 <figure class="lg-rvc" data-tilt="-1" style="position:absolute;top:50%;left:50%;margin:0;width:360px;box-sizing:border-box;padding:22px 30px 26px;background:#FFFFFF;border-radius:18px;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08);display:flex;flex-direction:column;justify-content:space-between;gap:18px;opacity:0;pointer-events:none;transform:translate(-50%,-50%);will-change:transform,opacity" aria-hidden="true">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">“</span>
-<blockquote class="" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:27px;font-weight:400;line-height:1.35;color:#2C3135">日本人経営 最高</blockquote>
+<blockquote class="" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:21px;font-weight:300;line-height:1.35;color:#2C3135">日本人経営 最高</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— GOOGLE</figcaption>
 </figure>
 
@@ -397,10 +430,10 @@ Our products are also available for purchase at the salon, allowing you to maint
 
 </section>
 
-<section id="booking" style="background:#5B6369;color:#FFFFFF">
+<section id="booking" style="background:#33393E;color:#FFFFFF">
 <div class="m-pad m-bk" style="max-width:1240px;margin:0 auto;padding:120px 32px;display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 340px;min-width:0">
-<h2 style="margin:0 0 24px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">Appointments</h2>
+<p class="lg-eye inv" data-rk="29"><span class="m-num">07</span><i aria-hidden="true"></i>RESERVATION</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="30" class="">Appointments</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1">Our salon operates exclusively by appointment. As appointments are often booked a month in advance, we recommend scheduling your visit early by phone or email.</p>
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:.06em">
 <a href="tel:+16788337005" style="color:#FFFFFF">678-833-7005</a>
@@ -446,18 +479,18 @@ Our products are also available for purchase at the salon, allowing you to maint
 </section>
 
 <section id="access" style="max-width:1240px;width:100%;box-sizing:border-box;margin:0 auto;padding:120px 32px">
-<h2 style="margin:0 0 44px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">Access</h2>
+<p class="lg-eye" data-rk="31"><span class="m-num">08</span><i aria-hidden="true"></i>ACCESS</p><h2 style="margin:0 0 44px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="32" class="">Access</h2>
 <div class="m-acc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 40px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;margin-bottom:44px">
-<div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">ADDRESS</p><p style="margin:4px 0 0;font-size:18px">4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">HOURS</p><p style="margin:4px 0 0;font-size:18px">8:30 AM – 6:00 PM</p><p style="margin:0;font-size:13px;color:#5B6369">Sun, Mon, Wed – Fri</p><p style="margin:2px 0 0;font-size:13px;color:#5B6369">Closed Tuesdays &amp; Saturdays</p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">CONTACT</p><p style="margin:4px 0 0"><a href="tel:+16788337005">678-833-7005</a><br><a href="mailto:salonlihga@gmail.com">salonlihga@gmail.com</a></p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">PARKING</p><p style="margin:4px 0 0">Ample parking is available throughout the plaza. Look for the Eiffel Tower fountain, then follow the row of shops to find the LIHGA sign.</p></div>
+<div data-rk="33" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">ADDRESS</p><p style="margin:4px 0 0;font-size:18px">4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p></div><div data-rk="34" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">HOURS</p><p style="margin:4px 0 0;font-size:18px">8:30 AM – 6:00 PM</p><p style="margin:0;font-size:13px;color:#5B6369">Sun, Mon, Wed – Fri</p><p style="margin:2px 0 0;font-size:13px;color:#5B6369">Closed Tuesdays &amp; Saturdays</p></div><div data-rk="35" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">CONTACT</p><p style="margin:4px 0 0"><a href="tel:+16788337005">678-833-7005</a><br><a href="mailto:salonlihga@gmail.com">salonlihga@gmail.com</a></p></div><div data-rk="36" class=""><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">PARKING</p><p style="margin:4px 0 0">Ample parking is available throughout the plaza. Look for the Eiffel Tower fountain, then follow the row of shops to find the LIHGA sign.</p></div>
 </div>
-<div class="m-accgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:960px;margin:0 auto">
+<div class="m-accgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:960px;margin:0 auto" data-rk="37">
 <div class="m-map" style="min-width:0;min-height:300px;background:#E3E6E8;position:relative"><iframe title="Google Map: LIHGA hair salon" src="https://maps.google.com/maps?q=4500%20Satellite%20Blvd%20Suite%201260%2C%20Duluth%2C%20GA%2030096&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" style="position:absolute;inset:0;display:block;width:100%;height:100%;border:0" allowfullscreen=""></iframe></div>
 <div style="min-width:0;display:flex;flex-direction:column;gap:14px">
 <img src="/images/park2.jpg" alt="The plaza and parking lot with the Eiffel Tower fountain" class="m-accimg" style="display:block;width:100%;height:210px;object-fit:cover;object-position:center 62%">
 <img src="/images/ext_front.jpg" alt="Salon entrance" class="m-accimg" style="display:block;width:100%;height:210px;object-fit:cover;object-position:center 12%">
 </div>
 </div>
-<figure class="m-aerial" style="max-width:960px;margin:14px auto 0">
+<figure class="m-aerial" style="max-width:960px;margin:14px auto 0" data-rk="38">
 <div style="position:relative;width:100%;aspect-ratio:2200/1238;overflow:hidden;background:#E3E6E8">
 <img src="/images/aerial.jpg" alt="Aerial view of the plaza on Satellite Blvd with LIHGA marked" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover">
 <div class="m-pin" aria-hidden="true" style="position:absolute;left:62.9%;top:58.7%;transform:translate(-50%,calc(-100% + 6px));display:flex;flex-direction:column;align-items:center;pointer-events:none">
@@ -472,13 +505,14 @@ Our products are also available for purchase at the salon, allowing you to maint
 
 <footer style="position:relative;background:#7E878E;color:#FFFFFF">
 <div class="m-foot" style="max-width:1240px;margin:0 auto;padding:64px 32px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
-<span style="font-size:26px;font-weight:500;letter-spacing:.6em;padding-left:.6em">LIHGA</span>
+<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.62em;padding-left:.62em">LIHGA</span>
 <span style="font-size:13px;font-weight:400;letter-spacing:.08em">4500 Satellite Blvd Suite 1260, Duluth GA 30096<span class="m-fdot"> · </span><span class="m-fphone">678-833-7005</span></span>
 <div style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center"><a href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;text-decoration:none;padding:8px 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#FFFFFF"></circle></svg>@salon_lihga</a><a href="https://www.facebook.com/p/Salon-LIHGA-100063658145614/" target="_blank" rel="noopener" style="color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;text-decoration:none;padding:8px 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg>Facebook</a></div>
 <span style="font-size:12px;font-weight:400;letter-spacing:.3em">© SALON LIHGA</span>
 </div>
-<a class="m-credit" href="https://silverfoxpro.com" target="_blank" rel="noopener" style="position:absolute;right:20px;bottom:12px;color:rgba(255,255,255,.55);font-size:9.5px;font-weight:400;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Website design by Silver Fox Production ATL, Inc.</a>
+<p class="m-credit" style="position:absolute;right:20px;bottom:12px;margin:0;color:rgba(255,255,255,.55);font-size:9.5px;font-weight:400;letter-spacing:.06em;white-space:nowrap">Website designed &amp; developed by <a href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.8);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)">Silver Fox Production ATL, Inc.</a></p>
 </footer>
+<nav class="m-bar" aria-label="Quick actions"><a href="tel:+16788337005"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>CALL</a><a href="https://www.google.com/maps/search/?api=1&amp;query=4500+Satellite+Blvd+Suite+1260+Duluth+GA+30096" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>MAP</a><a href="#booking">BOOK</a></nav>
 </div>
 </div>
 <template id="tpl">
@@ -498,23 +532,26 @@ Our products are also available for purchase at the salon, allowing you to maint
 
 <header style="position:sticky;top:0;z-index:5;background:rgba(244,245,245,.95);border-bottom:1px solid #D9DDDF">
 <div class="m-hin" style="max-width:1240px;margin:0 auto;padding:18px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
-<a href="#top" class="m-logo" style="text-decoration:none;color:#2C3135;font-weight:500;font-size:20px;letter-spacing:.6em">LIHGA</a>
+<a href="#top" class="m-logo" style="text-decoration:none;color:#2C3135;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:19px;letter-spacing:.62em">LIHGA</a>
 <nav aria-label="メイン" class="m-nav" style="display:flex;flex-wrap:wrap;gap:30px;font-size:12px;font-weight:400;letter-spacing:.24em">
-<a href="#menu" style="text-decoration:none">{{t.navMenu}}</a>
 <a href="#staff" style="text-decoration:none">{{t.navStaff}}</a>
+<a href="#styles" style="text-decoration:none">{{t.navStyles}}</a>
+<a href="#menu" style="text-decoration:none">{{t.navMenu}}</a>
 <a href="#salon" style="text-decoration:none">{{t.navSalon}}</a>
-<a href="#products" style="text-decoration:none">{{t.navProducts}}</a>
 <a href="#access" style="text-decoration:none">{{t.navAccess}}</a>
 </nav>
 <div class="m-hr" style="display:flex;align-items:center;gap:16px"><a class="m-social" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" aria-label="Instagram @salon_lihga" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#2C3135"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#2C3135"></circle></svg></a><a class="m-social" href="https://www.facebook.com/p/Salon-LIHGA-100063658145614/" target="_blank" rel="noopener" aria-label="Facebook Salon LIHGA" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-12px;color:#2C3135"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg></a><div role="group" aria-label="Language" class="m-lang" style="display:flex;border:1px solid #2C3135"><button type="button" onClick="{{setEn}}" aria-pressed="{{enOn}}" style="{{enStyle}}">ENG</button><button type="button" onClick="{{setJa}}" aria-pressed="{{jaOn}}" style="{{jaStyle}}">日本語</button></div><a class="lg-btn m-reserve" href="#booking" style="text-decoration:none;border:1px solid #2C3135;color:#2C3135;padding:12px 24px;font-size:12px;font-weight:500;letter-spacing:.24em">{{t.reserve}}</a></div>
 </div>
 </header>
 
-<section id="top" style="position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 90% 75% at 50% 42%,#8E979D 0%,#737C82 42%,#52595E 100%)">
-<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.10) 100%)"></div>
+<section id="top" style="position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:max(640px,88vh);background:#2C3135">
+<div class="lg-hs" aria-hidden="true"><img src="{{IMG.4e2cff3512ae397a908cddb9e72d541d}}" alt=""><img src="{{IMG.2ec4271ad619d9f17142abb88e1716ae}}" alt=""><img src="{{IMG.bf98469e3624c224f7f08302e2628bdb}}" alt=""></div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,27,30,.50) 0%,rgba(24,27,30,.38) 45%,rgba(24,27,30,.70) 100%)"></div>
+<p class="lg-vert" aria-hidden="true">日本の技術で、あなただけの美しさを。</p>
+<div class="lg-scroll" aria-hidden="true">SCROLL<i></i></div>
 <div class="m-hero-in" style="position:relative;text-align:center;color:#FFFFFF;padding:84px 32px;box-sizing:border-box;width:100%">
 <p class="m-tag" style="margin:0 0 40px;font-size:12px;font-weight:400;letter-spacing:.5em">JAPANESE HAIR SALON · DULUTH, GA · SINCE 2009</p>
-<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-weight:500;font-size:88px;letter-spacing:.6em;padding-left:.6em;line-height:1"><sc-for list="{{heroLetters}}" as="L" hint-placeholder-count="5"><span aria-hidden="true" class="{{L.cls}}" style="{{L.style}}">{{L.ch}}</span></sc-for></h1>
+<h1 aria-label="LIHGA" class="m-h1" style="position:relative;display:inline-block;margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:84px;letter-spacing:.62em;padding-left:.62em;line-height:1"><sc-for list="{{heroLetters}}" as="L" hint-placeholder-count="5"><span aria-hidden="true" class="{{L.cls}}" style="{{L.style}}">{{L.ch}}</span></sc-for></h1>
 <p class="m-sub" style="margin:28px 0 0;font-size:15px;font-weight:400;letter-spacing:.3em">hair salon　サロン リーガ</p>
 <p class="m-copy" style="margin:48px auto 0;max-width:600px;font-family:'Noto Sans JP',sans-serif;font-size:17px;line-height:2.1;letter-spacing:.06em;white-space:pre-line">{{t.heroCopy}}</p>
 <div class="m-cta" style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:44px">
@@ -523,13 +560,12 @@ Our products are also available for purchase at the salon, allowing you to maint
 </div>
 </div>
 </section>
-
-
+<div class="lg-band" aria-hidden="true"><div class="lg-bt"><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span><span>Japanese Hair Salon — Duluth, Georgia — サロンリーガ — Since 2009 — </span></div></div>
 
 <section id="concept" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
 <div style="flex:1 1 380px;min-width:0">
-<h2 style="margin:0 0 28px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:32px;line-height:1.7;letter-spacing:.04em;white-space:pre-line">{{t.conH}}</h2>
+<h2 class="m-lead" style="margin:0 0 28px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:32px;line-height:1.7;letter-spacing:.06em;white-space:pre-line">{{t.conH}}</h2>
 <p class="m-p" style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.2;color:#4A5156;white-space:pre-line">{{t.conP}}</p>
 <div class="m-feat" style="margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8">
 <div style="border-top:1px solid #C9CED1;padding-top:14px">{{t.f1}}</div>
@@ -539,50 +575,13 @@ Our products are also available for purchase at the salon, allowing you to maint
 </div>
 </div>
 <div style="flex:1 1 560px;min-width:0">
-<img src="{{IMG.13c328de00336183ec6378f69a3d6fef}}" alt="{{t.altTeam}}" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover">
-</div>
-</div>
-</section>
-
-<section id="menu" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
-<div class="m-pad" style="max-width:1000px;margin:0 auto;padding:120px 32px">
-<div class="m-menu-head" style="text-align:center;margin-bottom:64px">
-<h2 style="margin:0 0 0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.menuH}}</h2>
-</div>
-<div class="m-menu-row" style="display:flex;flex-wrap:wrap;gap:64px">
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">CUT</p>
-<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
-<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Women's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">{{t.women}}</span></span>
-<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
-<span class="m-price" style="font-size:22px;font-weight:400">$85</span>
-</div>
-<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
-<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Men's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">{{t.men}}</span></span>
-<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
-<span class="m-price" style="font-size:22px;font-weight:400">$52</span>
-</div>
-<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#4A5156">{{t.washIncl}}</p>
-</div>
-<div style="flex:1 1 380px;min-width:0">
-<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">SERVICES</p>
-<div style="font-family:'Noto Sans JP',sans-serif">
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Color</span><span style="font-size:13px;color:#5B6369">カラー</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Highlight</span><span style="font-size:13px;color:#5B6369">ハイライト</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Bleach + Color</span><span style="font-size:13px;color:#5B6369">ブリーチ＋カラー</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Treatment</span><span style="font-size:13px;color:#5B6369">トリートメント</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Straight Perm</span><span style="font-size:13px;color:#5B6369">縮毛矯正</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Perm</span><span style="font-size:13px;color:#5B6369">パーマ</span></div>
-<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Digital Perm</span><span style="font-size:13px;color:#5B6369">デジタルパーマ</span></div>
-</div>
-<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.9;color:#4A5156">{{t.custom}}</p>
-</div>
+<div class="lg-frame"><img src="{{IMG.13c328de00336183ec6378f69a3d6fef}}" alt="{{t.altTeam}}" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
 </div>
 </div>
 </section>
 
 <section id="staff" style="max-width:1240px;margin:0 auto;padding:120px 32px">
-<h2 style="margin:0 0 12px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.staffH}}</h2>
+<p class="lg-eye"><span class="m-num">01</span><i aria-hidden="true"></i>OUR TEAM</p><h2 style="margin:0 0 12px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.staffH}}</h2>
 <p class="m-small" style="margin:0 0 44px;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:#4A5156">{{t.staffHint}}</p>
 <div class="m-team" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px">
 <sc-for list="{{staff}}" as="s" hint-placeholder-count="4">
@@ -603,7 +602,7 @@ Our products are also available for purchase at the salon, allowing you to maint
 <div style="padding:26px 28px 24px">
 <p style="margin:0;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">{{cur.role}}</p>
 <h3 style="margin:8px 0 14px;font-size:30px;font-weight:400;letter-spacing:.24em">{{cur.name}}</h3>
-<p style="margin:0 0 16px;font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400;line-height:1.7">{{cur.quote}}</p>
+<sc-if value="{{cur.quote}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 16px;font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400;line-height:1.7">{{cur.quote}}</p></sc-if>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.9;color:#4A5156">{{cur.bio}}</p>
 <sc-if value="{{cur.bookable}}" hint-placeholder-val="{{ true }}">
 <button type="button" class="lg-btn" onClick="{{bookCur}}" style="margin-top:20px;width:100%;background:transparent;color:#2C3135;border:1px solid #2C3135;padding:15px;font-size:13px;font-weight:500;letter-spacing:.16em;cursor:pointer;font-family:inherit">{{bookLabel}}</button>
@@ -623,10 +622,64 @@ Our products are also available for purchase at the salon, allowing you to maint
 </sc-if>
 </section>
 
-<section id="salon" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
+<section id="styles" style="padding:110px 0 10px;overflow:hidden">
+<div class="m-ighead" style="padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
+<div><p class="lg-eye"><span class="m-num">02</span><i aria-hidden="true"></i>HAIR STYLES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.igH}}</h2>
+<p style="margin:12px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#5B6369">{{t.igP}}</p></div>
+<a class="lg-btn" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid #2C3135;padding:12px 22px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:#2C3135;white-space:nowrap">@salon_lihga ↗</a>
+</div>
+<div id="lg-ig" class="m-ig lg-igwrap" style="margin-top:36px;overflow:hidden;padding:6px 0 22px">
+<div class="lg-igt">
+<sc-for list="{{igLoop}}" as="g" hint-placeholder-count="4">
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+<iframe class="lg-igf" src="{{g.src}}" title="{{g.title}}" loading="lazy" scrolling="no" style="display:block;width:328px;height:470px;border:0;background:#FFFFFF"></iframe>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="menu" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
+<div class="m-pad" style="max-width:1000px;margin:0 auto;padding:120px 32px">
+<div class="m-menu-head" style="text-align:center;margin-bottom:64px">
+<p class="lg-eye c"><span class="m-num">03</span><i aria-hidden="true"></i>MENU</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.menuH}}</h2>
+</div>
+<div class="m-menu-row" style="display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 380px;min-width:0">
+<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">CUT</p>
+<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
+<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Women's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">{{t.women}}</span></span>
+<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
+<span class="m-price" style="font-family:'Inter','Noto Sans JP',sans-serif;font-size:24px;font-weight:300">$85</span>
+</div>
+<div style="display:flex;align-items:baseline;gap:16px;padding:24px 0;border-bottom:1px solid #D9DDDF">
+<span style="font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400">Men's Haircut<span style="display:block;font-size:13px;color:#5B6369;margin-top:4px">{{t.men}}</span></span>
+<span aria-hidden="true" style="flex:1;border-bottom:1px dotted #B5BBBF;transform:translateY(-8px)"></span>
+<span class="m-price" style="font-family:'Inter','Noto Sans JP',sans-serif;font-size:24px;font-weight:300">$52</span>
+</div>
+<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;color:#4A5156">{{t.washIncl}}</p>
+</div>
+<div style="flex:1 1 380px;min-width:0">
+<p style="margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.3em">SERVICES</p>
+<div style="font-family:'Noto Sans JP',sans-serif">
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Color</span><span style="font-size:13px;color:#5B6369">カラー</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Highlight</span><span style="font-size:13px;color:#5B6369">ハイライト</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Bleach + Color</span><span style="font-size:13px;color:#5B6369">ブリーチ＋カラー</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Treatment</span><span style="font-size:13px;color:#5B6369">トリートメント</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Straight Perm</span><span style="font-size:13px;color:#5B6369">縮毛矯正</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Perm</span><span style="font-size:13px;color:#5B6369">パーマ</span></div>
+<div class="m-svc" style="display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid #D9DDDF"><span style="font-size:16px">Digital Perm</span><span style="font-size:13px;color:#5B6369">デジタルパーマ</span></div>
+</div>
+<p style="margin:18px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.9;color:#4A5156">{{t.custom}}</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="salon">
 <div class="m-pad" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
-<div><h2 style="margin:0 0 0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.salonH}}</h2></div>
+<div><p class="lg-eye"><span class="m-num">04</span><i aria-hidden="true"></i>THE SALON</p><h2 style="margin:0 0 0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.salonH}}</h2></div>
 <p class="m-p" style="margin:0;flex:0 1 520px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2;color:#4A5156">{{t.salonP}}</p>
 </div>
 <div class="m-gal" style="display:flex;flex-direction:column;gap:20px"><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:2 1 460px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g0}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.4e2cff3512ae397a908cddb9e72d541d}}" alt="{{t.altFloor}}" style="display:block;width:100%;height:340px;object-fit:cover;object-position:center 60%"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">THE SALON</figcaption></figure><figure style="margin:0;flex:1 1 280px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g1}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.2ec4271ad619d9f17142abb88e1716ae}}" alt="{{t.altLounge}}" style="display:block;width:100%;height:340px;object-fit:cover;object-position:30% center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">LOUNGE &amp; RECEPTION</figcaption></figure></div><div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g2}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.bf98469e3624c224f7f08302e2628bdb}}" alt="{{t.altStations}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING STATIONS</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g3}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.cd480f02a0af0232d6bbcb1922779b19}}" alt="{{t.altShampoo}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">SHAMPOO AREA</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g4}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.22a97f645fdf02db5ccccf29dc7730e2}}" alt="{{t.altChairs}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">STYLING CHAIR</figcaption></figure><figure style="margin:0;flex:1 1 200px;min-width:0"><button type="button" class="m-gbtn" onClick="{{g5}}" style="display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:default"><img src="{{IMG.2a386c27717acbe6fe94e3b1e54bc6a9}}" alt="{{t.altArt}}" style="display:block;width:100%;height:200px;object-fit:cover;object-position:center"></button><figcaption style="margin-top:8px;font-size:11px;letter-spacing:.2em;color:#5B6369">DETAILS</figcaption></figure></div></div>
@@ -649,9 +702,9 @@ Our products are also available for purchase at the salon, allowing you to maint
 
 <section id="products" style="max-width:1240px;margin:0 auto;padding:120px 32px">
 <div class="m-con-row" style="display:flex;flex-wrap:wrap;gap:64px;align-items:center">
-<div style="flex:1 1 560px;min-width:0"><img src="{{IMG.1f1119927f308093703b70710acfdddf}}" alt="{{t.altShelf}}" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
+<div class="lg-frame" style="flex:1 1 560px;min-width:0"><img src="{{IMG.1f1119927f308093703b70710acfdddf}}" alt="{{t.altShelf}}" style="display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover"></div>
 <div style="flex:1 1 360px;min-width:0">
-<h2 style="margin:0 0 24px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.12em">{{t.prodH}}</h2>
+<p class="lg-eye"><span class="m-num">05</span><i aria-hidden="true"></i>PRODUCTS</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.prodH}}</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1;color:#4A5156;white-space:pre-line" class="m-p">{{t.prodP}}</p>
 <div class="m-brands" style="margin-top:32px;display:flex;flex-wrap:wrap;gap:8px">
 <span style="font-size:12px;font-weight:500;letter-spacing:.2em;padding:10px 16px;border:1px solid #B5BBBF">MILBON</span>
@@ -666,31 +719,15 @@ Our products are also available for purchase at the salon, allowing you to maint
 </div>
 </section>
 
-<section id="styles" style="padding:110px 0 10px;overflow:hidden">
-<div class="m-ighead" style="padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap">
-<div><h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.igH}}</h2>
-<p style="margin:12px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#5B6369">{{t.igP}}</p></div>
-<a class="lg-btn" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid #2C3135;padding:12px 22px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:#2C3135;white-space:nowrap">@salon_lihga ↗</a>
-</div>
-<div id="lg-ig" class="m-ig" onMouseEnter="{{igEnter}}" onMouseLeave="{{igLeave}}" onPointerDown="{{igTouch}}" style="margin-top:36px;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(32px, calc((100vw - 1240px) / 2 + 32px)) 18px;scroll-padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));align-items:flex-start">
-<sc-for list="{{igPosts}}" as="g" hint-placeholder-count="4">
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
-<iframe class="lg-igf" src="{{g.src}}" title="{{g.title}}" loading="lazy" scrolling="no" style="display:block;width:328px;height:470px;border:0;background:#FFFFFF"></iframe>
-</div>
-</sc-for>
-</div>
-<div style="display:flex;justify-content:center;gap:16px;margin-top:4px"><button type="button" aria-label="Previous" onClick="{{igPrev}}" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="Next" onClick="{{igNext}}" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
-</section>
-
-<section id="voice" style="padding:120px 0;overflow:hidden">
+<section id="voice" style="padding:120px 0;overflow:hidden;background:#E9ECEE">
 <div style="max-width:1240px;margin:0 auto;padding:0 32px;text-align:center">
-<h2 style="margin:0;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.voiceSub}}</h2>
+<p class="lg-eye c"><span class="m-num">06</span><i aria-hidden="true"></i>VOICES</p><h2 style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.voiceSub}}</h2>
 </div>
 <div id="lg-rv" class="m-rv" onPointerDown="{{rvDown}}" onPointerUp="{{rvUp}}" onPointerCancel="{{rvUp}}" onWheel="{{rvWheel}}" onMouseEnter="{{rvEnter}}" onMouseLeave="{{rvLeave}}" style="position:relative;height:330px;margin-top:40px;overflow:hidden;touch-action:pan-y;user-select:none">
 <sc-for list="{{reviews}}" as="r" hint-placeholder-count="6">
 <figure class="lg-rvc" data-tilt="{{r.tilt}}" onClick="{{r.open}}" style="{{r.style}}">
 <span aria-hidden="true" style="display:block;height:26px;font-family:Georgia,serif;font-size:56px;line-height:1;color:#C9CED1">&#8220;</span>
-<blockquote class="{{r.qCls}}" style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:{{r.qSize}};font-weight:400;line-height:1.35;color:#2C3135">{{r.q}}</blockquote>
+<blockquote class="{{r.qCls}}" style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-size:{{r.qSize}};font-weight:300;line-height:1.35;color:#2C3135">{{r.q}}</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— {{r.src}}</figcaption>
 </figure>
 </sc-for>
@@ -702,7 +739,7 @@ Our products are also available for purchase at the salon, allowing you to maint
 <button type="button" aria-label="{{t.close}}" onClick="{{rClose}}" style="position:absolute;inset:0;border:0;padding:0;background:rgba(44,49,53,.55)"></button>
 <figure role="dialog" aria-modal="true" aria-label="{{t.voiceSub}}" class="lg-card" onPointerDown="{{rStart}}" onPointerMove="{{rMove}}" onPointerUp="{{rEnd}}" onPointerCancel="{{rEnd}}" style="position:relative;margin:0;width:min(330px,100%);box-sizing:border-box;padding:28px 28px 22px;background:#FFFFFF;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.3);touch-action:none;user-select:none;display:flex;flex-direction:column;gap:18px">
 <span aria-hidden="true" style="display:block;height:28px;font-family:Georgia,serif;font-size:64px;line-height:1;color:#C9CED1">&#8220;</span>
-<blockquote style="margin:0;font-family:'Caveat','Yomogi',cursive;font-size:30px;line-height:1.35;color:#2C3135">{{revCur.q}}</blockquote>
+<blockquote style="margin:0;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:22px;line-height:1.35;color:#2C3135">{{revCur.q}}</blockquote>
 <figcaption style="font-size:10px;font-weight:500;letter-spacing:.3em;color:#5B6369">— {{revCur.src}}</figcaption>
 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
 <button type="button" aria-label="{{t.prev}}" onClick="{{rPrev}}" style="width:44px;height:44px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -715,10 +752,10 @@ Our products are also available for purchase at the salon, allowing you to maint
 </sc-if>
 </section>
 
-<section id="booking" style="background:#5B6369;color:#FFFFFF">
+<section id="booking" style="background:#33393E;color:#FFFFFF">
 <div class="m-pad m-bk" style="max-width:1240px;margin:0 auto;padding:120px 32px;display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 340px;min-width:0">
-<h2 style="margin:0 0 24px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.bookH}}</h2>
+<p class="lg-eye inv"><span class="m-num">07</span><i aria-hidden="true"></i>RESERVATION</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.bookH}}</h2>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1">{{t.bookP}}</p>
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:.06em">
 <a href="tel:+16788337005" style="color:#FFFFFF">678-833-7005</a>
@@ -752,7 +789,7 @@ Our products are also available for purchase at the salon, allowing you to maint
 </section>
 
 <section id="access" style="max-width:1240px;width:100%;box-sizing:border-box;margin:0 auto;padding:120px 32px">
-<h2 style="margin:0 0 44px;font-family:'Noto Sans JP',sans-serif;font-weight:400;font-size:30px;letter-spacing:.16em">{{t.accessH}}</h2>
+<p class="lg-eye"><span class="m-num">08</span><i aria-hidden="true"></i>ACCESS</p><h2 style="margin:0 0 44px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em">{{t.accessH}}</h2>
 <div class="m-acc" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 40px;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:1.9;margin-bottom:44px">
 <div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">ADDRESS</p><p style="margin:4px 0 0;font-size:18px">4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">HOURS</p><p style="margin:4px 0 0;font-size:18px">8:30 AM – 6:00 PM</p><p style="margin:0;font-size:13px;color:#5B6369">{{t.openDays}}</p><p style="margin:2px 0 0;font-size:13px;color:#5B6369">{{t.closed}}</p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">CONTACT</p><p style="margin:4px 0 0"><a href="tel:+16788337005">678-833-7005</a><br><a href="mailto:salonlihga@gmail.com">salonlihga@gmail.com</a></p></div><div><p style="margin:0;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">PARKING</p><p style="margin:4px 0 0">{{t.parking}}</p></div>
 </div>
@@ -778,13 +815,14 @@ Our products are also available for purchase at the salon, allowing you to maint
 
 <footer style="position:relative;background:#7E878E;color:#FFFFFF">
 <div class="m-foot" style="max-width:1240px;margin:0 auto;padding:64px 32px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
-<span style="font-size:26px;font-weight:500;letter-spacing:.6em;padding-left:.6em">LIHGA</span>
+<span style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.62em;padding-left:.62em">LIHGA</span>
 <span style="font-size:13px;font-weight:400;letter-spacing:.08em">4500 Satellite Blvd Suite 1260, Duluth GA 30096<span class="m-fdot"> · </span><span class="m-fphone">678-833-7005</span></span>
 <div style="display:flex;gap:28px;flex-wrap:wrap;justify-content:center"><a href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;text-decoration:none;padding:8px 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="#FFFFFF"></circle></svg>@salon_lihga</a><a href="https://www.facebook.com/p/Salon-LIHGA-100063658145614/" target="_blank" rel="noopener" style="color:#FFFFFF;display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.1em;text-decoration:none;padding:8px 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"></path></svg>Facebook</a></div>
 <span style="font-size:12px;font-weight:400;letter-spacing:.3em">© SALON LIHGA</span>
 </div>
-<a class="m-credit" href="https://silverfoxpro.com" target="_blank" rel="noopener" style="position:absolute;right:20px;bottom:12px;color:rgba(255,255,255,.55);font-size:9.5px;font-weight:400;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Website design by Silver Fox Production ATL, Inc.</a>
+<p class="m-credit" style="position:absolute;right:20px;bottom:12px;margin:0;color:rgba(255,255,255,.55);font-size:9.5px;font-weight:400;letter-spacing:.06em;white-space:nowrap">Website designed &amp; developed by <a href="https://silverfoxpro.com/jap/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.8);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)">Silver Fox Production ATL, Inc.</a></p>
 </footer>
+<nav class="m-bar" aria-label="Quick actions"><a href="tel:+16788337005"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>{{t.barCall}}</a><a href="https://www.google.com/maps/search/?api=1&amp;query=4500+Satellite+Blvd+Suite+1260+Duluth+GA+30096" target="_blank" rel="noopener"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>{{t.barMap}}</a><a href="#booking">{{t.barBook}}</a></nav>
 </div>
 </template>
 <script>const IMG={"f8c698a62b3951321e977565f2157ca7": "/images/aerial.jpg", "13c328de00336183ec6378f69a3d6fef": "/images/team.jpg", "79043754b6ce1034c6f8bc6e03dcc810": "/images/ext_front.jpg", "ab4328b5b6d16392bc5c3c2d31e88ffe": "/images/park2.jpg", "e6e553aa9ea51bb43e845501f8f9f19c": "/images/tomomi2.jpg", "bf98469e3624c224f7f08302e2628bdb": "/images/c_stations.jpg", "2a386c27717acbe6fe94e3b1e54bc6a9": "/images/c_art.jpg", "2ec4271ad619d9f17142abb88e1716ae": "/images/c_lounge.jpg", "cd480f02a0af0232d6bbcb1922779b19": "/images/c_shampoo.jpg", "4e2cff3512ae397a908cddb9e72d541d": "/images/c_floor.jpg", "e3ab07c2e5d46f2ecc1798338449d46f": "/images/aya2.jpg", "b26fd43dc12d402c3e5615748e08e109": "/images/mana2.jpg", "b208bb82cee7dc54b60b7e5dba4f3132": "/images/yoshie2.jpg", "1f1119927f308093703b70710acfdddf": "/images/p_shelf.jpg", "22a97f645fdf02db5ccccf29dc7730e2": "/images/s_chair.jpg"};
@@ -795,7 +833,7 @@ class Component extends DCLogic {
   renderVals() {
     const ja = this.state.lang === 'ja';
     const T = {
-      en: { navConcept: 'CONCEPT', navMenu: 'MENU', navStaff: 'STAFF', navSalon: 'SALON', navAccess: 'ACCESS', navProducts: 'PRODUCTS', reserve: 'RESERVE', book: 'BOOK A VISIT',
+      en: { navStyles: 'STYLES', barCall: 'CALL', barMap: 'MAP', barBook: 'BOOK', navConcept: 'CONCEPT', navMenu: 'MENU', navStaff: 'STAFF', navSalon: 'SALON', navAccess: 'ACCESS', navProducts: 'PRODUCTS', reserve: 'RESERVE', book: 'BOOK A VISIT',
         heroCopy: 'Japanese stylists, refined Japanese techniques,\nand a personalized approach to every client.', altFront: 'LIHGA hair salon storefront',
         st1: 'SINCE', st3v: 'Japanese', st3: 'ALL-JAPANESE STAFF', st4: 'BY APPOINTMENT ONLY',
         conH: 'Japanese craftsmanship.\nPersonalized beauty.',
@@ -810,7 +848,7 @@ class Component extends DCLogic {
         parking: 'Ample parking is available throughout the plaza. Look for the Eiffel Tower fountain, then follow the row of shops to find the LIHGA sign.',
         altPark1: 'The plaza and parking lot with the Eiffel Tower fountain', altPark2: 'Eiffel Tower fountain at the plaza entrance', altEntrance: 'Salon entrance', altAerial: 'Aerial view of the plaza on Satellite Blvd with LIHGA marked', aerialCap: 'Aerial view of the plaza. LIHGA is on the right wing of the main building, a few doors from the bowling alley, with plenty of parking right in front.',
         menus: ['Haircut', 'Color / Highlight', 'Bleach + Color', 'Perm / Straight Perm', 'Treatment'], noPref: 'No preference', noMenu: 'Choose a service', noStylist: 'Choose a stylist', bookWith: 'Book with ' },
-      ja: { navConcept: 'コンセプト', navMenu: 'メニュー', navStaff: 'スタッフ', navSalon: 'サロン', navAccess: 'アクセス', navProducts: 'プロダクト', reserve: 'ご予約', book: 'ご予約はこちら',
+      ja: { navStyles: 'スタイル', barCall: '電話', barMap: '地図', barBook: '予約する', navConcept: 'コンセプト', navMenu: 'メニュー', navStaff: 'スタッフ', navSalon: 'サロン', navAccess: 'アクセス', navProducts: 'プロダクト', reserve: 'ご予約', book: 'ご予約はこちら',
         heroCopy: '日本人スタイリストによる、\n日本の技術と細やかなカウンセリング。', altFront: 'LIHGA hair salon の店舗外観',
         st1: '創業', st3v: '日本人', st3: 'スタッフは全員日本人', st4: '完全予約制',
         conH: '日本の技術で、\nあなただけの美しさを。',
@@ -828,14 +866,14 @@ class Component extends DCLogic {
     };
     const t = T[this.state.lang];
     const BIO = {
-      en: ['Owner and stylist, who also trains other stylists. Known for cuts that suit your hair and face, look great unstyled, and make a versatile base for styling. [Add background and specialties]',
-           'A stylist loved for her careful attention to detail and warm personality, and for handling precise requests like layers and long bangs. [Add background and specialties]',
-           'Assistant who supports the stylists with shampoos and treatments. [Add introduction]',
-           'Reception. Takes care of reservations and welcomes you when you arrive. [Add introduction]'],
-      ja: ['オーナースタイリスト。後進の育成も手がける。髪と顔立ちを見極め、セットしなくても決まり、スタイリングの土台にもなるカットに定評がある。[経歴・得意スタイルを追記]',
-           '細部まで行き届いた仕事と、あたたかな人柄で指名の多いスタイリスト。レイヤーや長めの前髪など、繊細なオーダーにも応える。[経歴・得意スタイルを追記]',
-           'アシスタント。シャンプーや施術のサポートで、スタイリストの仕事を支える。[紹介文を追記]',
-           'レセプション。ご予約やご来店時のご案内を担当。[紹介文を追記]']
+      en: ['Owner and stylist, who also trains other stylists. Known for cuts that suit your hair and face, look great unstyled, and make a versatile base for styling.',
+           'A stylist loved for her careful attention to detail and warm personality, and for handling precise requests like layers and long bangs.',
+           'Assistant who supports the stylists with shampoos and treatments.',
+           'Reception. Takes care of reservations and welcomes you when you arrive.'],
+      ja: ['オーナースタイリスト。後進の育成も手がける。髪と顔立ちを見極め、セットしなくても決まり、スタイリングの土台にもなるカットに定評がある。',
+           '細部まで行き届いた仕事と、あたたかな人柄で指名の多いスタイリスト。レイヤーや長めの前髪など、繊細なオーダーにも応える。',
+           'アシスタント。シャンプーや施術のサポートで、スタイリストの仕事を支える。',
+           'レセプション。ご予約やご来店時のご案内を担当。']
     }[this.state.lang];
     if (!this._introAt) { this._introAt = Date.now(); let on = true;
       try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) on = false; } catch (_) {}
@@ -847,7 +885,7 @@ class Component extends DCLogic {
     const heroLetters = this._intro.map((l, i) => animIntro
       ? { ch: l.ch, cls: 'lg-l', style: '--x:' + l.x + 'px;--y:' + l.y + 'px;--r:' + l.r + 'deg;animation-delay:' + (Number(l.d) + OFF).toFixed(2) + 's,' + (2.1 + OFF + i * 0.12).toFixed(2) + 's' }
       : { ch: l.ch, cls: '', style: 'display:inline-block' });
-    const QUOTE = { en: (n) => '[A short message from ' + n + ']', ja: (n) => '[' + n + 'さんからのひとこと]' }[this.state.lang];
+    const QUOTE = () => '';
     const STAFF = [
       { name: 'YOSHIE', short: 'Yoshie', role: 'OWNER / STYLIST', img: IMG['b208bb82cee7dc54b60b7e5dba4f3132'], bookable: true, quote: '' },
       { name: 'AYA', short: 'Aya', role: 'STYLIST', img: IMG['e3ab07c2e5d46f2ecc1798338449d46f'], bookable: true, quote: '' },
@@ -869,7 +907,8 @@ class Component extends DCLogic {
       if (Math.abs(this._wAcc) > 40) { const d = this._wAcc > 0 ? 1 : -1; this._wAcc = 0; this._wLock = now + 550; go(d); } };
     if (!this._keyBound && typeof window !== 'undefined') { this._keyBound = true; window.addEventListener('keydown', (e) => { if (!this.state.open) return;
       const n = 4; if (e.key === 'ArrowRight') this.setState({ st: (this.state.st + 1) % n }); else if (e.key === 'ArrowLeft') this.setState({ st: (this.state.st + n - 1) % n }); else if (e.key === 'Escape') this.setState({ open: false }); }); }
-    const IG = ['reel/DfVZg9dAQKa','p/DfTSjPyDZQA','p/DecfH0LmMGP','p/DaQ5SoHgX93','p/DRzjHpLDt0H','p/DQ2-vxSjRf6','p/DLRAs_TxkrM','p/DD8A_wlxdbW','p/DC5gTK6R69g','p/DBpYtXIxwlg','p/C_jsMPOxN_h','reel/C_Mdo7gRiLw'];
+    const IG = ['p/DfTSjPyDZQA','p/DecfH0LmMGP','p/DaQ5SoHgX93','p/DRzjHpLDt0H','p/DC5gTK6R69g','p/C_jsMPOxN_h','reel/C_Mdo7gRiLw'];
+    const igLoop = IG.concat(IG).map((c, i) => ({ src: 'https://www.instagram.com/' + c + '/embed/', title: 'Instagram post by @salon_lihga' }));
     const igPosts = IG.map((c, i) => ({ src: 'https://www.instagram.com/' + c + '/embed/', title: 'Instagram post ' + (i + 1) + ' by @salon_lihga' }));
     const REV = [
       { q: 'Miss Aya\'s craft is truly one of a kind.', src: 'YELP' },
@@ -889,7 +928,7 @@ class Component extends DCLogic {
     const phone = () => { try { return window.matchMedia('(max-width:640px)').matches; } catch (_) { return false; } };
     const RN = REV.length;
     const rOpenAt = (i) => () => { if (phone() && !this._rvSwiped) this.setState({ rev: i }); };
-    const qLong = (q) => q.length > 40; const reviews = REV.map((r, i) => ({ ...r, tilt: String(TILT[i % TILT.length]), style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '19px' : '27px', qCls: qLong(r.q) ? 'm-qlong' : '' }));
+    const qLong = (q) => q.length > 40; const reviews = REV.map((r, i) => ({ ...r, tilt: String(TILT[i % TILT.length]), style: cardStyle(i), open: rOpenAt(i), qSize: qLong(r.q) ? '15px' : '21px', qCls: qLong(r.q) ? 'm-qlong' : '' }));
     const R = this.state.rev;
     const rGo = (d) => this.setState({ rev: (this.state.rev + d + RN) % RN });
     const rPrev = () => rGo(-1), rNext = () => rGo(1), rClose = () => this.setState({ rev: null });
@@ -952,9 +991,13 @@ class Component extends DCLogic {
         if (!('IntersectionObserver' in window)) { self._rvVisible = true; if (!self._rvShown) { self._rvGo(1); self._rvTick(); } return; }
         self._obs = new IntersectionObserver((ents) => ents.forEach((en) => {
           if (en.target.id === 'voice') { self._rvVisible = en.isIntersecting; if (en.isIntersecting && !self._rvShown) { self._rvGo(1); self._rvTick(); } }
-          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; self._dance(); }
+          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; en.target.classList.remove('lg-st-pre'); en.target.classList.add('lg-st-in'); }
         }), { threshold: 0.25 });
+        if (st && !self._danced && !reduce()) st.classList.add('lg-st-pre');
         if (st) self._obs.observe(st); if (vc) self._obs.observe(vc);
+        if (!reduce()) { self._seen = self._seen || {}; if (self._rvo) self._rvo.disconnect();
+          self._rvo = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; const el = en.target; self._rvo.unobserve(el); self._seen[el.dataset.rk] = 1; el.classList.remove('lg-pre'); el.classList.add('lg-in'); }), { rootMargin: '0px 0px -4% 0px' });
+          document.querySelectorAll('.lg-eye, .lg-root section h2, #concept .m-p, .m-feat>div, .lg-frame, .m-menu-row>div, .m-gal figure, #products .m-brands, .m-acc>div, .m-accgrid, .m-aerial').forEach((el, i) => { el.dataset.rk = i; if (self._seen[i]) return; el.classList.add('lg-pre'); self._rvo.observe(el); }); }
       };
       let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => self._rvPlace(), 150); });
     }
@@ -970,7 +1013,7 @@ class Component extends DCLogic {
         if (dir > 0 && el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: 'smooth' });
         else if (dir < 0 && el.scrollLeft <= 2) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
         else el.scrollBy({ left: dir * w, behavior: 'smooth' }); };
-      setInterval(() => { const el = document.getElementById('lg-ig'); if (!el || self._igHover || document.hidden || Date.now() < (self._igHold || 0)) return;
+      if (false) setInterval(() => { const el = document.getElementById('lg-ig'); if (!el || self._igHover || document.hidden || Date.now() < (self._igHold || 0)) return;
         const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; self._igStep(1); }, 4500);
     }
     const igPrev = () => { this._igHold = Date.now() + 8000; this._igStep(-1); }, igNext = () => { this._igHold = Date.now() + 8000; this._igStep(1); };
@@ -985,7 +1028,7 @@ class Component extends DCLogic {
       if (Math.abs(this._rvWAcc) > 40) { const d = this._rvWAcc < 0 ? 1 : -1; this._rvWAcc = 0; this._rvWLock = now + 900; this._rvStep(d); } };
     const rvEnter = () => { if (!phone()) this._rvHover = true; };
     const rvLeave = () => { this._rvHover = false; };
-    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, rvPrev, rvNext, rvDown, rvUp, rvWheel, rvEnter, rvLeave, igPosts, igPrev, igNext, igEnter, igLeave, igTouch };
+    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, rvPrev, rvNext, rvDown, rvUp, rvWheel, rvEnter, rvLeave, igPosts, igLoop, igPrev, igNext, igEnter, igLeave, igTouch };
     const GAL = [
       { src: IMG['4e2cff3512ae397a908cddb9e72d541d'], alt: t.altFloor, cap: 'THE SALON' },
       { src: IMG['2ec4271ad619d9f17142abb88e1716ae'], alt: t.altLounge, cap: 'LOUNGE & RECEPTION' },
