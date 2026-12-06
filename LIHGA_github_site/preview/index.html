@@ -58,8 +58,14 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .lg-pre{opacity:0}.lg-in{animation:lgfu 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lgfu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .m-bar{display:none}
+.lg-st-pre .lg-member img{clip-path:inset(100% 0 0 0)}.lg-st-pre .lg-member>span{opacity:0}
+.lg-st-in .lg-member img{animation:lgwipe 1.25s cubic-bezier(.7,0,.2,1) both}.lg-st-in .lg-member>span{animation:lgfu .9s cubic-bezier(.2,.7,.2,1) both}
+.lg-st-in .lg-member:nth-child(2) img{animation-delay:.18s}.lg-st-in .lg-member:nth-child(3) img{animation-delay:.36s}.lg-st-in .lg-member:nth-child(4) img{animation-delay:.54s}
+.lg-st-in .lg-member:nth-child(1)>span{animation-delay:.7s}.lg-st-in .lg-member:nth-child(2)>span{animation-delay:.88s}.lg-st-in .lg-member:nth-child(3)>span{animation-delay:1.06s}.lg-st-in .lg-member:nth-child(4)>span{animation-delay:1.24s}
+@keyframes lgwipe{from{clip-path:inset(100% 0 0 0);filter:grayscale(1) brightness(1.15)}60%{filter:grayscale(.6)}to{clip-path:inset(0 0 0 0);filter:none}}
+.lg-igt{display:flex;width:max-content;animation:lgscroll 80s linear infinite}.lg-igwrap:hover .lg-igt,.lg-igwrap:active .lg-igt{animation-play-state:paused}.lg-igt>.lg-igc{margin-right:18px}
 @media (max-width:640px){
-#styles{padding:64px 0 0 !important}.m-ighead{padding:0 16px !important}.m-ighead h2{font-size:22px !important}.m-ig{padding:6px 16px 14px !important;scroll-padding:0 16px !important;gap:12px !important;margin-top:24px !important}
+#styles{padding:64px 0 0 !important}.m-ighead{padding:0 16px !important}.m-ighead h2{font-size:22px !important}.m-ig{padding:6px 0 14px !important;margin-top:24px !important}.lg-igt{animation-duration:60s !important}.lg-igt>.lg-igc{margin-right:12px !important;width:280px !important;height:450px !important}.lg-igt iframe{width:280px !important}
 .m-rv{height:250px !important;margin-top:28px !important}.m-rv figure{padding:12px 14px 14px !important;gap:6px !important;border-radius:12px !important;cursor:pointer !important}.m-rv blockquote{font-size:15px !important}.m-rv blockquote.m-qlong{font-size:11.5px !important;line-height:1.6 !important}.m-rv figure>span{height:14px !important;font-size:30px !important}.m-rv figcaption{font-size:8px !important}
 .lg-scis{width:110px !important;height:47px !important;margin-top:-23.5px !important}
 .lg-root{display:flex;flex-direction:column;overflow-x:clip}.lg-root>header{order:0}#top{order:1;min-height:540px !important}.lg-band{order:1}.lg-vert{display:none}.lg-scroll{bottom:16px}.lg-band{padding:12px 0}.lg-bt span{font-size:18px}.m-num,.lg-eye i{display:none}.lg-eye{margin-bottom:10px;font-size:9px}.lg-frame::before{inset:12px -10px -10px 12px}.lg-root{padding-bottom:58px}.m-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(44,49,53,.96);border-top:1px solid rgba(255,255,255,.12);padding-bottom:env(safe-area-inset-bottom)}.m-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;color:#FFFFFF;text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.2em}.m-bar a+a{border-left:1px solid rgba(255,255,255,.16)}.m-bar a:last-child{background:#FFFFFF;color:#2C3135}.m-stats{order:2}#staff{order:3}#concept{order:4}#styles{order:5}#menu{order:6}#salon{order:7}#products{order:7}#voice{order:8}#booking{order:9}#access{order:10}.lg-root>footer{order:11}
@@ -78,7 +84,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 .m-acc{font-size:12px !important;gap:16px !important;margin-bottom:22px !important}.m-acc p[style*="font-size:18px"]{font-size:14px !important}.m-map{min-height:200px !important}.m-accimg{height:auto !important;aspect-ratio:3/2}
 .m-foot{padding:30px 16px 34px !important;gap:8px !important}.m-credit{right:12px !important;bottom:9px !important;font-size:8.5px !important}.m-foot>div{gap:20px !important}.m-foot>div a{padding:0 !important;font-size:11px !important;gap:6px !important}.m-foot>div a svg{width:14px;height:14px}.m-fdot{display:none}.m-fphone{display:block;margin-top:6px}.m-foot span{font-size:10px !important}.m-foot span:first-child{font-size:18px !important}
 }
-@media (prefers-reduced-motion:reduce){.lg-hs img{animation:none}.lg-hs img:first-child{opacity:1}.lg-bt{animation:none}.lg-scroll i{animation:none}.lg-pre{opacity:1}.lg-in{animation:none}.lg-dance{animation:none}.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.lg-igt{animation:none}.lg-igwrap{overflow-x:auto !important}.lg-hs img{animation:none}.lg-hs img:first-child{opacity:1}.lg-bt{animation:none}.lg-scroll i{animation:none}.lg-pre{opacity:1}.lg-in{animation:none}.lg-dance{animation:none}.lg-intro{display:none}.lg-l{animation:none;opacity:1}.lg-track{animation:none}.lg-marquee{overflow-x:auto}}
 </style>
 
 <style>img{max-width:100%}@media(max-width:640px){h1{font-size:52px !important}}</style>
@@ -196,14 +202,15 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <p style="margin:12px 0 0;font-family:'Noto Sans JP',sans-serif;font-size:14px;line-height:1.8;color:#5B6369">{{t.igP}}</p></div>
 <a class="lg-btn" href="https://www.instagram.com/salon_lihga/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid #2C3135;padding:12px 22px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:#2C3135;white-space:nowrap">@salon_lihga ↗</a>
 </div>
-<div id="lg-ig" class="m-ig" onMouseEnter="{{igEnter}}" onMouseLeave="{{igLeave}}" onPointerDown="{{igTouch}}" style="margin-top:36px;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(32px, calc((100vw - 1240px) / 2 + 32px)) 18px;scroll-padding:0 max(32px, calc((100vw - 1240px) / 2 + 32px));align-items:flex-start">
-<sc-for list="{{igPosts}}" as="g" hint-placeholder-count="4">
-<div class="lg-igc" style="flex:none;width:328px;height:520px;scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
+<div id="lg-ig" class="m-ig lg-igwrap" style="margin-top:36px;overflow:hidden;padding:6px 0 22px">
+<div class="lg-igt">
+<sc-for list="{{igLoop}}" as="g" hint-placeholder-count="4">
+<div class="lg-igc" style="flex:none;width:328px;height:520px;border-radius:12px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 6px rgba(44,49,53,.04),0 14px 34px rgba(44,49,53,.08)">
 <iframe class="lg-igf" src="{{g.src}}" title="{{g.title}}" loading="lazy" scrolling="no" style="display:block;width:328px;height:470px;border:0;background:#FFFFFF"></iframe>
 </div>
 </sc-for>
 </div>
-<div style="display:flex;justify-content:center;gap:16px;margin-top:4px"><button type="button" aria-label="Previous" onClick="{{igPrev}}" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" aria-label="Next" onClick="{{igNext}}" style="width:42px;height:42px;border:1px solid #D9DDDF;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2C3135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+</div>
 </section>
 
 <section id="menu" style="background:#FFFFFF;border-top:1px solid #D9DDDF;border-bottom:1px solid #D9DDDF">
@@ -474,7 +481,8 @@ class Component extends DCLogic {
       if (Math.abs(this._wAcc) > 40) { const d = this._wAcc > 0 ? 1 : -1; this._wAcc = 0; this._wLock = now + 550; go(d); } };
     if (!this._keyBound && typeof window !== 'undefined') { this._keyBound = true; window.addEventListener('keydown', (e) => { if (!this.state.open) return;
       const n = 4; if (e.key === 'ArrowRight') this.setState({ st: (this.state.st + 1) % n }); else if (e.key === 'ArrowLeft') this.setState({ st: (this.state.st + n - 1) % n }); else if (e.key === 'Escape') this.setState({ open: false }); }); }
-    const IG = ['reel/DfVZg9dAQKa','p/DfTSjPyDZQA','p/DecfH0LmMGP','p/DaQ5SoHgX93','p/DRzjHpLDt0H','p/DQ2-vxSjRf6','p/DLRAs_TxkrM','p/DD8A_wlxdbW','p/DC5gTK6R69g','p/DBpYtXIxwlg','p/C_jsMPOxN_h','reel/C_Mdo7gRiLw'];
+    const IG = ['p/DfTSjPyDZQA','p/DecfH0LmMGP','p/DaQ5SoHgX93','p/DRzjHpLDt0H','p/DC5gTK6R69g','p/C_jsMPOxN_h','reel/C_Mdo7gRiLw'];
+    const igLoop = IG.concat(IG).map((c, i) => ({ src: 'https://www.instagram.com/' + c + '/embed/', title: 'Instagram post by @salon_lihga' }));
     const igPosts = IG.map((c, i) => ({ src: 'https://www.instagram.com/' + c + '/embed/', title: 'Instagram post ' + (i + 1) + ' by @salon_lihga' }));
     const REV = [
       { q: 'Miss Aya\'s craft is truly one of a kind.', src: 'YELP' },
@@ -557,8 +565,9 @@ class Component extends DCLogic {
         if (!('IntersectionObserver' in window)) { self._rvVisible = true; if (!self._rvShown) { self._rvGo(1); self._rvTick(); } return; }
         self._obs = new IntersectionObserver((ents) => ents.forEach((en) => {
           if (en.target.id === 'voice') { self._rvVisible = en.isIntersecting; if (en.isIntersecting && !self._rvShown) { self._rvGo(1); self._rvTick(); } }
-          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; self._dance(); }
+          if (en.target.id === 'staff' && en.isIntersecting && !self._danced) { self._danced = true; en.target.classList.remove('lg-st-pre'); en.target.classList.add('lg-st-in'); }
         }), { threshold: 0.25 });
+        if (st && !self._danced && !reduce()) st.classList.add('lg-st-pre');
         if (st) self._obs.observe(st); if (vc) self._obs.observe(vc);
         if (!reduce()) { self._seen = self._seen || {}; if (self._rvo) self._rvo.disconnect();
           self._rvo = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) return; const el = en.target; self._rvo.unobserve(el); self._seen[el.dataset.rk] = 1; el.classList.remove('lg-pre'); el.classList.add('lg-in'); }), { rootMargin: '0px 0px -4% 0px' });
@@ -578,7 +587,7 @@ class Component extends DCLogic {
         if (dir > 0 && el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: 'smooth' });
         else if (dir < 0 && el.scrollLeft <= 2) el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
         else el.scrollBy({ left: dir * w, behavior: 'smooth' }); };
-      setInterval(() => { const el = document.getElementById('lg-ig'); if (!el || self._igHover || document.hidden || Date.now() < (self._igHold || 0)) return;
+      if (false) setInterval(() => { const el = document.getElementById('lg-ig'); if (!el || self._igHover || document.hidden || Date.now() < (self._igHold || 0)) return;
         const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; self._igStep(1); }, 4500);
     }
     const igPrev = () => { this._igHold = Date.now() + 8000; this._igStep(-1); }, igNext = () => { this._igHold = Date.now() + 8000; this._igStep(1); };
@@ -593,7 +602,7 @@ class Component extends DCLogic {
       if (Math.abs(this._rvWAcc) > 40) { const d = this._rvWAcc < 0 ? 1 : -1; this._rvWAcc = 0; this._rvWLock = now + 900; this._rvStep(d); } };
     const rvEnter = () => { if (!phone()) this._rvHover = true; };
     const rvLeave = () => { this._rvHover = false; };
-    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, rvPrev, rvNext, rvDown, rvUp, rvWheel, rvEnter, rvLeave, igPosts, igPrev, igNext, igEnter, igLeave, igTouch };
+    const revVals = { revOpen: R !== null, revCur: R === null ? REV[0] : REV[R], revCount: (R === null ? 1 : R + 1) + ' / ' + RN, rPrev, rNext, rClose, rStart, rMove, rEnd, rvPrev, rvNext, rvDown, rvUp, rvWheel, rvEnter, rvLeave, igPosts, igLoop, igPrev, igNext, igEnter, igLeave, igTouch };
     const GAL = [
       { src: IMG['4e2cff3512ae397a908cddb9e72d541d'], alt: t.altFloor, cap: 'THE SALON' },
       { src: IMG['2ec4271ad619d9f17142abb88e1716ae'], alt: t.altLounge, cap: 'LOUNGE & RECEPTION' },
