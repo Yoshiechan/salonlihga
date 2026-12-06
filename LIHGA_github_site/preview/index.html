@@ -176,7 +176,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 <div style="padding:26px 28px 24px">
 <p style="margin:0;font-size:11px;font-weight:500;letter-spacing:.3em;color:#5B6369">{{cur.role}}</p>
 <h3 style="margin:8px 0 14px;font-size:30px;font-weight:400;letter-spacing:.24em">{{cur.name}}</h3>
-<p style="margin:0 0 16px;font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400;line-height:1.7">{{cur.quote}}</p>
+<sc-if value="{{cur.quote}}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 16px;font-family:'Noto Sans JP',sans-serif;font-size:17px;font-weight:400;line-height:1.7">{{cur.quote}}</p></sc-if>
 <p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:13px;line-height:1.9;color:#4A5156">{{cur.bio}}</p>
 <sc-if value="{{cur.bookable}}" hint-placeholder-val="{{ true }}">
 <button type="button" class="lg-btn" onClick="{{bookCur}}" style="margin-top:20px;width:100%;background:transparent;color:#2C3135;border:1px solid #2C3135;padding:15px;font-size:13px;font-weight:500;letter-spacing:.16em;cursor:pointer;font-family:inherit">{{bookLabel}}</button>
@@ -440,14 +440,14 @@ class Component extends DCLogic {
     };
     const t = T[this.state.lang];
     const BIO = {
-      en: ['Owner and stylist, who also trains other stylists. Known for cuts that suit your hair and face, look great unstyled, and make a versatile base for styling. [Add background and specialties]',
-           'A stylist loved for her careful attention to detail and warm personality, and for handling precise requests like layers and long bangs. [Add background and specialties]',
-           'Assistant who supports the stylists with shampoos and treatments. [Add introduction]',
-           'Reception. Takes care of reservations and welcomes you when you arrive. [Add introduction]'],
-      ja: ['オーナースタイリスト。後進の育成も手がける。髪と顔立ちを見極め、セットしなくても決まり、スタイリングの土台にもなるカットに定評がある。[経歴・得意スタイルを追記]',
-           '細部まで行き届いた仕事と、あたたかな人柄で指名の多いスタイリスト。レイヤーや長めの前髪など、繊細なオーダーにも応える。[経歴・得意スタイルを追記]',
-           'アシスタント。シャンプーや施術のサポートで、スタイリストの仕事を支える。[紹介文を追記]',
-           'レセプション。ご予約やご来店時のご案内を担当。[紹介文を追記]']
+      en: ['Owner and stylist, who also trains other stylists. Known for cuts that suit your hair and face, look great unstyled, and make a versatile base for styling.',
+           'A stylist loved for her careful attention to detail and warm personality, and for handling precise requests like layers and long bangs.',
+           'Assistant who supports the stylists with shampoos and treatments.',
+           'Reception. Takes care of reservations and welcomes you when you arrive.'],
+      ja: ['オーナースタイリスト。後進の育成も手がける。髪と顔立ちを見極め、セットしなくても決まり、スタイリングの土台にもなるカットに定評がある。',
+           '細部まで行き届いた仕事と、あたたかな人柄で指名の多いスタイリスト。レイヤーや長めの前髪など、繊細なオーダーにも応える。',
+           'アシスタント。シャンプーや施術のサポートで、スタイリストの仕事を支える。',
+           'レセプション。ご予約やご来店時のご案内を担当。']
     }[this.state.lang];
     if (!this._introAt) { this._introAt = Date.now(); let on = true;
       try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) on = false; } catch (_) {}
@@ -459,7 +459,7 @@ class Component extends DCLogic {
     const heroLetters = this._intro.map((l, i) => animIntro
       ? { ch: l.ch, cls: 'lg-l', style: '--x:' + l.x + 'px;--y:' + l.y + 'px;--r:' + l.r + 'deg;animation-delay:' + (Number(l.d) + OFF).toFixed(2) + 's,' + (2.1 + OFF + i * 0.12).toFixed(2) + 's' }
       : { ch: l.ch, cls: '', style: 'display:inline-block' });
-    const QUOTE = { en: (n) => '[A short message from ' + n + ']', ja: (n) => '[' + n + 'さんからのひとこと]' }[this.state.lang];
+    const QUOTE = () => '';
     const STAFF = [
       { name: 'YOSHIE', short: 'Yoshie', role: 'OWNER / STYLIST', img: IMG['b208bb82cee7dc54b60b7e5dba4f3132'], bookable: true, quote: '' },
       { name: 'AYA', short: 'Aya', role: 'STYLIST', img: IMG['e3ab07c2e5d46f2ecc1798338449d46f'], bookable: true, quote: '' },
