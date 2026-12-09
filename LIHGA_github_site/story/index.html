@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Salon LIHGA | Story</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://salonlihga.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2C3135;--sub:#5B6369;--line:#C9CED1;--bg:#F4F5F6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#15181a;overflow:hidden}
+body{font-family:'Noto Sans JP','Inter',sans-serif;color:var(--ink);display:flex;justify-content:center}
+#phone{position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;background:var(--bg);overflow:hidden}
+#scroller{height:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#scroller::-webkit-scrollbar{display:none}
+section{position:relative;padding:0 28px}
+.full{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.32em;color:var(--sub);margin-bottom:14px}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:40px;line-height:1.1;letter-spacing:.02em}
+p.lead{font-size:16px;line-height:2;font-weight:300;margin-top:18px}
+.photo{width:100%;display:block;object-fit:cover;border-radius:4px}
+/* cover */
+#cover{padding:0;color:#fff;background:#222}
+#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+#cover .in{position:relative;padding:0 28px 96px;margin-top:auto}
+#cover .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:76px;font-weight:500;letter-spacing:.14em;line-height:1}
+#cover .jp{font-size:14px;letter-spacing:.3em;margin-top:14px;font-weight:300}
+#cover .tag{font-size:15px;line-height:1.9;margin-top:28px;font-weight:300}
+#cover .since{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.32em;margin-top:26px;opacity:.8}
+#cover.full{justify-content:flex-end}
+/* concept */
+#concept{background:#fff}
+#concept .big{font-size:23px;line-height:1.7;font-weight:300;letter-spacing:.04em}
+/* salon */
+#salon{background:var(--bg);padding-top:70px;padding-bottom:70px}
+#salon .photo{height:300px;margin-top:26px}
+#salon .photo+.photo{height:230px;margin-top:14px}
+/* menu */
+#menu{background:#fff;padding-top:90px;padding-bottom:90px}
+.row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:20px 0}
+.row b{font-weight:400;font-size:17px}
+.row small{display:block;font-size:12px;color:var(--sub);margin-top:4px;font-weight:300}
+.row span{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px}
+.row span.nt{font-family:'Noto Sans JP',sans-serif;font-size:13px;color:var(--sub)}
+#menu .photo{height:240px;margin-top:34px}
+/* team */
+#team{background:var(--bg);padding-top:90px;padding-bottom:90px}
+.card{margin-top:28px}
+.card img{height:420px;object-position:center 22%}
+.card .nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;letter-spacing:.12em;margin-top:16px}
+.card .rl{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.3em;color:var(--sub);margin-top:4px}
+.card p{font-size:14px;line-height:1.9;font-weight:300;margin-top:10px}
+/* voices */
+#voices{background:#2C3135;color:#fff;padding-top:100px;padding-bottom:100px}
+#voices .eyebrow{color:#aab1b6}
+.q{margin-top:44px}
+.q p{font-size:20px;line-height:1.8;font-weight:300}
+.q em{display:block;font-style:normal;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.3em;color:#aab1b6;margin-top:14px}
+/* access */
+#access{background:#fff;padding-top:90px;padding-bottom:90px}
+.info{margin-top:30px}
+.info .eyebrow{margin:26px 0 4px}
+.info p{font-size:17px;line-height:1.7}
+.info small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+#access .photo{height:240px;margin-top:34px}
+/* end */
+#end{background:var(--ink);color:#fff;text-align:center;padding-top:0;padding-bottom:0}
+#end .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:60px;letter-spacing:.14em}
+#end p{font-size:14px;line-height:2;font-weight:300;margin-top:16px;opacity:.9}
+#end .btn{display:inline-block;margin-top:34px;padding:15px 38px;border:1px solid #fff;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.2em}
+#end .url{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.24em;margin-top:30px;opacity:.7}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.rv.on{opacity:1;transform:none}
+/* ui */
+#ui{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));z-index:5;display:flex;gap:8px;transition:opacity .6s}
+#ui button{font:500 11px 'Inter',sans-serif;letter-spacing:.2em;color:#fff;background:rgba(20,24,26,.45);border:1px solid rgba(255,255,255,.5);border-radius:99px;padding:7px 13px;cursor:pointer;backdrop-filter:blur(6px)}
+body.rec #ui{opacity:0;pointer-events:none}
+#bar{position:absolute;left:0;top:0;height:2px;width:0;background:#fff;z-index:6;mix-blend-mode:difference}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div id="bar"></div>
+  <div id="ui"><button id="lang">EN</button><button id="replay">REPLAY</button></div>
+  <div id="scroller">
+
+    <section id="cover" class="full">
+      <img src="../images/ext_front.jpg" alt="Salon LIHGA exterior">
+      <div class="in">
+        <div class="logo">LIHGA</div>
+        <div class="jp" data-t="coverJp"></div>
+        <div class="tag" data-t="coverTag"></div>
+        <div class="since">DULUTH, GA · SINCE 2009</div>
+      </div>
+    </section>
+
+    <section id="concept" class="full">
+      <div class="eyebrow rv">CONCEPT</div>
+      <div class="big rv" data-t="concept"></div>
+      <p class="lead rv" data-t="conceptSub"></p>
+    </section>
+
+    <section id="salon">
+      <div class="eyebrow rv">SALON</div>
+      <h2 class="rv" data-t="salonH"></h2>
+      <img class="photo rv" src="../images/c_floor.jpg" alt="Salon interior" loading="eager">
+      <img class="photo rv" src="../images/c_stations.jpg" alt="Styling stations" loading="eager">
+    </section>
+
+    <section id="menu">
+      <div class="eyebrow rv">MENU</div>
+      <h2 class="rv" data-t="menuH"></h2>
+      <div style="margin-top:22px">
+        <div class="row rv"><div><b data-t="mW"></b><small data-t="mWs"></small></div><span>$85</span></div>
+        <div class="row rv"><div><b data-t="mM"></b><small data-t="mWs"></small></div><span>$52</span></div>
+        <div class="row rv"><div><b data-t="mC"></b></div><span class="nt" data-t="ask"></span></div>
+        <div class="row rv"><div><b data-t="mP"></b></div><span class="nt" data-t="ask"></span></div>
+        <div class="row rv"><div><b data-t="mS"></b><small data-t="mSs"></small></div><span class="nt" data-t="ask"></span></div>
+      </div>
+      <img class="photo rv" src="../images/perm.jpg" alt="Perm and straight perm">
+    </section>
+
+    <section id="team">
+      <div class="eyebrow rv">STAFF</div>
+      <h2 class="rv" data-t="teamH"></h2>
+      <div class="card rv"><img class="photo" src="../images/yoshie2.jpg" alt="Yoshie"><div class="nm">YOSHIE</div><div class="rl">OWNER / STYLIST</div><p data-t="b0"></p></div>
+      <div class="card rv"><img class="photo" src="../images/aya2.jpg" alt="Aya"><div class="nm">AYA</div><div class="rl">STYLIST</div><p data-t="b1"></p></div>
+    </section>
+
+    <section id="voices">
+      <div class="eyebrow rv">VOICES</div>
+      <div class="q rv"><p data-t="q0"></p><em data-t="s0"></em></div>
+      <div class="q rv"><p>Yoshie-san ALWAYS gets me right.</p><em>YELP</em></div>
+      <div class="q rv"><p>Aya is the best stylist I have ever worked with!</p><em>CLIENT REVIEW</em></div>
+    </section>
+
+    <section id="access">
+      <div class="eyebrow rv">ACCESS</div>
+      <h2 class="rv" data-t="accH"></h2>
+      <div class="info rv">
+        <div class="eyebrow">ADDRESS</div><p>4500 Satellite Blvd Suite 1260<br>Duluth, GA 30096</p>
+        <div class="eyebrow">HOURS</div><p>8:30 AM – 6:00 PM<small data-t="days"></small><small data-t="closed"></small></p>
+        <div class="eyebrow">TEL</div><p>678-833-7005</p>
+      </div>
+      <img class="photo rv" src="../images/aerial.jpg" alt="Aerial view of the plaza">
+    </section>
+
+    <section id="end" class="full">
+      <div class="rv">
+        <div class="logo">LIHGA</div>
+        <p data-t="endMsg"></p>
+        <a class="btn" href="../" data-t="book"></a>
+        <div class="url">SALONLIHGA.COM</div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var L = {
+    ja: {
+      coverJp:'サロン リーガ', coverTag:'アトランタ・ダルースの<br>日本人美容室',
+      concept:'セットしなくても決まる、<br>日本のカット。', conceptSub:'髪と顔立ちを見極めて、毎日のお手入れが楽になるスタイルに。縮毛矯正やパーマも、日本人美容師がていねいに。',
+      salonH:'くつろげる、<br>落ち着いた空間。', menuH:'メニュー',
+      mW:'ウィメンズカット', mM:'メンズカット', mWs:'シャンプー・ブロー込み', mC:'カラー', mP:'パーマ', mS:'縮毛矯正', mSs:'日本の縮毛矯正', ask:'ご相談ください',
+      teamH:'スタイリスト',
+      b0:'オーナースタイリスト。髪と顔立ちを見極め、セットしなくても決まり、スタイリングの土台にもなるカットに定評がある。',
+      b1:'細部まで行き届いた仕事と、あたたかな人柄で指名の多いスタイリスト。レイヤーや長めの前髪など、繊細なオーダーにも応える。',
+      q0:'20年以上Yoshieさんに切ってもらってますが、最高です！', s0:'H.S.',
+      accH:'ダルースの<br>サロンリーガへ', days:'日・月・水・木・金', closed:'定休日：火曜日・土曜日',
+      endMsg:'ご来店を<br>お待ちしています。', book:'ご予約はこちら', lang:'EN'
+    },
+    en: {
+      coverJp:'サロン リーガ', coverTag:'Japanese hair salon<br>in Duluth, near Atlanta',
+      concept:'Cuts that look great<br>without styling.', conceptSub:'We study your hair and face to create a cut that is easy to live with every day. Perms and Japanese straight perms too, by Japanese stylists.',
+      salonH:'A calm, relaxed<br>place to unwind.', menuH:'Menu',
+      mW:'Women\'s Haircut', mM:'Men\'s Haircut', mWs:'Shampoo and blowout included', mC:'Color', mP:'Perm', mS:'Straight Perm', mSs:'Japanese hair straightening', ask:'Ask us',
+      teamH:'Stylists',
+      b0:'Owner and stylist, who also trains other stylists. Known for cuts that suit your hair and face, look great unstyled, and make a versatile base for styling.',
+      b1:'A stylist loved for her careful attention to detail and warm personality, and for handling precise requests like layers and long bangs.',
+      q0:'This spot is LEGIT, thank you Yoshie!!!', s0:'CLIENT REVIEW',
+      accH:'Find us in<br>Duluth, GA', days:'Sun, Mon, Wed, Thu, Fri', closed:'Closed Tuesday and Saturday',
+      endMsg:'We look forward<br>to seeing you.', book:'BOOK NOW', lang:'JA'
+    }
+  };
+  var qs = new URLSearchParams(location.search);
+  var lang = qs.get('lang') === 'en' ? 'en' : 'ja';
+  var DUR = parseFloat(qs.get('dur')) || 34;      // seconds of continuous scroll
+  var LEAD = parseFloat(qs.get('lead')) || 2.5;   // seconds on the cover first
+  var auto = qs.get('auto') !== '0';
+  if (qs.has('rec')) document.body.classList.add('rec');
+
+  var sc = document.getElementById('scroller'), bar = document.getElementById('bar');
+  function render(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function(n){ n.innerHTML = L[lang][n.getAttribute('data-t')]; });
+    document.getElementById('lang').textContent = L[lang].lang;
+  }
+  render();
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('on'); });
+  }, {root: sc, threshold: .12});
+  document.querySelectorAll('.rv').forEach(function(n){ io.observe(n); });
+
+  // one continuous, eased scroll to the very end
+  var raf = 0, timer = 0, running = false;
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }   // slow start, faster middle, soft landing
+  function stop(){ running = false; cancelAnimationFrame(raf); clearTimeout(timer); }
+  function play(){
+    stop();
+    sc.scrollTop = 0;
+    document.querySelectorAll('.rv').forEach(function(n){ n.classList.remove('on'); });
+    setTimeout(function(){ document.querySelectorAll('#cover .rv').forEach(function(n){ n.classList.add('on'); }); }, 50);
+    timer = setTimeout(function(){
+      var max = sc.scrollHeight - sc.clientHeight, t0 = null; running = true;
+      function step(ts){
+        if (!running) return;
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / (DUR * 1000), 1);
+        sc.scrollTop = max * ease(p);
+        bar.style.width = (p * 100) + '%';
+        if (p < 1) raf = requestAnimationFrame(step); else running = false;
+      }
+      raf = requestAnimationFrame(step);
+    }, LEAD * 1000);
+  }
+  ['wheel','touchstart','keydown'].forEach(function(ev){ sc.addEventListener(ev, function(){ if (running) stop(); }, {passive:true}); });
+  document.getElementById('replay').onclick = play;
+  document.getElementById('lang').onclick = function(){ lang = lang === 'ja' ? 'en' : 'ja'; render(); play(); };
+  window.addEventListener('load', function(){ if (auto) play(); });
+})();
+</script>
+</body>
+</html>
