@@ -1172,4 +1172,29 @@ render();
   setInterval(info, 2000);
 })();
 </script>
+<script>
+/* Presentation mode: open with ?scroll to glide from top to bottom in one smooth motion. Options: &dur=seconds &lead=seconds */
+(function(){
+  var qs = new URLSearchParams(location.search);
+  if (!qs.has('scroll')) return;
+  var DUR = parseFloat(qs.get('dur')) || 45, LEAD = parseFloat(qs.get('lead')) || 4, running = false, raf = 0;
+  function ease(t){ return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+  function stop(){ running = false; cancelAnimationFrame(raf); }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(e){ window.addEventListener(e, stop, {passive:true}); });
+  window.addEventListener('load', function(){
+    window.scrollTo({top:0, behavior:'instant'});
+    setTimeout(function(){
+      var t0 = null; running = true;
+      (function step(ts){
+        if (!running) return;
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / (DUR * 1000), 1);
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({top: max * ease(p), behavior:'instant'});
+        if (p < 1) raf = requestAnimationFrame(step); else running = false;
+      })(performance.now());
+    }, LEAD * 1000);
+  });
+})();
+</script>
 </body></html>
