@@ -60,6 +60,7 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 @keyframes lgfade{to{opacity:0}}
 @keyframes lgup{to{transform:translateY(-101%)}}
 @keyframes lgdown{to{transform:translateY(101%)}}
+.lg-c2{position:fixed;inset:0;z-index:1000;cursor:pointer;overflow:hidden}.lg-c2 canvas{position:absolute;inset:0;width:100%;height:100%}.lg-c2rig{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 0 10px rgba(255,255,255,.2))}.lg-c2str{position:absolute;left:-.5px;top:0;width:1px;background:linear-gradient(#8E969C,#D9DDDF)}.lg-c2rig svg{position:absolute;left:0;top:0;overflow:visible;transform-origin:0 0}
 @keyframes lgintroend{to{visibility:hidden;pointer-events:none}}
 @keyframes lgdance{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-12px) rotate(-3.5deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-8px) rotate(3.5deg)}80%{transform:translateY(0) rotate(0)}}
 .lg-dance{animation:lgdance 1.2s ease-in-out 4;transform-origin:50% 100%}
@@ -903,8 +904,9 @@ class Component extends DCLogic {
     if (!this._introAt) { this._introAt = Date.now(); let on = true;
       try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) on = false; } catch (_) {}
       this._introOn = on; }
-    const OFF = this._introOn ? 1.8 : 0;
-    const showIntro = this._introOn && Date.now() - this._introAt < 2400;
+    const c2 = this._introOn && window.__lgCover === 2;
+    const OFF = this._introOn ? (c2 ? 2.5 : 1.8) : 0;
+    const showIntro = this._introOn && !c2 && Date.now() - this._introAt < 2400;
     const skipIntro = (e) => { try { e.currentTarget.style.display = 'none'; } catch (_) {} };
     const animIntro = Date.now() - this._introAt < 4000 + OFF * 1000;
     const heroLetters = this._intro.map((l, i) => animIntro
@@ -1141,6 +1143,100 @@ function expand(t,sc){
   let m;while((m=re.exec(t))){const list=look(m[1],sc)||[];const out=list.map((it,i)=>fill(m[3],Object.assign({},sc,{[m[2]]:it,$index:i}))).join('');t=t.slice(0,m.index)+out+t.slice(m.index+m[0].length)}
   return fill(t,sc);
 }
+/* Cover 2: from the second visit on, scissors lower on a string and cut a curtain of hair open. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
+(function(){
+  var v = 1;
+  try {
+    var q = new URLSearchParams(location.search).get('cover');
+    if (q === '1' || q === '2') v = +q;
+    else {
+      var s = sessionStorage.getItem('lgCover');
+      if (!s) { var n = (parseInt(localStorage.getItem('lgVisits') || '0', 10) || 0) + 1; localStorage.setItem('lgVisits', String(n)); s = n >= 2 ? '2' : '1'; sessionStorage.setItem('lgCover', s); }
+      v = +s;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v = 0;
+  } catch (_) {}
+  window.__lgCover = v;
+})();
+function lgCover2(){
+  var W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var wrap = document.createElement('div'); wrap.className = 'lg-c2'; wrap.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  wrap.appendChild(cv);
+  var len = Math.max(120, Math.min(190, W * 0.3)), sc = len / 166, sh = 64 * sc;
+  var rig = document.createElement('div'); rig.className = 'lg-c2rig';
+  rig.innerHTML = '<i class="lg-c2str"></i><svg viewBox="-16 0 166 64" xmlns="http://www.w3.org/2000/svg" style="width:' + len + 'px;height:' + sh + 'px;transform:translateX(' + (sh / 2) + 'px) rotate(90deg)">'
+    + '<defs><linearGradient id="lgsv2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset=".5" stop-color="#A9B0B5"/><stop offset="1" stop-color="#E4E7E9"/></linearGradient></defs>'
+    + '<line class="la" x1="-14" y1="32" x2="10" y2="49" stroke="#C9CED1" stroke-width=".8"/><line class="lb" x1="-14" y1="32" x2="10" y2="15" stroke="#C9CED1" stroke-width=".8"/>'
+    + '<g class="a"><path d="M58 29.5 L146 31.2 Q148 32 146 32.6 L60 34.5 Z" fill="url(#lgsv2)"/><path d="M60 32 L34 44" stroke="url(#lgsv2)" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="49" r="12" stroke="url(#lgsv2)" stroke-width="4.5" fill="none"/></g>'
+    + '<g class="b"><path d="M58 34.5 L146 32.8 Q148 32 146 31.4 L60 29.5 Z" fill="url(#lgsv2)"/><path d="M60 32 L34 20" stroke="url(#lgsv2)" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="22" cy="15" r="12" stroke="url(#lgsv2)" stroke-width="4.5" fill="none"/></g>'
+    + '<circle cx="60" cy="32" r="2.6" fill="#6E767C"/></svg>';
+  wrap.appendChild(rig); document.body.appendChild(wrap);
+  var str = rig.querySelector('.lg-c2str'), svg = rig.querySelector('svg'), gA = svg.querySelector('.a'), gB = svg.querySelector('.b'), lA = svg.querySelector('.la'), lB = svg.querySelector('.lb');
+  var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  var T1 = 0.95, T2 = 1.55, tipOff = 164 * sc, L0 = -len - 30, L1 = H * 0.08, L2 = H + 50;
+  var eo = function (x) { return 1 - Math.pow(1 - x, 3); }, eio = function (x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  var Lat = function (t) { return t < T1 ? L0 + (L1 - L0) * eo(t / T1) : L1 + (L2 - L1) * eio(Math.min(1, (t - T1) / T2) * 0.5) * 2; };
+  var tPass = function (y) { for (var t = T1; t < T1 + T2; t += 0.02) if (Lat(t) + tipOff >= y) return t; return T1 + T2; };
+  var N = Math.max(60, Math.min(230, Math.round(W / 6.5))), bw = W / N, S = [], last = 0, first = 99;
+  for (var i = 0; i < N; i++) {
+    var x = (i + .5) * bw, d = Math.abs(x - W / 2) / (W / 2), cy = H * (0.05 + 0.9 * Math.random());
+    var ct = tPass(cy) + d * 0.5 + Math.random() * 0.14, g = 17 + Math.round(Math.random() * 9);
+    S.push({ x: x, w: bw * 1.9, ph: Math.random() * 6.28, k: (1.2 + Math.random() * 1.3) * 6.28 / H, amp: Math.min(4.5, bw * 0.3) * (.5 + Math.random() * .5), cy: cy, ct: ct,
+      dir: d < 0.04 ? (Math.random() < .5 ? -1 : 1) : (x < W / 2 ? -1 : 1), jag: (Math.random() - .5) * 22, col: 'rgb(' + g + ',' + (g + 2) + ',' + (g + 4) + ')',
+      h1: (Math.random() - .5) * bw * 1.2, h2: (Math.random() - .5) * bw * 1.2, ha: .04 + Math.random() * .09, f: .7 + Math.random() * .7, bits: d < 0.6 ? 1 + (Math.random() * 2 | 0) : 0 });
+    if (ct > last) last = ct; if (ct < first) first = ct;
+  }
+  var END = last + 1.05, bits = [];
+  var gloss = ctx.createLinearGradient(0, 0, 0, H); gloss.addColorStop(0, 'rgba(255,255,255,0)'); gloss.addColorStop(.3, 'rgba(255,255,255,.075)'); gloss.addColorStop(.42, 'rgba(255,255,255,0)'); gloss.addColorStop(1, 'rgba(0,0,0,.18)');
+  var piece = function (s, y0, y1, top) {
+    var st = Math.max(24, (y1 - y0) / 10), hw = s.w / 2, y, j = s.jag;
+    var wv = function (yy) { return s.amp * Math.sin(yy * s.k + s.ph); };
+    ctx.beginPath();
+    var a0 = top ? y0 : y0 - j / 2, b0 = top ? y0 : y0 + j / 2, a1 = top ? y1 - j / 2 : y1, b1 = top ? y1 + j / 2 : y1;
+    ctx.moveTo(s.x - hw + wv(a0), a0);
+    for (y = a0 + st; y < a1; y += st) ctx.lineTo(s.x - hw + wv(y), y);
+    ctx.lineTo(s.x - hw + wv(a1), a1); ctx.lineTo(s.x + hw + wv(b1), b1);
+    for (y = b1 - st; y > b0; y -= st) ctx.lineTo(s.x + hw + wv(y), y);
+    ctx.lineTo(s.x + hw + wv(b0), b0); ctx.closePath(); ctx.fillStyle = s.col; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,' + s.ha + ')';
+    [s.h1, s.h2].forEach(function (o) { ctx.beginPath(); ctx.moveTo(s.x + o + wv(y0), y0); for (y = y0 + st; y < y1; y += st) ctx.lineTo(s.x + o + wv(y), y); ctx.lineTo(s.x + o + wv(y1), y1); ctx.stroke(); });
+  };
+  var t0 = performance.now(), raf = 0, dead = false;
+  var kill = function () { if (dead) return; dead = true; cancelAnimationFrame(raf); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); };
+  wrap.addEventListener('click', kill);
+  var frame = function (now) {
+    if (dead) return;
+    var t = (now - t0) / 1000; if (t > END) return kill();
+    ctx.clearRect(0, 0, W, H);
+    if (t < first) { ctx.fillStyle = '#131517'; ctx.fillRect(0, 0, W, H); }
+    for (var i = 0; i < N; i++) {
+      var s = S[i], a = t - s.ct;
+      if (a <= 0) { piece(s, -10, H + 10, true); continue; }
+      if (s.bits) { for (var b = 0; b < s.bits; b++) bits.push({ x: s.x + (Math.random() - .5) * bw * 2, y: s.cy, vx: (Math.random() - .5) * 50, vy: 20 + Math.random() * 60, r: Math.random() * 3.14, vr: (Math.random() - .5) * 5, l: 5 + Math.random() * 9, t: t }); s.bits = 0; }
+      if (a < 0.95) { var u = a / 0.95, e = u * u * (3 - 2 * u);
+        ctx.save(); ctx.globalAlpha = 1 - u * u; ctx.translate(s.dir * W * 0.42 * e * s.f, -H * 0.03 * e); piece(s, -10, s.cy, true); ctx.restore(); }
+      if (a < 0.9) { var q = a / 0.9;
+        ctx.save(); ctx.globalAlpha = 1 - q * q; ctx.translate(s.x, s.cy); ctx.rotate(s.dir * a * 0.16 * s.f); ctx.translate(-s.x + s.dir * 26 * a, -s.cy + H * 0.95 * a * a * s.f); piece(s, s.cy, H + 10, false); ctx.restore(); }
+    }
+    ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = gloss; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over';
+    ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+    for (var p = bits.length - 1; p >= 0; p--) { var c = bits[p], g = t - c.t; if (g > 1.1) { bits.splice(p, 1); continue; }
+      var px = c.x + c.vx * g, py = c.y + c.vy * g + 420 * g * g, r = c.r + c.vr * g;
+      ctx.strokeStyle = 'rgba(44,49,53,' + (0.55 * (1 - g / 1.1)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(px - Math.cos(r) * c.l / 2, py - Math.sin(r) * c.l / 2); ctx.lineTo(px + Math.cos(r) * c.l / 2, py + Math.sin(r) * c.l / 2); ctx.stroke(); }
+    var L = Lat(t), sway = 4.5 * Math.sin(t * 3.9) * Math.exp(-t * 1.1);
+    var ang = t < 0.5 ? 13 : t < T1 ? 7.5 + 5.5 * Math.cos((t - 0.5) / (T1 - 0.5) * 12.566) : 8 + 6 * Math.cos((t - T1) * 27);
+    rig.style.transform = 'rotate(' + sway.toFixed(2) + 'deg)'; str.style.height = Math.max(0, L + 2 * sc) + 'px'; svg.style.top = L + 'px';
+    gA.setAttribute('transform', 'rotate(' + (-ang) + ' 60 32)'); gB.setAttribute('transform', 'rotate(' + ang + ' 60 32)');
+    var ra = ang * Math.PI / 180, cs = Math.cos(ra), sn = Math.sin(ra);
+    lA.setAttribute('x2', 60 - 50 * cs + 17 * sn); lA.setAttribute('y2', 32 + 50 * sn + 17 * cs);
+    lB.setAttribute('x2', 60 - 50 * cs + 17 * sn); lB.setAttribute('y2', 32 - 50 * sn - 17 * cs);
+    if (t > T1 + T2 - 0.25) rig.style.opacity = String(Math.max(0, 1 - (t - (T1 + T2 - 0.25)) / 0.35));
+    if (t > END - 0.3) wrap.style.opacity = String(Math.max(0, (END - t) / 0.3));
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+}
 const comp=new Component({});
 function render(){H=[];const v=Object.assign({IMG:IMG},comp.renderVals());const root=document.getElementById('app');
   const y=window.scrollY;const html=expand(TPL,v);const tmp=document.createElement('div');tmp.innerHTML=html;
@@ -1151,6 +1247,7 @@ function render(){H=[];const v=Object.assign({IMG:IMG},comp.renderVals());const 
   if(!done){root.innerHTML='';while(tmp.firstChild)root.appendChild(tmp.firstChild);const k2=document.getElementById('styles');if(k2)k2.__src=src}
   window.scrollTo(0,y);
   H.forEach((h,i)=>{const el=root.querySelector('[data-h'+i+']');if(el){if(typeof h[1]==='function')el.addEventListener(h[0],h[1]);el.removeAttribute('data-h'+i)}})}
+if(window.__lgCover===2){try{lgCover2()}catch(e){}}
 render();
 </script><script>
 (function(){
