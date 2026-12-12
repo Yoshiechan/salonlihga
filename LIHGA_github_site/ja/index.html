@@ -1150,9 +1150,8 @@ function expand(t,sc){
     var q = new URLSearchParams(location.search).get('cover');
     if (q === '1' || q === '2') v = +q;
     else {
-      var s = sessionStorage.getItem('lgCover');
-      if (!s) { var n = (parseInt(localStorage.getItem('lgVisits') || '0', 10) || 0) + 1; localStorage.setItem('lgVisits', String(n)); s = n >= 2 ? '2' : '1'; sessionStorage.setItem('lgCover', s); }
-      v = +s;
+      var n = (parseInt(localStorage.getItem('lgOpens') || '0', 10) || 0) + 1; localStorage.setItem('lgOpens', String(n));
+      v = n >= 2 ? 2 : 1;
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v = 0;
   } catch (_) {}
