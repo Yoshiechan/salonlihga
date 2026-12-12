@@ -905,7 +905,7 @@ class Component extends DCLogic {
       try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) on = false; } catch (_) {}
       this._introOn = on; }
     const c2 = this._introOn && window.__lgCover >= 2;
-    const OFF = this._introOn ? (c2 ? (window.__lgCover === 3 ? 2.3 : 2.5) : 1.8) : 0;
+    const OFF = this._introOn ? (c2 ? (window.__lgCover === 3 ? 2.3 : window.__lgCover === 4 ? 2.7 : 2.5) : 1.8) : 0;
     const showIntro = this._introOn && !c2 && Date.now() - this._introAt < 2400;
     const skipIntro = (e) => { try { e.currentTarget.style.display = 'none'; } catch (_) {} };
     const animIntro = Date.now() - this._introAt < 4000 + OFF * 1000;
@@ -1143,15 +1143,15 @@ function expand(t,sc){
   let m;while((m=re.exec(t))){const list=look(m[1],sc)||[];const out=list.map((it,i)=>fill(m[3],Object.assign({},sc,{[m[2]]:it,$index:i}))).join('');t=t.slice(0,m.index)+out+t.slice(m.index+m[0].length)}
   return fill(t,sc);
 }
-/* Cover 2: the three covers rotate on every page open (1 original, 2 scissors and hair, 3 falling hair, then back to 1). Scissors lower on a string and cut a curtain of hair open. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
+/* Cover 2: the four covers rotate on every page open (1 original, 2 scissors and hair, 3 falling hair, 4 broom and dustpan, then back to 1). Scissors lower on a string and cut a curtain of hair open. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
 (function(){
   var v = 1;
   try {
     var q = new URLSearchParams(location.search).get('cover');
-    if (q === '1' || q === '2' || q === '3') v = +q;
+    if (q === '1' || q === '2' || q === '3' || q === '4') v = +q;
     else {
       var n = (parseInt(localStorage.getItem('lgOpens') || '0', 10) || 0) + 1; localStorage.setItem('lgOpens', String(n));
-      v = (n - 1) % 3 + 1;
+      v = (n - 1) % 4 + 1;
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v = 0;
   } catch (_) {}
@@ -1294,6 +1294,94 @@ function lgCover3(){
   };
   raf = requestAnimationFrame(frame);
 }
+/* Cover 4: the floor is covered with cut hair; a broom sweeps it row by row into a dustpan and the page appears. Preview with ?cover=4. */
+function lgCover4(){
+  var W = innerWidth, H = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var wrap = document.createElement('div'); wrap.className = 'lg-c2'; wrap.setAttribute('aria-hidden', 'true');
+  var cv = document.createElement('canvas'); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  wrap.appendChild(cv); document.body.appendChild(wrap);
+  var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  var R = Math.random, tangle = function (c, n, x0, y0, w, h, inside) {
+    c.lineCap = 'round';
+    for (var i = 0; i < n; i++) {
+      var x = x0 + R() * w, y = y0 + R() * h;
+      if (inside && Math.pow((x - x0 - w / 2) / (w / 2), 2) + Math.pow((y - y0 - h / 2) / (h / 2), 2) > 1) continue;
+      var l = 12 + R() * 34, a = R() * 6.283, b = a + (R() - .5) * 1.6, k = R(), g;
+      if (k < .82) { g = 24 + (R() * 30 | 0); c.strokeStyle = 'rgb(' + g + ',' + (g + 2) + ',' + (g + 4) + ')'; }
+      else if (k < .95) { g = 84 + (R() * 50 | 0); c.strokeStyle = 'rgba(' + g + ',' + (g + 3) + ',' + (g + 6) + ',.5)'; }
+      else c.strokeStyle = 'rgba(214,219,223,.45)';
+      c.lineWidth = .7 + R() * .8; c.beginPath(); c.moveTo(x, y);
+      c.quadraticCurveTo(x + Math.cos(a) * l * .5 + (R() - .5) * 10, y + Math.sin(a) * l * .5 + (R() - .5) * 10, x + Math.cos(b) * l, y + Math.sin(b) * l); c.stroke();
+    }
+  };
+  var hs = Math.min(dpr, 1.5), hair = document.createElement('canvas'); hair.width = Math.round(W * hs); hair.height = Math.round(H * hs);
+  var hc = hair.getContext('2d'); hc.scale(hs, hs); hc.fillStyle = '#141618'; hc.fillRect(0, 0, W, H); tangle(hc, Math.round(W * H / 110), -20, -20, W + 40, H + 40, false);
+  var vg = hc.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .2, W / 2, H / 2, Math.max(W, H) * .75); vg.addColorStop(0, 'rgba(255,255,255,.035)'); vg.addColorStop(1, 'rgba(0,0,0,.28)'); hc.fillStyle = vg; hc.fillRect(0, 0, W, H);
+  var clump = document.createElement('canvas'); clump.width = 240; clump.height = 480; var cc = clump.getContext('2d');
+  var cg = cc.createRadialGradient(120, 240, 10, 120, 240, 235); cg.addColorStop(0, '#141618'); cg.addColorStop(.75, 'rgba(20,22,24,.96)'); cg.addColorStop(1, 'rgba(20,22,24,0)');
+  cc.save(); cc.scale(1, 1); cc.beginPath(); cc.ellipse(120, 240, 108, 228, 0, 0, 6.283); cc.fillStyle = cg; cc.fill(); cc.restore(); tangle(cc, 1500, 0, 0, 240, 480, true);
+  var rows = H > W * 1.2 ? 4 : 3, D = rows === 4 ? 0.86 : 0.98, STEP = D * 0.8, T0 = 0.4, rh = H / rows, END = T0 + STEP * (rows - 1) + D + 0.15;
+  var ph = [], bound = function (r, x) { if (r <= 0) return -20; if (r >= rows) return H + 20; var p = ph[r]; return r * rh + 9 * Math.sin(x * 0.019 + p[0]) + 5 * Math.sin(x * 0.053 + p[1]); };
+  for (var i = 0; i <= rows; i++) ph.push([R() * 6.28, R() * 6.28]);
+  var panW = Math.max(64, Math.min(110, W * 0.16)), panH = Math.min(rh * 0.82, 190), bl = Math.max(20, Math.min(30, W * 0.05)), hl = Math.max(220, Math.min(420, W * 0.5));
+  var eio = function (x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  var minX = []; for (i = 0; i < rows; i++) minX.push(W + 60);
+  var bris = []; for (i = 0; i < 90; i++) bris.push([R(), R() * 8 - 4, .6 + R() * .4]);
+  var rowHair = function (r, xb, dx) {
+    if (xb <= 0) return;
+    ctx.save(); ctx.translate(dx, 0); ctx.beginPath(); var x;
+    ctx.moveTo(-10, bound(r, -10)); for (x = 6; x < xb; x += 16) ctx.lineTo(x, bound(r, x)); ctx.lineTo(xb, bound(r, xb));
+    ctx.lineTo(xb, bound(r + 1, xb)); for (x = xb - 16; x > -10; x -= 16) ctx.lineTo(x, bound(r + 1, x)); ctx.lineTo(-10, bound(r + 1, -10)); ctx.closePath(); ctx.clip();
+    ctx.drawImage(hair, 0, 0, W, H); ctx.restore();
+  };
+  var shadow = function (on) { ctx.shadowColor = on ? 'rgba(0,0,0,.28)' : 'transparent'; ctx.shadowBlur = on ? 14 : 0; ctx.shadowOffsetY = on ? 6 : 0; ctx.shadowOffsetX = on ? 3 : 0; };
+  var pan = function (x, yc, fill) {
+    var h = panH / 2; ctx.save(); shadow(true);
+    ctx.beginPath(); ctx.moveTo(x - panW * .55, yc - 7); ctx.lineTo(x + 16, yc - 7); ctx.lineTo(x + 16, yc + 7); ctx.lineTo(x - panW * .55, yc + 7); ctx.closePath(); ctx.fillStyle = '#6E767C'; ctx.fill();
+    var g = ctx.createLinearGradient(x, 0, x + panW, 0); g.addColorStop(0, '#9AA2A8'); g.addColorStop(.5, '#C9CED1'); g.addColorStop(1, '#E4E7E9');
+    ctx.beginPath(); ctx.moveTo(x + panW, yc - h); ctx.lineTo(x + panW, yc + h); ctx.lineTo(x + 12, yc + h * .72); ctx.quadraticCurveTo(x + 4, yc, x + 12, yc - h * .72); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+    shadow(false); ctx.strokeStyle = 'rgba(250,251,252,.9)'; ctx.lineWidth = 1.2; ctx.stroke();
+    if (fill > 0) ctx.drawImage(clump, x + 14, yc - h * .8 * fill, (panW - 18) * fill, h * 1.6 * fill);
+    ctx.restore();
+  };
+  var broom = function (x, yc, hgt, rot, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x, yc); ctx.rotate(rot);
+    ctx.lineCap = 'round';
+    for (var i = 0; i < bris.length; i++) { var b = bris[i], y = (b[0] - .5) * hgt; ctx.strokeStyle = i % 5 === 0 ? 'rgba(160,167,172,.9)' : 'rgba(74,81,86,.92)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(2, y); ctx.lineTo(-bl * b[2], y + b[1]); ctx.stroke(); }
+    shadow(true);
+    var hx = 7 + Math.cos(-0.42) * hl, hy = Math.sin(-0.42) * hl; ctx.strokeStyle = '#D5CEC0'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(hx, hy); ctx.stroke();
+    ctx.fillStyle = '#E2DCD0'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(0, -hgt / 2, 14, hgt, 5); else ctx.rect(0, -hgt / 2, 14, hgt); ctx.fill();
+    shadow(false); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(9, -1.5); ctx.lineTo(hx + 1, hy - 1.5); ctx.stroke();
+    ctx.restore();
+  };
+  var t0 = performance.now(), raf = 0, dead = false;
+  var kill = function () { if (dead) return; dead = true; cancelAnimationFrame(raf); if (wrap.parentNode) wrap.parentNode.removeChild(wrap); };
+  wrap.addEventListener('click', kill);
+  var frame = function (now) {
+    if (dead) return;
+    var t = (now - t0) / 1000; if (t > END) return kill();
+    ctx.clearRect(0, 0, W, H);
+    var top = [], r, u;
+    for (r = 0; r < rows; r++) {
+      u = (t - T0 - r * STEP) / D; var yc = (r + .5) * rh;
+      if (u <= 0) { rowHair(r, W + 10, 0); continue; }
+      if (u >= 1) continue;
+      var p = eio((u - 0.1) / 0.64), xs = W + 50, xe = panW + 4, bx = xs + (xe - xs) * p + 16 * Math.sin(p * 15.7) * (1 - p) * (p > 0 ? 1 : 0);
+      if (bx < minX[r]) minX[r] = bx;
+      var q = u > .76 ? Math.pow((u - .76) / .24, 2) : 0, off = -(panW * 1.7 + 30) * q, pin = Math.min(1, u / .14), px = -panW * 1.6 * (1 - eio(pin)) + off;
+      rowHair(r, Math.min(W + 10, minX[r]), off);
+      top.push({ px: px, yc: yc, fill: p > .9 ? Math.min(1, (p - .9) / .1) : 0, bx: bx + off * .15, p: p, rot: 0.05 * Math.sin(p * 15.7) * (1 - p), al: Math.min(1, u / .1) * (1 - q), lift: q });
+    }
+    for (var i = 0; i < top.length; i++) { var o = top[i];
+      pan(o.px, o.yc, o.fill);
+      if (o.p > 0 && o.fill < 1) { var pw = (16 + 62 * Math.min(1, o.p * 1.4)) * (1 - o.fill); ctx.drawImage(clump, o.bx - bl * .6 - pw, o.yc - rh * .36, pw, rh * .72); }
+      broom(o.bx + 60 * o.lift, o.yc - 30 * o.lift, rh + 22, o.rot, o.al);
+    }
+    if (t > END - 0.25) wrap.style.opacity = String(Math.max(0, (END - t) / 0.25));
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+}
 const comp=new Component({});
 function render(){H=[];const v=Object.assign({IMG:IMG},comp.renderVals());const root=document.getElementById('app');
   const y=window.scrollY;const html=expand(TPL,v);const tmp=document.createElement('div');tmp.innerHTML=html;
@@ -1304,7 +1392,7 @@ function render(){H=[];const v=Object.assign({IMG:IMG},comp.renderVals());const 
   if(!done){root.innerHTML='';while(tmp.firstChild)root.appendChild(tmp.firstChild);const k2=document.getElementById('styles');if(k2)k2.__src=src}
   window.scrollTo(0,y);
   H.forEach((h,i)=>{const el=root.querySelector('[data-h'+i+']');if(el){if(typeof h[1]==='function')el.addEventListener(h[0],h[1]);el.removeAttribute('data-h'+i)}})}
-if(window.__lgCover===2){try{lgCover2()}catch(e){}}else if(window.__lgCover===3){try{lgCover3()}catch(e){}}
+if(window.__lgCover===2){try{lgCover2()}catch(e){}}else if(window.__lgCover===3){try{lgCover3()}catch(e){}}else if(window.__lgCover===4){try{lgCover4()}catch(e){}}
 render();
 </script><script>
 (function(){
