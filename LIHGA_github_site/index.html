@@ -1143,7 +1143,7 @@ function expand(t,sc){
   let m;while((m=re.exec(t))){const list=look(m[1],sc)||[];const out=list.map((it,i)=>fill(m[3],Object.assign({},sc,{[m[2]]:it,$index:i}))).join('');t=t.slice(0,m.index)+out+t.slice(m.index+m[0].length)}
   return fill(t,sc);
 }
-/* Cover 2: from the second visit on, scissors lower on a string and cut a curtain of hair open. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
+/* Cover 2: alternates with the original cover on every page open (1st original, 2nd hair, 3rd original...). Scissors lower on a string and cut a curtain of hair open. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
 (function(){
   var v = 1;
   try {
@@ -1151,7 +1151,7 @@ function expand(t,sc){
     if (q === '1' || q === '2') v = +q;
     else {
       var n = (parseInt(localStorage.getItem('lgOpens') || '0', 10) || 0) + 1; localStorage.setItem('lgOpens', String(n));
-      v = n >= 2 ? 2 : 1;
+      v = n % 2 === 0 ? 2 : 1;
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v = 0;
   } catch (_) {}
