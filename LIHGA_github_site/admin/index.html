@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>サロンリーガ 管理画面</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans JP',system-ui,sans-serif;background:#F4F5F5;color:#2C3135;font-size:16px;line-height:1.7}
+header{background:#33393E;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}header b{letter-spacing:.15em;font-weight:400}
+main{max-width:860px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid #D9DDDF;border-radius:10px;padding:20px;margin-bottom:18px}
+h2{margin:0 0 6px;font-size:19px;font-weight:500}.hint{color:#5B6369;font-size:14px;margin:0 0 14px}
+label{display:block;font-size:14px;color:#5B6369;margin:10px 0 4px}
+input[type=text],input[type=password],input[type=date],input[type=time],input[type=number],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #B5BBBF;border-radius:8px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #33393E;background:#fff;color:#33393E;padding:10px 18px}
+button.primary{background:#33393E;color:#fff}button.danger{border-color:#B4443A;color:#B4443A}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}
+.days{display:flex;gap:8px;flex-wrap:wrap}.days label{display:flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border:1px solid #B5BBBF;border-radius:8px;color:#2C3135;font-size:15px;cursor:pointer}
+.news{border:1px solid #D9DDDF;border-radius:8px;padding:14px;margin-bottom:12px;background:#FAFBFB}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.ph{border:1px solid #D9DDDF;border-radius:8px;padding:10px;background:#fff;text-align:center;font-size:13px}
+.ph img{width:100%;height:120px;object-fit:cover;border-radius:6px;background:#E9ECEE}.ph .t{margin:6px 0}.ph .changed{color:#1B7F4B;font-size:12px}
+.msg{white-space:pre-line;padding:12px 14px;border-radius:8px;margin:12px 0}.ok{background:#E6F4EC;color:#14623A}.err{background:#FBEAE8;color:#9B2C22}.info{background:#EAF1F8;color:#25506F}
+dialog{border:0;border-radius:12px;padding:0;width:min(1100px,96vw);height:90vh}dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid #D9DDDF;align-items:center}.dh .sp{flex:1}
+dialog iframe{width:100%;height:calc(90vh - 58px);border:0}
+.hide{display:none}
+</style></head><body>
+<header><b>SALON LIHGA 管理画面</b><button id="logout" class="hide">ログアウト</button></header>
+<main>
+<section id="login" class="card"><h2>ログイン</h2><p class="hint">お店の合言葉を入れてください。</p>
+<input type="password" id="pass" placeholder="合言葉" autocomplete="current-password"><p></p><button class="primary" id="go">入る</button><div id="loginMsg"></div></section>
+
+<div id="app" class="hide">
+<div class="msg info">変更は、すぐには公開されません。いちばん下の「プレビューを見る」で確認してから「公開する」を押してください。公開から1〜2分でサイトに反映されます。</div>
+
+<section class="card"><h2>お知らせ・最新情報</h2><p class="hint">サイトの上のほうに「お知らせ」として表示されます。新しい順に並べてください(最大8件)。日本語だけ・英語だけでもかまいません。</p>
+<div id="newsList"></div><button id="addNews">＋ お知らせを追加</button></section>
+
+<section class="card"><h2>営業時間・休業日</h2><p class="hint">サイトのアクセス欄、検索結果、よくある質問の文章が、まとめて変わります。</p>
+<label>営業する曜日(チェックのない曜日は休みです)</label><div class="days" id="days"></div>
+<div class="row"><div><label>開店</label><input type="time" id="open"></div><div><label>閉店</label><input type="time" id="close"></div></div></section>
+
+<section class="card"><h2>料金</h2><p class="hint">カットの料金です(シャンプー・ブロー込み)。数字だけを入れてください。</p>
+<div class="row"><div><label>レディースカット ($)</label><input type="number" id="pWomen" min="1" max="9999"></div><div><label>メンズカット ($)</label><input type="number" id="pMen" min="1" max="9999"></div></div></section>
+
+<section class="card"><h2>写真の入れ替え</h2><p class="hint">入れ替えたい写真の「入れ替える」を押して、新しい写真を選んでください。同じ場所に新しい写真が入ります(大きすぎる写真は自動で小さくします)。</p><div class="grid" id="photos"></div></section>
+
+<section class="card"><h2>公開</h2>
+<div class="row"><button id="preview">プレビューを見る</button><button class="primary" id="publish" disabled>公開する</button><button id="reset">変更を取り消す</button></div><div id="pubMsg"></div></section>
+</div>
+</main>
+
+<dialog id="dlg"><div class="dh"><button id="pvEn" class="primary">English</button><button id="pvJa">日本語</button><span class="sp"></span><span class="hint" style="margin:0">プレビュー(まだ公開されていません)</span><button id="pvClose">閉じる</button></div><iframe id="pvFrame" sandbox="allow-scripts"></iframe></dialog>
+
+<script type="module">
+import { transform } from '../cms/apply.mjs';
+const WORKER_URL = 'https://REPLACE-ME.workers.dev'; // set after the Cloudflare Worker is created (see cms/README_JA.md)
+const PHOTOS = [['team.jpg','スタッフ集合写真'],['ext_front.jpg','お店の外観'],['c_floor.jpg','店内(フロア)'],['c_lounge.jpg','店内(ラウンジ)'],['c_stations.jpg','店内(セット面)'],['c_shampoo.jpg','シャンプー台'],['c_art.jpg','店内(アート)'],['s_chair.jpg','椅子'],['p_shelf.jpg','商品棚'],['perm.jpg','パーマ'],['park2.jpg','駐車場・プラザ'],['aerial.jpg','上空から'],['yoshie2.jpg','Yoshie'],['aya2.jpg','Aya'],['mana2.jpg','Mana'],['tomomi2.jpg','Tomomi']];
+const DAYS = ['日','月','火','水','木','金','土'];
+const $ = (s) => document.querySelector(s);
+let live, draft, newImages = {}, pass = sessionStorage.getItem('lg-pass') || '';
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const msg = (el, cls, text) => { el.innerHTML = text ? `<div class="msg ${cls}"></div>` : ''; if (text) el.firstChild.textContent = text; };
+async function api(path, body) {
+  if (WORKER_URL.includes('REPLACE-ME')) throw new Error('管理画面の受付サーバーが、まだ設定されていません。');
+  const r = await fetch(WORKER_URL + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ passphrase: pass, ...body }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'エラーが起きました'); return j;
+}
+async function login() {
+  pass = $('#pass').value || pass;
+  try { await api('/check', {}); sessionStorage.setItem('lg-pass', pass); await start(); }
+  catch (e) { sessionStorage.removeItem('lg-pass'); msg($('#loginMsg'), 'err', e.message); }
+}
+async function start() {
+  live = await (await fetch('../cms/content.json?' + Date.now())).json();
+  const saved = localStorage.getItem('lg-draft');
+  draft = saved ? JSON.parse(saved) : clone(live);
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#logout').classList.remove('hide');
+  render();
+}
+function save() { localStorage.setItem('lg-draft', JSON.stringify(draft)); $('#publish').disabled = !dirty(); }
+const dirty = () => JSON.stringify(draft) !== JSON.stringify(live) || Object.keys(newImages).length > 0;
+
+function render() {
+  const nl = $('#newsList'); nl.innerHTML = '';
+  draft.news.forEach((n, i) => {
+    const d = document.createElement('div'); d.className = 'news';
+    d.innerHTML = `<div class="row"><div><label>日付</label><input type="date"></div><span style="flex:1"></span><button class="danger">削除</button></div><label>日本語</label><textarea class="ja"></textarea><label>English(空でもOK)</label><textarea class="en"></textarea>`;
+    d.querySelector('input').value = n.date; d.querySelector('.ja').value = n.ja; d.querySelector('.en').value = n.en;
+    d.querySelector('input').oninput = (e) => { n.date = e.target.value; save(); };
+    d.querySelector('.ja').oninput = (e) => { n.ja = e.target.value; save(); };
+    d.querySelector('.en').oninput = (e) => { n.en = e.target.value; save(); };
+    d.querySelector('button').onclick = () => { if (confirm('このお知らせを削除しますか?')) { draft.news.splice(i, 1); save(); render(); } };
+    nl.appendChild(d);
+  });
+  $('#addNews').disabled = draft.news.length >= 8;
+  const dd = $('#days'); dd.innerHTML = '';
+  DAYS.forEach((name, i) => { const l = document.createElement('label'); l.innerHTML = `<input type="checkbox"> ${name}`; const c = l.firstElementChild; c.checked = draft.hours.days.includes(i); c.onchange = () => { const s = new Set(draft.hours.days); c.checked ? s.add(i) : s.delete(i); draft.hours.days = [...s].sort(); save(); }; dd.appendChild(l); });
+  $('#open').value = draft.hours.open; $('#close').value = draft.hours.close;
+  $('#pWomen').value = draft.prices.women; $('#pMen').value = draft.prices.men;
+  const g = $('#photos'); g.innerHTML = '';
+  PHOTOS.forEach(([f, label]) => {
+    const d = document.createElement('div'); d.className = 'ph';
+    const v = live.photos[f]; const src = newImages[f] ? newImages[f].dataUrl : `../images/${f}${v ? '?v=' + v : ''}`;
+    d.innerHTML = `<img alt=""><div class="t"></div><button>入れ替える</button><input type="file" accept="image/*" class="hide">${newImages[f] ? '<div class="changed">新しい写真を選びました(未公開)</div>' : ''}`;
+    d.querySelector('img').src = src; d.querySelector('.t').textContent = label;
+    const inp = d.querySelector('input'); d.querySelector('button').onclick = () => inp.click();
+    inp.onchange = async () => { if (inp.files[0]) { try { newImages[f] = await shrink(inp.files[0]); draft.photos[f] = (live.photos[f] || 0) + 1; save(); render(); } catch (e) { alert('この写真は読み込めませんでした。別の写真をお試しください。'); } } };
+    g.appendChild(d);
+  });
+  $('#publish').disabled = !dirty();
+}
+function shrink(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 1800 / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); res({ dataUrl, base64: dataUrl.split(',')[1] });
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+$('#addNews').onclick = () => { draft.news.unshift({ date: new Date().toISOString().slice(0, 10), ja: '', en: '' }); save(); render(); };
+$('#open').oninput = (e) => { draft.hours.open = e.target.value; save(); }; $('#close').oninput = (e) => { draft.hours.close = e.target.value; save(); };
+$('#pWomen').oninput = (e) => { draft.prices.women = parseInt(e.target.value || '0', 10); save(); }; $('#pMen').oninput = (e) => { draft.prices.men = parseInt(e.target.value || '0', 10); save(); };
+$('#reset').onclick = () => { if (confirm('まだ公開していない変更を、すべて取り消しますか?')) { draft = clone(live); newImages = {}; localStorage.removeItem('lg-draft'); render(); } };
+
+function problems() {
+  const e = [];
+  if (!draft.hours.days.length) e.push('営業する曜日を1日以上選んでください。'); if (draft.hours.days.length === 7) e.push('休業日を1日以上にしてください。');
+  if (!draft.hours.open || !draft.hours.close || draft.hours.open >= draft.hours.close) e.push('開店は閉店より前の時間にしてください。');
+  if (!(draft.prices.women > 0) || !(draft.prices.men > 0)) e.push('料金に数字を入れてください。');
+  draft.news.forEach((n, i) => { if (!n.date) e.push(`お知らせ${i + 1}の日付を入れてください。`); if (!(n.ja || n.en).trim()) e.push(`お知らせ${i + 1}の文章が空です。`); });
+  return e;
+}
+async function previewHtml(lang) {
+  let html = await (await fetch(lang === 'ja' ? '../ja/' : '../', { cache: 'no-store' })).text();
+  html = transform(html, live, draft, lang);
+  for (const [f, im] of Object.entries(newImages)) html = html.replace(new RegExp('/images/' + f.replace('.', '\\.') + '(\\?v=\\d+)?', 'g'), im.dataUrl);
+  html = html.replace(/<script>[^<]*GA_ID[\s\S]*?<\/script>/, '').replace('window.__lgCover = v;', 'window.__lgCover = 0;');
+  return html.replace('<head>', '<head><base href="' + location.origin + '/">');
+}
+async function showPreview(lang) { $('#pvFrame').srcdoc = await previewHtml(lang); $('#pvEn').classList.toggle('primary', lang === 'en'); $('#pvJa').classList.toggle('primary', lang === 'ja'); }
+$('#preview').onclick = async () => { const e = problems(); if (e.length) return msg($('#pubMsg'), 'err', e.join('\n')); msg($('#pubMsg'), '', ''); $('#dlg').showModal(); await showPreview('ja'); };
+$('#pvEn').onclick = () => showPreview('en'); $('#pvJa').onclick = () => showPreview('ja'); $('#pvClose').onclick = () => $('#dlg').close();
+$('#publish').onclick = async () => {
+  const e = problems(); if (e.length) return msg($('#pubMsg'), 'err', e.join('\n'));
+  if (!confirm('プレビューは確認しましたか?\n「OK」を押すと、サイトに公開します。')) return;
+  $('#publish').disabled = true; msg($('#pubMsg'), 'info', '公開しています…');
+  try {
+    const images = Object.entries(newImages).map(([file, im]) => ({ file, base64: im.base64 }));
+    await api('/publish', { content: draft, images });
+    live = clone(draft); newImages = {}; localStorage.removeItem('lg-draft');
+    msg($('#pubMsg'), 'ok', '公開しました。サイトに反映されるまで、1〜2分かかります。');
+  } catch (err) { msg($('#pubMsg'), 'err', '公開できませんでした: ' + err.message); $('#publish').disabled = false; }
+};
+$('#go').onclick = login; $('#pass').onkeydown = (e) => { if (e.key === 'Enter') login(); };
+$('#logout').onclick = () => { sessionStorage.removeItem('lg-pass'); location.reload(); };
+if (pass) login();
+</script></body></html>

@@ -23,6 +23,8 @@ jobs:
             echo "merging: $d"; cp -r "$d"/. _site/
           done
           ls -R _site | head -50
+      - name: Apply admin-managed content (news, hours, prices, photos)
+        run: node _site/cms/build.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
