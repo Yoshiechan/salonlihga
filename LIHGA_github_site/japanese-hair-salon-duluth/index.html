@@ -55,4 +55,24 @@ footer b{display:block;font:700 22px 'Helvetica Neue',Helvetica,Arial,sans-serif
 <details><summary>Do you take walk-ins?</summary><p>No, we see clients by appointment only.</p></details>
 <details><summary>Do you offer Japanese straight perms in Duluth?</summary><p>Yes, straight perms (Japanese hair straightening) are on our menu. We&#x27;ll go over pricing at your consultation.</p></details>
 <h2>Related pages</h2><div class="rel"><a href="/japanese-hair-salon-atlanta/">Japanese Hair Salon near Atlanta</a><a href="/japanese-straight-perm-atlanta/">Japanese Straight Perm near Atlanta</a><a href="/japanese-haircut-atlanta/">Japanese Haircuts near Atlanta</a><a href="/japanese-perm-atlanta/">Japanese Perms near Atlanta</a></div>
-</main><footer><b>LIHGA</b><p>4500 Satellite Blvd, Suite 1260, Duluth, GA 30096 · <a href="tel:+16788337005">678-833-7005</a></p><p><a href="/">Salon LIHGA</a></p></footer></body></html>
+</main><footer><b>LIHGA</b><p>4500 Satellite Blvd, Suite 1260, Duluth, GA 30096 · <a href="tel:+16788337005">678-833-7005</a></p><p><a href="/">Salon LIHGA</a></p></footer><script>
+/* Lightweight click tracking. Set GA_ID (a G-XXXX measurement ID) to switch on Google Analytics; until then nothing is sent. */
+(function(){
+  var GA_ID = '';
+  if (GA_ID) {
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA_ID);
+  }
+  function send(name, label){ try { if (window.gtag) gtag('event', name, { link_label: label, page_path: location.pathname }); } catch (_) {} }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) send('click_phone', h);
+    else if (h.indexOf('mailto:') === 0) send('click_email', (a.textContent || '').trim().slice(0, 40));
+    else if (h.indexOf('instagram.com') > -1) send('click_instagram', h);
+    else if (h.indexOf('maps.google') > -1 || h.indexOf('google.com/maps') > -1) send('click_map', h);
+  }, true);
+})();
+</script>
+</body></html>

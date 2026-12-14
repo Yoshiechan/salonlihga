@@ -1453,4 +1453,24 @@ render();
   });
 })();
 </script>
+<script>
+/* Lightweight click tracking. Set GA_ID (a G-XXXX measurement ID) to switch on Google Analytics; until then nothing is sent. */
+(function(){
+  var GA_ID = '';
+  if (GA_ID) {
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA_ID);
+  }
+  function send(name, label){ try { if (window.gtag) gtag('event', name, { link_label: label, page_path: location.pathname }); } catch (_) {} }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) send('click_phone', h);
+    else if (h.indexOf('mailto:') === 0) send('click_email', (a.textContent || '').trim().slice(0, 40));
+    else if (h.indexOf('instagram.com') > -1) send('click_instagram', h);
+    else if (h.indexOf('maps.google') > -1 || h.indexOf('google.com/maps') > -1) send('click_map', h);
+  }, true);
+})();
+</script>
 </body></html>
