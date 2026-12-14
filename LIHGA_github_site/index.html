@@ -455,7 +455,7 @@ Many of these products are also available for purchase at the salon. Ask your st
 <div class="m-pad m-bk" style="max-width:1240px;margin:0 auto;padding:120px 32px;display:flex;flex-wrap:wrap;gap:56px">
 <div style="flex:1 1 340px;min-width:0">
 <p class="lg-eye inv" data-rk="29"><span class="m-num">07</span><i aria-hidden="true"></i>BOOKING</p><h2 style="margin:0 0 24px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:42px;line-height:1.25;letter-spacing:.1em" data-rk="30" class="">Appointments</h2>
-<p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1">We welcome clients by appointment only. Appointments often fill up a month in advance, so we recommend calling or emailing early to secure your preferred date and time.</p>
+<p style="margin:0;font-family:'Noto Sans JP',sans-serif;font-size:15px;line-height:2.1">We see clients by appointment only. Our schedule often fills up a month in advance, so we recommend calling or emailing early to book your preferred date and time.</p>
 <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:.06em">
 <a href="tel:+16788337005" style="color:#FFFFFF">678-833-7005</a>
 <a href="mailto:salonlihga@gmail.com?subject=Appointment%20request%20-%20LIHGA%20hair%20salon&amp;body=Hello%20Salon%20LIHGA%2C%0A%0AI'd%20like%20to%20request%20an%20appointment.%0A%0AName%3A%0APhone%20number%3A%0AService%3A%20%0APreferred%20stylist%3A%20%0APreferred%20dates%20and%20times%20(up%20to%20three%20options)%3A%0A1.%0A2.%0A3.%0A%0AAdditional%20notes%3A%0A%0AThank%20you!%0A" style="color:#FFFFFF">salonlihga@gmail.com</a>
@@ -869,7 +869,7 @@ class Component extends DCLogic {
         custom: 'Every service is tailored to your hair. We\'ll go over pricing with you at your consultation.',
         staffH: 'Our Team', salonH: 'The Salon', altRec: 'Reception and salon interior', altSign: 'LIHGA hair salon sign', altSuite: 'Storefront at Suite 1260', salonP: 'Bright, spacious and inviting, our salon is designed to help you unwind. From the moment you arrive, we want you to feel right at home.', altLounge: 'Lounge with sofas, wall art and the reception counter', altArt: 'Black ring sculpture on the lounge wall', altShampoo: 'Shampoo area with reclining chairs', prodH: 'Products', prodP: 'We use a carefully selected range of professional hair care products, primarily from Japan, including MILBON.\n\nMany of these products are also available for purchase at the salon. Ask your stylist for recommendations to keep your hair looking and feeling its best between visits.', prodNote: '', altShelf: 'Hair care products on the round shelf', altStations: 'Row of styling stations with framed mirrors', altFloor: 'The salon floor, from reception to the shampoo area', altChairs: 'White quilted styling chair and side table',
         reviewNote: '* Please confirm permission before publishing review quotes.', voiceSub: 'Client Reviews', igH: 'Hairstyles', igP: 'Explore our latest looks on Instagram.', igBtn: 'View on Instagram', staffHint: 'Select a team member to view their profile. Swipe left or right to browse, or swipe down to close.', close: 'Close', prev: 'Previous', next: 'Next', swipeHint: '← swipe →   ·   swipe down to close',
-        bookH: 'Appointments', bookP: 'We welcome clients by appointment only. Appointments often fill up a month in advance, so we recommend calling or emailing early to secure your preferred date and time.', callBook: 'CALL TO BOOK', mailBook: 'BOOK BY EMAIL',
+        bookH: 'Appointments', bookP: 'We see clients by appointment only. Our schedule often fills up a month in advance, so we recommend calling or emailing early to book your preferred date and time.', callBook: 'CALL TO BOOK', mailBook: 'BOOK BY EMAIL',
         accessH: 'Location', closed: 'Closed Tuesdays & Saturdays', openDays: 'Sun, Mon, Wed – Fri',
         parking: 'Ample parking is available throughout the plaza. Look for the Eiffel Tower fountain, then follow the row of shops to find the LIHGA sign.',
         altPark1: 'The plaza and parking lot with the Eiffel Tower fountain', altPark2: 'Eiffel Tower fountain at the plaza entrance', altEntrance: 'Salon entrance', altAerial: 'Aerial view of the plaza on Satellite Blvd with LIHGA marked', aerialCap: 'You\'ll find LIHGA in the right wing of the main building, just a few doors down from the bowling alley, with plenty of parking right in front.',
@@ -892,10 +892,10 @@ class Component extends DCLogic {
     };
     const t = T[this.state.lang];
     const BIO = {
-      en: ['As the owner of LIHGA, Yoshie is both a stylist and a mentor to other stylists. She\'s known for flattering cuts that fall naturally into place and are easy to style at home.',
-           'Clients love Aya for her warm personality and attention to detail. Whether you\'re looking for soft layers or longer bangs, she takes the time to get the little details just right.',
+      en: ['Yoshie is the owner of LIHGA and a mentor to fellow stylists. She\'s known for flattering cuts that fall naturally into place and are easy to style at home.',
+           'Clients love Aya for her warm personality and thoughtful approach. Whether you\'re looking for soft layers or longer bangs, she takes the time to get every detail just right.',
            'Mana assists our stylists with shampoos and hair treatments and makes sure you feel comfortable throughout your visit.',
-           'Tomomi is the friendly face you\'ll see when you arrive. She manages appointments and helps your visit run smoothly from the moment you walk in.'],
+           'Tomomi is the friendly face you\'ll see when you arrive. She manages appointments and makes sure everything runs smoothly throughout your visit.'],
       ja: ['サロンリーガのオーナースタイリスト。後進の育成にも力を注いでいます。髪質や骨格を見極め、自然にまとまり、アレンジもしやすいカットを得意としています。',
            '丁寧な施術と親しみやすい人柄で、多くのお客様から支持されているスタイリスト。レイヤーの入れ方や前髪の長さなど、細かなニュアンスまで大切にしています。',
            'シャンプーやトリートメントを担当しながら、スタイリストをサポート。お客様に心地よくお過ごしいただけるよう、丁寧な接客を心がけています。',
