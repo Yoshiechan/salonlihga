@@ -1142,15 +1142,15 @@ function expand(t,sc){
   let m;while((m=re.exec(t))){const list=look(m[1],sc)||[];const out=list.map((it,i)=>fill(m[3],Object.assign({},sc,{[m[2]]:it,$index:i}))).join('');t=t.slice(0,m.index)+out+t.slice(m.index+m[0].length)}
   return fill(t,sc);
 }
-/* Cover 2: the four covers rotate on every page open (1 original, 2 scissors and hair, 3 falling hair, 4 broom and dustpan, then back to 1). Scissors lower on a string, then cut a curtain of hair across from left to right. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
+/* Cover 2: the three covers rotate on every page open (1 original, 2 scissors and hair, 3 falling hair, then back to 1; the broom cover 4 is retired). Scissors lower on a string, then cut a curtain of hair across from left to right. Preview with ?cover=2 (or ?cover=1 for the first-visit cover). */
 (function(){
   var v = 1;
   try {
     var q = new URLSearchParams(location.search).get('cover');
-    if (q === '1' || q === '2' || q === '3' || q === '4') v = +q;
+    if (q === '1' || q === '2' || q === '3') v = +q;
     else {
       var n = (parseInt(localStorage.getItem('lgOpens') || '0', 10) || 0) + 1; localStorage.setItem('lgOpens', String(n));
-      v = (n - 1) % 4 + 1;
+      v = (n - 1) % 3 + 1;
     }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) v = 0;
   } catch (_) {}
