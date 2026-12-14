@@ -470,11 +470,17 @@ html{scroll-behavior:smooth;scroll-padding-top:82px}
 
 <button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">カット</button>
 
-<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">カラー / ハイライト</button>
+<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">カラー</button>
+
+<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">ハイライト</button>
 
 <button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">ブリーチ＋カラー</button>
 
-<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">パーマ / 縮毛矯正</button>
+<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">パーマ</button>
+
+<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">デジタルパーマ</button>
+
+<button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">縮毛矯正</button>
 
 <button type="button" aria-pressed="false" style="cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:.04em;white-space:nowrap;padding:10px 12px;min-height:44px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;">トリートメント</button>
 
@@ -874,7 +880,7 @@ class Component extends DCLogic {
         accessH: 'Location', closed: 'Closed Tuesdays & Saturdays', openDays: 'Sun, Mon, Wed – Fri',
         parking: 'Ample parking is available throughout the plaza. Look for the Eiffel Tower fountain, then follow the row of shops to find the LIHGA sign.',
         altPark1: 'The plaza and parking lot with the Eiffel Tower fountain', altPark2: 'Eiffel Tower fountain at the plaza entrance', altEntrance: 'Salon entrance', altAerial: 'Aerial view of the plaza on Satellite Blvd with LIHGA marked', aerialCap: 'You\'ll find LIHGA in the right wing of the main building, just a few doors down from the bowling alley, with plenty of parking right in front.',
-        menus: ['Haircut', 'Hair Color / Highlights', 'Bleach & Color', 'Perm / Straight Perm', 'Hair Treatments'], noPref: 'No preference', noMenu: 'Choose a service', noStylist: 'Choose a stylist', bookWith: 'Book with ' },
+        menus: ['Haircut', 'Hair Color', 'Highlights', 'Bleach & Color', 'Perm', 'Digital Perm', 'Straight Perm', 'Hair Treatments'], noPref: 'No preference', noMenu: 'Choose a service', noStylist: 'Choose a stylist', bookWith: 'Book with ' },
       ja: { altPerm: 'シャンプー台でパーマの施術をするリーガのスタイリスト', navStyles: 'スタイル', barCall: '電話', barMap: '地図', barBook: '予約する', navConcept: 'コンセプト', navMenu: 'メニュー', navStaff: 'スタッフ', navSalon: 'サロン', navAccess: 'アクセス', navProducts: 'ヘアケア', reserve: 'ご予約', book: 'ご予約はこちら',
         heroCopy: '日本人スタイリストが、\nあなたらしさを引き出すヘアスタイルを。', altFront: 'LIHGA hair salon の店舗外観',
         st1: '創業', st3v: '日本人', st3: 'スタッフは全員日本人', st4: '完全予約制',
@@ -889,7 +895,7 @@ class Component extends DCLogic {
         accessH: 'アクセス', closed: '定休日：火曜日・土曜日', openDays: '日・月・水・木・金',
         parking: 'プラザ内に十分な駐車スペースがございます。エッフェル塔の噴水を目印に、店舗が並ぶ通りを進むと「LIHGA」の看板が見えてきます。',
         altPark1: '駐車場から見たプラザとエッフェル塔のオブジェ', altPark2: 'プラザ入口のエッフェル塔のオブジェ', altEntrance: '店舗入口', altAerial: 'LIHGAの場所を示したプラザの空撮写真', aerialCap: 'サロンリーガは、メインの建物の右手、ボウリング場から数軒先にあります。店舗の目の前にも駐車スペースがございます。',
-        menus: ['カット', 'カラー / ハイライト', 'ブリーチ＋カラー', 'パーマ / 縮毛矯正', 'トリートメント'], noPref: '指名なし', noMenu: 'メニュー未選択', noStylist: '担当未選択', bookWith: '' }
+        menus: ['カット', 'カラー', 'ハイライト', 'ブリーチ＋カラー', 'パーマ', 'デジタルパーマ', '縮毛矯正', 'トリートメント'], noPref: '指名なし', noMenu: 'メニュー未選択', noStylist: '担当未選択', bookWith: '' }
     };
     const t = T[this.state.lang];
     const BIO = {
