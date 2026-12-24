@@ -15,12 +15,6 @@
     "women": 85,
     "men": 52
   },
-  "news": [
-    {
-      "date": "2026-12-24",
-      "ja": "【テスト】管理画面の動作確認です(すぐ削除します)",
-      "en": "[Test] Admin page check (will be removed shortly)"
-    }
-  ],
+  "news": [],
   "photos": {}
 }
