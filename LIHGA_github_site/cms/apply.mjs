@@ -53,9 +53,18 @@ export function newsBlock(news, lang, tpl) {
   const wrap = tpl ? 'lg-news-{{t.newsLang}}' : `lg-news-${lang}`;
   const rows = news.map((n) => {
     const en = esc(n.en || n.ja), ja = esc(n.ja || n.en);
-    return `<div style="display:flex;gap:24px;padding:18px 0;border-bottom:1px solid #D9DDDF"><span style="flex:none;min-width:84px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.12em;color:#5B6369;padding-top:3px">${esc(dateText(n.date))}</span><span style="font-size:15px;line-height:1.8;white-space:pre-line"><span class="nw-en">${en}</span><span class="nw-ja">${ja}</span></span></div>`;
+    return `<div class="nw-row"><span class="nw-date">${esc(dateText(n.date))}</span><span class="nw-txt"><span class="nw-en">${en}</span><span class="nw-ja">${ja}</span></span></div>`;
   }).join('');
-  return `<!--CMS:news--><section id="news" class="${wrap}" style="max-width:1000px;margin:0 auto;padding:72px 32px 0"><style>.lg-news-en .nw-ja,.lg-news-ja .nw-en{display:none}</style><h2 style="margin:0 0 20px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:28px;letter-spacing:.1em"><span class="nw-en">News</span><span class="nw-ja">お知らせ</span></h2><div style="border-top:1px solid #D9DDDF">${rows}</div></section><!--/CMS:news-->`;
+  const css = '.lg-news-en .nw-ja,.lg-news-ja .nw-en{display:none}'
+    + '.nw-row{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid #D9DDDF}'
+    + ".nw-date{flex:none;min-width:84px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.12em;color:#5B6369;padding-top:3px}"
+    + '.nw-txt{flex:1 1 auto;min-width:0;font-size:15px;line-height:1.8;white-space:pre-line}'
+    + '@media (max-width:640px){#news{order:1;padding:28px 16px 4px !important;max-width:none !important}'
+    + '#news h2{font-size:20px !important;margin:0 0 8px !important}'
+    + '.nw-row{display:block;padding:12px 0}'
+    + '.nw-date{display:block;min-width:0;font-size:11px;padding:0 0 4px}'
+    + '.nw-txt{display:block;font-size:13.5px;line-height:1.7} }';
+  return `<!--CMS:news--><section id="news" class="${wrap}" style="max-width:1000px;margin:0 auto;padding:72px 32px 0"><style>${css}</style><h2 style="margin:0 0 20px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:28px;letter-spacing:.1em"><span class="nw-en">News</span><span class="nw-ja">お知らせ</span></h2><div style="border-top:1px solid #D9DDDF">${rows}</div></section><!--/CMS:news-->`;
 }
 
 function swap(html, pairs) { // two-phase literal swap so values can trade places safely
