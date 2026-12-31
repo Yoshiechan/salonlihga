@@ -64,7 +64,7 @@ export function newsBlock(news, lang, tpl) {
     + '.nw-row{display:block;padding:12px 0}'
     + '.nw-date{display:block;min-width:0;font-size:11px;padding:0 0 4px}'
     + '.nw-txt{display:block;font-size:13.5px;line-height:1.7} }';
-  return `<!--CMS:news--><section id="news" class="${wrap}" style="max-width:1000px;margin:0 auto;padding:72px 32px 0"><style>${css}</style><h2 style="margin:0 0 20px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:28px;letter-spacing:.1em"><span class="nw-en">News</span><span class="nw-ja">お知らせ</span></h2><div style="border-top:1px solid #D9DDDF">${rows}</div></section><!--/CMS:news-->`;
+  return `<!--CMS:news--><section id="news" class="${wrap}" style="max-width:1240px;margin:0 auto;padding:72px 32px 0"><style>${css}</style><h2 style="margin:0 0 20px;font-family:'Inter','Noto Sans JP',sans-serif;font-weight:300;font-size:28px;letter-spacing:.1em"><span class="nw-en">News</span><span class="nw-ja">お知らせ</span></h2><div style="border-top:1px solid #D9DDDF">${rows}</div></section><!--/CMS:news-->`;
 }
 
 function swap(html, pairs) { // two-phase literal swap so values can trade places safely
